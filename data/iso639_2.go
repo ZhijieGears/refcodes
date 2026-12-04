@@ -92,7 +92,6 @@ func readList(sources *os.Root) ([]lang, error) {
 			l.t = l.b
 		}
 		if from, to, ok := strings.Cut(l.b, "-"); ok {
-			// qaa-qtz: a range of codes reserved for local use
 			for c := from; c <= to; c = next(c) {
 				r := l
 				r.b, r.t = c, c
@@ -195,7 +194,6 @@ func buildISO6392(sources *os.Root) (datapack.Meta, []datapack.Row, error) {
 		}
 		key := append(cur3, cur2...)
 		if len(key) == 0 {
-			// the whole entry was withdrawn: it keeps its own row
 			rows = append(rows, datapack.Row{From: datapack.OpenFrom, To: day, Values: map[string]string{
 				"entity": firstNonEmpty(a3, a2), "alpha3_b": a3, "alpha3_t": a3, "alpha2": a2,
 				"name_en": c[2], "name_fr": c[3], "note": c[6],
