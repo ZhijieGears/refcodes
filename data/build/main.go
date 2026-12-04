@@ -10,6 +10,7 @@
 package main
 
 import (
+	"context"
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
@@ -28,7 +29,7 @@ import (
 type recipe struct {
 	license string
 	sources map[string]string
-	build   func(dir string) (pack.Meta, map[string][]string, []pack.Row, error)
+	build   func(sources *os.Root) (pack.Meta, []pack.Row, error)
 }
 
 var recipes = map[string]recipe{
@@ -62,15 +63,33 @@ func run(args []string) error {
 	return fmt.Errorf("unknown command %q", args[0])
 }
 
+func makeDir(path string) (*os.Root, error) {
+	parent, err := os.OpenRoot(filepath.Dir(path))
+	if err != nil {
+		return nil, err
+	}
+	defer func() { _ = parent.Close() }()
+	if err := parent.MkdirAll(filepath.Base(path), 0o750); err != nil {
+		return nil, err
+	}
+	return parent.OpenRoot(filepath.Base(path))
+}
+
 func fetch(r recipe, dir string) error {
-	if err := os.MkdirAll(dir, 0o755); err != nil {
+	root, err := makeDir(dir)
+	if err != nil {
 		return err
 	}
+	defer func() { _ = root.Close() }()
 	today := time.Now().UTC().Format(time.DateOnly)
 	var srcs []pack.Source
 	for _, file := range sortedKeys(r.sources) {
 		url := r.sources[file]
-		resp, err := http.Get(url)
+		req, err := http.NewRequestWithContext(context.Background(), http.MethodGet, url, nil)
+		if err != nil {
+			return err
+		}
+		resp, err := http.DefaultClient.Do(req)
 		if err != nil {
 			return err
 		}
@@ -82,7 +101,7 @@ func fetch(r recipe, dir string) error {
 		if resp.StatusCode != http.StatusOK {
 			return fmt.Errorf("%s: %s", url, resp.Status)
 		}
-		if err := os.WriteFile(filepath.Join(dir, file), b, 0o644); err != nil {
+		if err := root.WriteFile(file, b, 0o600); err != nil {
 			return err
 		}
 		srcs = append(srcs, pack.Source{URL: url, Retrieved: today, SHA256: sum(b)})
@@ -91,11 +110,16 @@ func fetch(r recipe, dir string) error {
 	if err != nil {
 		return err
 	}
-	return os.WriteFile(filepath.Join(dir, "sources.json"), append(j, '\n'), 0o644)
+	return root.WriteFile("sources.json", append(j, '\n'), 0o600)
 }
 
 func build(name string, r recipe, dir, out string) error {
-	j, err := os.ReadFile(filepath.Join(dir, "sources.json"))
+	root, err := os.OpenRoot(dir)
+	if err != nil {
+		return err
+	}
+	defer func() { _ = root.Close() }()
+	j, err := root.ReadFile("sources.json")
 	if err != nil {
 		return err
 	}
@@ -111,7 +135,7 @@ func build(name string, r recipe, dir, out string) error {
 				file = f
 			}
 		}
-		b, err := os.ReadFile(filepath.Join(dir, file))
+		b, err := root.ReadFile(file)
 		if err != nil {
 			return err
 		}
@@ -120,7 +144,7 @@ func build(name string, r recipe, dir, out string) error {
 		}
 		latest = max(latest, s.Retrieved)
 	}
-	meta, keys, rows, err := r.build(dir)
+	meta, rows, err := r.build(root)
 	if err != nil {
 		return err
 	}
@@ -128,14 +152,16 @@ func build(name string, r recipe, dir, out string) error {
 	meta.Version = strings.ReplaceAll(latest, "-", ".")
 	meta.License = r.license
 	meta.Sources = srcs
-	b, err := pack.Build(meta, keys, rows)
+	b, err := pack.Build(meta, rows)
 	if err != nil {
 		return err
 	}
-	if err := os.MkdirAll(out, 0o755); err != nil {
+	outRoot, err := makeDir(out)
+	if err != nil {
 		return err
 	}
-	if err := os.WriteFile(filepath.Join(out, name+".gpk"), b, 0o644); err != nil {
+	defer func() { _ = outRoot.Close() }()
+	if err := outRoot.WriteFile(name+".gpk", b, 0o600); err != nil {
 		return err
 	}
 	if err := pack.Store(b); err != nil {

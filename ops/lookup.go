@@ -7,8 +7,9 @@ import (
 
 const entityColumn = "entity"
 
-func Lookup(p *pack.Pack, key string, day int32, value string) gen.LookupResult {
-	rows := p.Find(key, value)
+func Lookup(p *pack.Pack, key string, day int64, value string) gen.LookupResult {
+	var buf [8]int
+	rows := p.Find(key, value, buf[:0])
 	if len(rows) == 0 {
 		return gen.LookupResult{Status: gen.LookupResultStatusUnknown}
 	}
@@ -37,7 +38,8 @@ func successor(p *pack.Pack, row int) (int, bool) {
 		return 0, false
 	}
 	_, to := p.Period(row)
-	for _, r := range p.Find(entityColumn, p.Value(row, entityColumn)) {
+	var buf [8]int
+	for _, r := range p.Find(entityColumn, p.Value(row, entityColumn), buf[:0]) {
 		if from, _ := p.Period(r); from == to {
 			return r, true
 		}

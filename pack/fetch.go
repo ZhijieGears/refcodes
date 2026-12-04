@@ -1,6 +1,7 @@
 package pack
 
 import (
+	"context"
 	"crypto/sha256"
 	"encoding/hex"
 	"fmt"
@@ -18,18 +19,24 @@ func CacheDir() (string, error) {
 	return filepath.Join(d, "gears", "data"), nil
 }
 
-// Fetch returns the path of the package with this sha256 in the cache,
-// downloading it from url first when it is not there.
 func Fetch(url, sha string) (string, error) {
 	dir, err := CacheDir()
 	if err != nil {
 		return "", err
 	}
 	path := filepath.Join(dir, sha+".gpk")
-	if b, err := os.ReadFile(path); err == nil && hash(b) == sha {
-		return path, nil
+	if root, err := os.OpenRoot(dir); err == nil {
+		b, err := root.ReadFile(sha + ".gpk")
+		_ = root.Close()
+		if err == nil && hash(b) == sha {
+			return path, nil
+		}
 	}
-	resp, err := http.Get(url)
+	req, err := http.NewRequestWithContext(context.Background(), http.MethodGet, url, nil)
+	if err != nil {
+		return "", err
+	}
+	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
 		return "", err
 	}
@@ -47,13 +54,12 @@ func Fetch(url, sha string) (string, error) {
 	return path, Store(b)
 }
 
-// Store puts a package into the cache under its sha256.
 func Store(b []byte) error {
 	dir, err := CacheDir()
 	if err != nil {
 		return err
 	}
-	if err := os.MkdirAll(dir, 0o755); err != nil {
+	if err := os.MkdirAll(dir, 0o750); err != nil {
 		return err
 	}
 	tmp, err := os.CreateTemp(dir, "*.part")

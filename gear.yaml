@@ -13,8 +13,8 @@ data:
     format: 1
     release: https://github.com/ZhijieGears/refcodes/releases/download/data/iso639-2/2026.12.04/iso639-2.gpk
     version: 2026.12.04
-    size: 73115
-    sha256: 7f96e127488b98eb25dc92cdde06b954cc04fcc2fab8db86f0524ff97ce82213
+    size: 79757
+    sha256: a814f599aa5ddb38b453f5db6ace52a50b93234e04cad0197220df1c1fee337a
 provided: []
 services: []
 needs: []

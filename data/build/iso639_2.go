@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"html"
 	"os"
-	"path/filepath"
 	"regexp"
 	"sort"
 	"strings"
@@ -35,7 +34,7 @@ type lang struct {
 }
 
 type change struct {
-	date  int32
+	date  int64
 	a2    string
 	a3    string
 	bOnly bool
@@ -44,7 +43,7 @@ type change struct {
 
 type entity struct {
 	cur     lang
-	from    int32
+	from    int64
 	changes []change
 }
 
@@ -72,8 +71,8 @@ func one(s []string) (string, error) {
 	return "", fmt.Errorf("more than one code in %q", s)
 }
 
-func readList(dir string) ([]lang, error) {
-	b, err := os.ReadFile(filepath.Join(dir, "list.txt"))
+func readList(sources *os.Root) ([]lang, error) {
+	b, err := sources.ReadFile("list.txt")
 	if err != nil {
 		return nil, err
 	}
@@ -123,8 +122,8 @@ var (
 	tagRE  = regexp.MustCompile(`<[^>]*>`)
 )
 
-func readChanges(dir string) ([][]string, error) {
-	raw, err := os.ReadFile(filepath.Join(dir, "changes.html"))
+func readChanges(sources *os.Root) ([][]string, error) {
+	raw, err := sources.ReadFile("changes.html")
 	if err != nil {
 		return nil, err
 	}
@@ -151,19 +150,18 @@ func readChanges(dir string) ([][]string, error) {
 	return rows, nil
 }
 
-func buildISO6392(dir string) (pack.Meta, map[string][]string, []pack.Row, error) {
+func buildISO6392(sources *os.Root) (pack.Meta, []pack.Row, error) {
 	meta := pack.Meta{
 		Columns: []string{"entity", "alpha3_b", "alpha3_t", "alpha2", "name_en", "name_fr", "note"},
-		Indexes: []string{"alpha2", "alpha3", "entity"},
+		Keys:    map[string][]string{"alpha2": {"alpha2"}, "alpha3": {"alpha3_b", "alpha3_t"}, "entity": {"entity"}},
 	}
-	keys := map[string][]string{"alpha2": {"alpha2"}, "alpha3": {"alpha3_b", "alpha3_t"}, "entity": {"entity"}}
-	list, err := readList(dir)
+	list, err := readList(sources)
 	if err != nil {
-		return meta, nil, nil, err
+		return meta, nil, err
 	}
-	changes, err := readChanges(dir)
+	changes, err := readChanges(sources)
 	if err != nil {
-		return meta, nil, nil, err
+		return meta, nil, err
 	}
 	byCode := map[string]*entity{}
 	var ents []*entity
@@ -184,18 +182,18 @@ func buildISO6392(dir string) (pack.Meta, map[string][]string, []pack.Row, error
 		}
 		d, err := time.Parse(time.DateOnly, c[4])
 		if err != nil {
-			return meta, nil, nil, fmt.Errorf("change %q: %w", c, err)
+			return meta, nil, fmt.Errorf("change %q: %w", c, err)
 		}
 		day := pack.Day(d)
 		cur2, old2 := codes(c[0])
 		cur3, old3 := codes(c[1])
 		a2, err := one(old2)
 		if err != nil {
-			return meta, nil, nil, err
+			return meta, nil, err
 		}
 		a3, err := one(old3)
 		if err != nil {
-			return meta, nil, nil, err
+			return meta, nil, err
 		}
 		key := append(cur3, cur2...)
 		if len(key) == 0 {
@@ -208,25 +206,27 @@ func buildISO6392(dir string) (pack.Meta, map[string][]string, []pack.Row, error
 		}
 		e, ok := byCode[key[0]]
 		if !ok {
-			return meta, nil, nil, fmt.Errorf("change %q: %s is not in the current list", c, key[0])
+			return meta, nil, fmt.Errorf("change %q: %s is not in the current list", c, key[0])
 		}
 		if cat == "Add" {
 			e.from = day
 			continue
 		}
 		if a2 != "" || a3 != "" {
-			e.changes = append(e.changes, change{date: day, a2: a2, a3: a3,
-				bOnly: strings.Contains(c[6], "639-2/B code deprecated"), note: c[6]})
+			e.changes = append(e.changes, change{
+				date: day, a2: a2, a3: a3,
+				bOnly: strings.Contains(c[6], "639-2/B code deprecated"), note: c[6],
+			})
 		}
 	}
 	for _, e := range ents {
 		r, err := e.rows()
 		if err != nil {
-			return meta, nil, nil, err
+			return meta, nil, err
 		}
 		rows = append(rows, r...)
 	}
-	return meta, keys, rows, nil
+	return meta, rows, nil
 }
 
 func firstNonEmpty(s ...string) string {
@@ -242,10 +242,10 @@ func (e *entity) rows() ([]pack.Row, error) {
 	sort.SliceStable(e.changes, func(i, j int) bool { return e.changes[i].date > e.changes[j].date })
 	l := e.cur
 	id := l.t
-	to := int32(pack.OpenTo)
+	to := int64(pack.OpenTo)
 	note := ""
 	var out []pack.Row
-	emit := func(from int32) {
+	emit := func(from int64) {
 		out = append(out, pack.Row{From: from, To: to, Values: map[string]string{
 			"entity": id, "alpha3_b": l.b, "alpha3_t": l.t, "alpha2": l.a2,
 			"name_en": l.en, "name_fr": l.fr, "note": note,

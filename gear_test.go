@@ -19,7 +19,6 @@ import (
 	"github.com/ZhijieGears/refcodes/pack"
 )
 
-// dataDir installs the data packages of the manifest, as the supervisor does.
 func dataDir(t *testing.T) string {
 	t.Helper()
 	ds, err := DataPackages()
@@ -32,7 +31,11 @@ func dataDir(t *testing.T) string {
 		if err != nil {
 			t.Fatalf("data package %s: %v (build it with go run ./data/build)", d.Name, err)
 		}
-		if err := os.Symlink(path, filepath.Join(dir, d.Name+".gpk")); err != nil {
+		b, err := os.ReadFile(path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(dir, d.Name+".gpk"), b, 0o600); err != nil {
 			t.Fatal(err)
 		}
 	}
@@ -83,7 +86,8 @@ func TestCasesOverHTTP(t *testing.T) {
 	}
 	for _, c := range f.Cases {
 		req := map[string]any{}
-		for k, v := range c["params"].(map[string]any) {
+		params, _ := c["params"].(map[string]any)
+		for k, v := range params {
 			req[k] = v
 		}
 		req["values"] = []any{c["value"]}
@@ -113,7 +117,8 @@ func TestCasesOverHTTP(t *testing.T) {
 func TestBatchKeepsOrder(t *testing.T) {
 	s := testServer(t, dataDir(t))
 	code, _, body := post(t, s.URL+"/codes/lookup", map[string]any{
-		"table": "iso639-2", "key": "alpha2", "values": []string{"fr", "zz", "mo"}})
+		"table": "iso639-2", "key": "alpha2", "values": []string{"fr", "zz", "mo"},
+	})
 	var got struct{ Results []struct{ Status string } }
 	_ = json.Unmarshal(body, &got)
 	if code != 200 || len(got.Results) != 3 || got.Results[0].Status != "valid" ||

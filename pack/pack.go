@@ -4,12 +4,12 @@
 // Layout (little-endian):
 //
 //	"GEARPACK" | u32 format | u32 metaLen | meta JSON | pad to 4
-//	u32 rows | u32 cols | rows × (i32 from, i32 to, cols × u32 string)
+//	u32 rows | u32 cols | rows × (u32 from, u32 to, cols × u32 string)
 //	u32 indexes | per index: u32 name, u32 n, n × (u32 key string, u32 row), sorted by key then from
-//	u32 blobLen | blob of strings, each a uvarint length and the bytes; offset 0 is the empty string
+//	u32 blobLen | blob of strings, each a u32 length and the bytes; offset 0 is the empty string
 //
-// Dates are days since 1970-01-01; a period is [from, to), with OpenFrom and
-// OpenTo for no bound.
+// Dates are days since 1970-01-01, stored plus 2^31; a period is [from, to),
+// with OpenFrom and OpenTo for no bound.
 package pack
 
 import (
@@ -18,7 +18,6 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"math"
 	"os"
 	"sort"
 	"time"
@@ -27,8 +26,9 @@ import (
 const (
 	Format   = 1
 	magic    = "GEARPACK"
-	OpenFrom = math.MinInt32
-	OpenTo   = math.MaxInt32
+	bias     = 1 << 31
+	OpenFrom = -bias
+	OpenTo   = bias - 1
 )
 
 type Source struct {
@@ -38,18 +38,16 @@ type Source struct {
 }
 
 type Meta struct {
-	Name    string   `json:"name"`
-	Version string   `json:"version"`
-	License string   `json:"license"`
-	Sources []Source `json:"sources"`
-	Columns []string `json:"columns"`
-	Indexes []string `json:"indexes"`
+	Name    string              `json:"name"`
+	Version string              `json:"version"`
+	License string              `json:"license"`
+	Sources []Source            `json:"sources"`
+	Columns []string            `json:"columns"`
+	Keys    map[string][]string `json:"keys"`
 }
 
 type Pack struct {
 	Meta    Meta
-	SHA256  string
-	data    []byte
 	rows    []byte
 	stride  int
 	nrows   int
@@ -63,16 +61,21 @@ type index struct {
 	n       int
 }
 
-func Day(t time.Time) int32 {
-	return int32(t.UTC().Unix() / 86400)
+func Day(t time.Time) int64 {
+	return t.UTC().Unix() / 86400
 }
 
-func DayTime(d int32) time.Time {
-	return time.Unix(int64(d)*86400, 0).UTC()
+func DayTime(d int64) time.Time {
+	return time.Unix(d*86400, 0).UTC()
 }
 
-func Open(path string) (*Pack, error) {
-	b, err := os.ReadFile(path)
+func Open(dir, name string) (*Pack, error) {
+	root, err := os.OpenRoot(dir)
+	if err != nil {
+		return nil, err
+	}
+	defer func() { _ = root.Close() }()
+	b, err := root.ReadFile(name)
 	if err != nil {
 		return nil, err
 	}
@@ -87,14 +90,14 @@ type reader struct {
 	err error
 }
 
-func (r *reader) u32() uint32 {
+func (r *reader) u32() int {
 	if r.err != nil || r.off+4 > len(r.b) {
 		r.err = errCorrupt
 		return 0
 	}
 	v := binary.LittleEndian.Uint32(r.b[r.off:])
 	r.off += 4
-	return v
+	return int(v)
 }
 
 func (r *reader) take(n int) []byte {
@@ -107,7 +110,6 @@ func (r *reader) take(n int) []byte {
 	return s
 }
 
-// Parse keeps b and reads from it on every lookup.
 func Parse(b []byte) (*Pack, error) {
 	if !bytes.HasPrefix(b, []byte(magic)) {
 		return nil, errCorrupt
@@ -116,8 +118,8 @@ func Parse(b []byte) (*Pack, error) {
 	if f := r.u32(); r.err == nil && f != Format {
 		return nil, fmt.Errorf("data package format %d, this Gear reads %d", f, Format)
 	}
-	p := &Pack{data: b, indexes: map[string]index{}, columns: map[string]int{}}
-	metaJSON := r.take(int(r.u32()))
+	p := &Pack{indexes: map[string]index{}, columns: map[string]int{}}
+	metaJSON := r.take(r.u32())
 	if r.err != nil {
 		return nil, r.err
 	}
@@ -125,8 +127,8 @@ func Parse(b []byte) (*Pack, error) {
 		return nil, fmt.Errorf("data package meta: %w", err)
 	}
 	r.take((4 - r.off%4) % 4)
-	p.nrows = int(r.u32())
-	cols := int(r.u32())
+	p.nrows = r.u32()
+	cols := r.u32()
 	if r.err == nil && cols != len(p.Meta.Columns) {
 		return nil, errCorrupt
 	}
@@ -135,45 +137,47 @@ func Parse(b []byte) (*Pack, error) {
 	}
 	p.stride = 8 + 4*cols
 	p.rows = r.take(p.nrows * p.stride)
-	nidx := int(r.u32())
 	type rawIndex struct {
-		name uint32
+		name int
 		ix   index
 	}
-	raws := make([]rawIndex, 0, nidx)
-	for range nidx {
+	nidx := r.u32()
+	var raws []rawIndex
+	for i := 0; i < nidx && r.err == nil; i++ {
 		name := r.u32()
-		n := int(r.u32())
+		n := r.u32()
 		raws = append(raws, rawIndex{name, index{entries: r.take(n * 8), n: n}})
 	}
-	p.blob = r.take(int(r.u32()))
+	p.blob = r.take(r.u32())
 	if r.err != nil {
 		return nil, r.err
 	}
 	for _, ri := range raws {
 		p.indexes[string(p.str(ri.name))] = ri.ix
 	}
-	p.SHA256 = hash(b)
 	return p, nil
 }
 
-func (p *Pack) str(off uint32) []byte {
-	if int(off) >= len(p.blob) {
+func (p *Pack) u32(b []byte, off int) int {
+	return int(binary.LittleEndian.Uint32(b[off:]))
+}
+
+func (p *Pack) str(off int) []byte {
+	if off+4 > len(p.blob) {
 		return nil
 	}
-	n, k := binary.Uvarint(p.blob[off:])
-	start := int(off) + k
-	if k <= 0 || start+int(n) > len(p.blob) {
+	n := p.u32(p.blob, off)
+	if n > len(p.blob)-off-4 {
 		return nil
 	}
-	return p.blob[start : start+int(n)]
+	return p.blob[off+4 : off+4+n]
 }
 
 func (p *Pack) Rows() int { return p.nrows }
 
-func (p *Pack) Period(row int) (from, to int32) {
+func (p *Pack) Period(row int) (from, to int64) {
 	o := row * p.stride
-	return int32(binary.LittleEndian.Uint32(p.rows[o:])), int32(binary.LittleEndian.Uint32(p.rows[o+4:]))
+	return int64(p.u32(p.rows, o)) - bias, int64(p.u32(p.rows, o+4)) - bias
 }
 
 func (p *Pack) Value(row int, col string) string {
@@ -181,7 +185,7 @@ func (p *Pack) Value(row int, col string) string {
 	if !ok {
 		return ""
 	}
-	return string(p.str(binary.LittleEndian.Uint32(p.rows[row*p.stride+8+4*c:])))
+	return string(p.str(p.u32(p.rows, row*p.stride+8+4*c)))
 }
 
 func (p *Pack) HasIndex(name string) bool {
@@ -189,19 +193,15 @@ func (p *Pack) HasIndex(name string) bool {
 	return ok
 }
 
-// Find returns the rows whose index value is key, ordered by the start of
-// their period.
-func (p *Pack) Find(name, key string) []int {
+func (p *Pack) Find(name, key string, buf []int) []int {
 	ix, ok := p.indexes[name]
 	if !ok {
-		return nil
+		return buf
 	}
-	k := []byte(key)
-	keyAt := func(i int) []byte { return p.str(binary.LittleEndian.Uint32(ix.entries[i*8:])) }
-	lo := sort.Search(ix.n, func(i int) bool { return bytes.Compare(keyAt(i), k) >= 0 })
-	var out []int
-	for i := lo; i < ix.n && bytes.Equal(keyAt(i), k); i++ {
-		out = append(out, int(binary.LittleEndian.Uint32(ix.entries[i*8+4:])))
+	keyAt := func(i int) []byte { return p.str(p.u32(ix.entries, i*8)) }
+	lo := sort.Search(ix.n, func(i int) bool { return string(keyAt(i)) >= key })
+	for i := lo; i < ix.n && string(keyAt(i)) == key; i++ {
+		buf = append(buf, p.u32(ix.entries, i*8+4))
 	}
-	return out
+	return buf
 }

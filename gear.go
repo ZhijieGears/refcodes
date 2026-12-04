@@ -7,7 +7,6 @@ import (
 	"fmt"
 	"net/http"
 	"os"
-	"path/filepath"
 	"time"
 
 	gearkit "github.com/ZhijieGears/gearkit/go"
@@ -47,8 +46,6 @@ type Gear struct {
 
 var _ gen.Handler = (*Gear)(nil)
 
-// New opens the data packages of the manifest found in dir as <name>.gpk; a
-// table whose file is absent answers refcodes.data_missing.
 func New(dir string) (*Gear, error) {
 	ds, err := DataPackages()
 	if err != nil {
@@ -56,7 +53,7 @@ func New(dir string) (*Gear, error) {
 	}
 	g := &Gear{now: time.Now, tables: map[string]*pack.Pack{}}
 	for _, d := range ds {
-		p, err := pack.Open(filepath.Join(dir, d.Name+".gpk"))
+		p, err := pack.Open(dir, d.Name+".gpk")
 		switch {
 		case errors.Is(err, os.ErrNotExist):
 			g.tables[d.Name] = nil
@@ -85,8 +82,10 @@ func (g *Gear) LookupCodes(_ context.Context, req *gen.LookupRequest) (*gen.Look
 	case !known:
 		return nil, &requestError{http.StatusBadRequest, "refcodes.unknown_table", "no table " + req.Table}
 	case p == nil:
-		return nil, &requestError{http.StatusServiceUnavailable, "refcodes.data_missing",
-			"the data package of table " + req.Table + " is not installed"}
+		return nil, &requestError{
+			http.StatusServiceUnavailable, "refcodes.data_missing",
+			"the data package of table " + req.Table + " is not installed",
+		}
 	case !p.HasIndex(req.Key):
 		return nil, &requestError{http.StatusBadRequest, "refcodes.unknown_key", "table " + req.Table + " has no key " + req.Key}
 	}

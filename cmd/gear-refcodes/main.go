@@ -32,8 +32,6 @@ func main() {
 	}, args, os.Stdout, os.Stderr))
 }
 
-// dataDir takes --data DIR, the directory the supervisor installed the data
-// packages in, out of the arguments gearkit parses.
 func dataDir(args []string) (string, []string, error) {
 	dir := ""
 	var rest []string
