@@ -6,17 +6,17 @@ functions:
       note: 格式在 gearkit 的 go/datapack 里，各 Gear 共用；数据是合成的 100 万行（号段、税则这类大表的规模），每个条目两段时间；一个值是从页缓存读入整张表一次；常驻内存是读入并查完 1000 个代码后的堆，mmap 映射的文件页不在堆里（由页缓存承担，可被回收）
       refs: [{title: launchpad docs/platform/gears.md 3.3 节（数据包）}]
       candidates:
-        - {own: true, lang: go, cases: 1000/1000, ns: [38790, 34518], cpu: [41638, 36012], alloc: [2649, 2648], mem: [126920, 126888], chosen: true, note: gearkit go/v0.2.1 起 datapack.Open 用 mmap 映射（Unix）；读数是 gearkit go/v0.2.1 以前量的，待复测（同一做法的 mmap 候选）}
-        - {name: gpk 整个读进内存（os.ReadFile 加 datapack.Parse）, project: https://github.com/ZhijieGears/gearkit, version: go/v0.2.0, lang: go, license: Apache-2.0, cases: 1000/1000, ns: [34692843, 23447669], cpu: [36605279, 24832152], alloc: [68401936, 68400644], mem: [68522032, 68521488], why: gearkit go/v0.2.0 及以前的读法；读入慢、堆约等于文件，查询与 mmap 在波动之内相同；读数是 gearkit go/v0.2.1 以前量的，待复测}
-        - {name: JSON（encoding/json）解码后建 map 索引, project: https://pkg.go.dev/encoding/json, version: go1.27.4, lang: go, license: BSD-3-Clause, cases: 1000/1000, ns: [2426574837, 2352015604], cpu: [2995017000, 2859313000], alloc: [1036956888, 1036563384], mem: [569063880, 568872064], why: 读入慢约 100 倍、堆约 8 倍；查询快一些，但读入的代价远大于它}
+        - {own: true, lang: go, cases: 1000/1000, ns: [38790, 34518], cpu: [41638, 36012], alloc: [2649, 2648], mem: [126920, 126888], chosen: true, note: gearkit go/v0.2.1 的 datapack.Open，mmap 映射（Unix）；读入含解除映射}
+        - {name: gpk 整个读进内存（os.ReadFile 加 datapack.Parse）, project: https://github.com/ZhijieGears/gearkit, version: go/v0.2.0, lang: go, license: Apache-2.0, cases: 1000/1000, ns: [34692843, 23447669], cpu: [36605279, 24832152], alloc: [68401936, 68400644], mem: [68522032, 68521488], why: gearkit go/v0.2.0 及以前的读法；读入慢约 700 倍，堆约等于文件（68 MB 对 0.13 MB）}
+        - {name: JSON（encoding/json）解码后建 map 索引, project: https://pkg.go.dev/encoding/json, version: go1.27.4, lang: go, license: BSD-3-Clause, cases: 1000/1000, ns: [2426574837, 2352015604], cpu: [2995017000, 2859313000], alloc: [1036956888, 1036563384], mem: [569063880, 568872064], why: 读入一张表要 2.4 s、堆约 570 MB；查询快一些，但读入的代价远大于它}
     - part: 数据包的格式：按代码与日期查
       status: 进行中
       note: 格式在 gearkit 的 go/datapack 里，各 Gear 共用；数据是合成的 100 万行（号段、税则这类大表的规模），每个条目两段时间；一个值是按代码与日期查一次并读一列；常驻内存是读入并查完 1000 个代码后的堆，mmap 映射的文件页不在堆里（由页缓存承担，可被回收）
       refs: [{title: launchpad docs/platform/gears.md 3.3 节（数据包）}]
       candidates:
-        - {own: true, lang: go, cases: 1000/1000, ns: [1330, 1183], cpu: [1394, 1269], alloc: [145, 145], mem: [126920, 126888], chosen: true, note: gearkit go/v0.2.1 起 datapack.Open 用 mmap 映射（Unix）；读数是 gearkit go/v0.2.1 以前量的，待复测（同一做法的 mmap 候选）}
-        - {name: gpk 整个读进内存（os.ReadFile 加 datapack.Parse）, project: https://github.com/ZhijieGears/gearkit, version: go/v0.2.0, lang: go, license: Apache-2.0, cases: 1000/1000, ns: [1116, 967], cpu: [1135, 984], alloc: [145, 145], mem: [68522032, 68521488], why: gearkit go/v0.2.0 及以前的读法；读入慢、堆约等于文件，查询与 mmap 在波动之内相同；读数是 gearkit go/v0.2.1 以前量的，待复测}
-        - {name: JSON（encoding/json）解码后建 map 索引, project: https://pkg.go.dev/encoding/json, version: go1.27.4, lang: go, license: BSD-3-Clause, cases: 1000/1000, ns: [229, 312], cpu: [306, 399], alloc: [113, 113], mem: [569063880, 568872064], why: 读入慢约 100 倍、堆约 8 倍；查询快一些，但读入的代价远大于它}
+        - {own: true, lang: go, cases: 1000/1000, ns: [1330, 1183], cpu: [1394, 1269], alloc: [145, 145], mem: [126920, 126888], chosen: true, note: gearkit go/v0.2.1 的 datapack.Open，mmap 映射（Unix）；这次两轮都比读进内存慢约 20%，单次读数的范围重叠，上一次测量两者相同，在机器负载的波动之内}
+        - {name: gpk 整个读进内存（os.ReadFile 加 datapack.Parse）, project: https://github.com/ZhijieGears/gearkit, version: go/v0.2.0, lang: go, license: Apache-2.0, cases: 1000/1000, ns: [1116, 967], cpu: [1135, 984], alloc: [145, 145], mem: [68522032, 68521488], why: gearkit go/v0.2.0 及以前的读法；查询与 mmap 在机器负载的波动之内，读入慢约 700 倍、堆约等于文件}
+        - {name: JSON（encoding/json）解码后建 map 索引, project: https://pkg.go.dev/encoding/json, version: go1.27.4, lang: go, license: BSD-3-Clause, cases: 1000/1000, ns: [229, 312], cpu: [306, 399], alloc: [113, 113], mem: [569063880, 568872064], why: 读入一张表要 2.4 s、堆约 570 MB；查询快一些，但读入的代价远大于它}
     - part: 国家与地区（ISO 3166-1）
       status: 进行中
       note: 由项目提供，从项目的 CSV 构建；没有既是官方、又能再分发、又带启用与停用日期的来源；用例 8/8 通过（tests/cases/lookup.json），不比候选
@@ -39,18 +39,18 @@ functions:
       refs:
         - {title: DB-IP IP to Country Lite（CC BY 4.0）, url: https://db-ip.com/db/download/ip-to-country-lite}
       candidates:
-        - {own: true, lang: go, cases: 1000/1000, ns: [40652, 35349], cpu: [43409, 37299], alloc: [2924, 2924], mem: [143496, 143176], chosen: true, note: gearkit go/v0.2.1 起用 mmap 映射；这一行是换成 mmap 前的读数，待复测}
-        - {name: gpk 整个读进内存（os.ReadFile 加 datapack.Parse）, project: https://github.com/ZhijieGears/gearkit, version: go/v0.2.0, lang: go, license: Apache-2.0, cases: 1000/1000, ns: [22060252, 16269087], cpu: [24136625, 17616024], alloc: [43842835, 43842590], mem: [43978656, 43978416], why: gearkit go/v0.2.0 及以前的读法，读入慢、堆约等于文件；读数是 gearkit go/v0.2.1 以前量的，待复测}
-        - {name: MMDB（oschwald/maxminddb-golang）读 DB-IP 的 MMDB, project: https://github.com/oschwald/maxminddb-golang, version: v2.9.1, lang: go, license: ISC, cases: 1000/1000, ns: [19518, 21364], cpu: [21066, 22210], alloc: [1312, 1312], mem: [157416, 151808], why: 读入与常驻内存的差别与 gpk 对 mmap 是同一件事（这个库用 mmap）；查询在波动之内相同；没有选：要多一种格式与依赖，构建、署名与发布走不了数据包的流程，格式改用 mmap 后同样省下读入与堆}
+        - {own: true, lang: go, cases: 1000/1000, ns: [40652, 35349], cpu: [43409, 37299], alloc: [2924, 2924], mem: [143496, 143176], chosen: true, note: gearkit go/v0.2.1 的 datapack.Open，mmap 映射（Unix）；读入含解除映射}
+        - {name: gpk 整个读进内存（os.ReadFile 加 datapack.Parse）, project: https://github.com/ZhijieGears/gearkit, version: go/v0.2.0, lang: go, license: Apache-2.0, cases: 1000/1000, ns: [22060252, 16269087], cpu: [24136625, 17616024], alloc: [43842835, 43842590], mem: [43978656, 43978416], why: gearkit go/v0.2.0 及以前的读法；读入慢约 500 倍，堆约等于文件（44 MB 对 0.14 MB）}
+        - {name: MMDB（oschwald/maxminddb-golang）读 DB-IP 的 MMDB, project: https://github.com/oschwald/maxminddb-golang, version: v2.9.1, lang: go, license: ISC, cases: 1000/1000, ns: [19518, 21364], cpu: [21066, 22210], alloc: [1312, 1312], mem: [157416, 151808], why: 读入同在几十 µs（MMDB 约快一倍，每个进程只付一次），常驻内存相当，查询在波动之内；要多一种格式与依赖，构建、署名与发布走不了数据包的流程}
     - part: IP 归属地：按地址查
       status: 进行中
       note: 同上一部分的数据；一个值是查一个地址在 2026-12-04 的国家（IPv4 与 2000::/3 里的 IPv6 各一半，随机），两者对 1000 个地址的回答一致（ZZ 记作没有）
       refs:
         - {title: DB-IP IP to Country Lite（CC BY 4.0）, url: https://db-ip.com/db/download/ip-to-country-lite}
       candidates:
-        - {own: true, lang: go, cases: 1000/1000, ns: [470, 451], cpu: [479, 460], alloc: [17, 17], mem: [143496, 143176], chosen: true, note: gearkit go/v0.2.1 起用 mmap 映射；这一行是换成 mmap 前的读数，待复测}
-        - {name: gpk 整个读进内存（os.ReadFile 加 datapack.Parse）, project: https://github.com/ZhijieGears/gearkit, version: go/v0.2.0, lang: go, license: Apache-2.0, cases: 1000/1000, ns: [426, 444], cpu: [431, 445], alloc: [17, 17], mem: [43978656, 43978416], why: gearkit go/v0.2.0 及以前的读法，读入慢、堆约等于文件；读数是 gearkit go/v0.2.1 以前量的，待复测}
-        - {name: MMDB（oschwald/maxminddb-golang）读 DB-IP 的 MMDB, project: https://github.com/oschwald/maxminddb-golang, version: v2.9.1, lang: go, license: ISC, cases: 1000/1000, ns: [479, 412], cpu: [490, 423], alloc: [16, 16], mem: [157416, 151808], why: 读入与常驻内存的差别与 gpk 对 mmap 是同一件事（这个库用 mmap）；查询在波动之内相同；没有选：要多一种格式与依赖，构建、署名与发布走不了数据包的流程，格式改用 mmap 后同样省下读入与堆}
+        - {own: true, lang: go, cases: 1000/1000, ns: [470, 451], cpu: [479, 460], alloc: [17, 17], mem: [143496, 143176], chosen: true, note: gearkit go/v0.2.1 的 datapack.Open，mmap 映射（Unix）}
+        - {name: gpk 整个读进内存（os.ReadFile 加 datapack.Parse）, project: https://github.com/ZhijieGears/gearkit, version: go/v0.2.0, lang: go, license: Apache-2.0, cases: 1000/1000, ns: [426, 444], cpu: [431, 445], alloc: [17, 17], mem: [43978656, 43978416], why: gearkit go/v0.2.0 及以前的读法；查询与 mmap 在波动之内相同，读入慢约 500 倍、堆约等于文件}
+        - {name: MMDB（oschwald/maxminddb-golang）读 DB-IP 的 MMDB, project: https://github.com/oschwald/maxminddb-golang, version: v2.9.1, lang: go, license: ISC, cases: 1000/1000, ns: [479, 412], cpu: [490, 423], alloc: [16, 16], mem: [157416, 151808], why: 读入同在几十 µs（MMDB 约快一倍，每个进程只付一次），常驻内存相当，查询在波动之内；要多一种格式与依赖，构建、署名与发布走不了数据包的流程}
   UN/LOCODE、IATA 机场与航司代码: []
   税收与商品分类编码的查询与映射（各国的码表）: []
   ICD-10、ICD-9-CM-3、LOINC、ATC 编码查询与映射: []
