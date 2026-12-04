@@ -1,8 +1,9 @@
 package ops
 
 import (
-	"github.com/ZhijieGears/refcodes/gen"
 	"github.com/ZhijieGears/gearkit/go/datapack"
+
+	"github.com/ZhijieGears/refcodes/gen"
 )
 
 const entityColumn = "entity"
