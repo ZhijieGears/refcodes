@@ -1,0 +1,14 @@
+lang: go
+functions:
+  标准码表：国家与地区（ISO 3166）、语言（ISO 639）、行业（ISIC 与各国的版本）、职业（ISCO 与各国的版本）、各国的民族与学历码表:
+    - part: 语言（ISO 639-2）
+      status: 进行中
+      note: 数据包的格式在这一部分上比（读入、常驻内存、按代码与日期查）；格式定下来以前不发布
+      refs:
+        - {title: ISO 639-2 Registration Authority 代码表（Library of Congress）, url: https://www.loc.gov/standards/iso639-2/ISO-639-2_utf-8.txt}
+        - {title: ISO 639-2 Registration Authority 代码变更表, url: https://www.loc.gov/standards/iso639-2/php/code_changes.php}
+      candidates:
+        - {own: true, lang: go, name: 排好序的二进制（gpk），读进内存后二分查找, cases: 15/15}
+        - {own: true, lang: go, name: 同一个 gpk 文件用 mmap 映射}
+        - {own: true, lang: go, name: JSON，读入时解码并建 map 索引}
+    - {part: 国家与地区（ISO 3166-1）, status: 未开始, note: 官方来源能否再分发待定；Debian iso-codes（LGPL-2.1）只有停用日期，没有启用日期}
