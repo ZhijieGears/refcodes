@@ -18,7 +18,7 @@ type Probe struct {
 }
 
 type Part struct {
-	Name string
+	Name   string
 	Lookup bool
 }
 
