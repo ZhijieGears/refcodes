@@ -17,9 +17,11 @@ import (
 // reasons: C change, D duplicate, N non-existent, S split, M merge.
 var iso6393 = build.Recipe{
 	License: "ISO 639-3 code tables, SIL International as the ISO 639-3 Registration Authority; provided by the project, not redistributed",
-	Sources: map[string]string{
-		"iso-639-3.tab":             "https://iso639-3.sil.org/sites/iso639-3/files/downloads/iso-639-3.tab",
-		"iso-639-3_Retirements.tab": "https://iso639-3.sil.org/sites/iso639-3/files/downloads/iso-639-3_Retirements.tab",
+	Sources: func(time.Time) map[string]string {
+		return map[string]string{
+			"iso-639-3.tab":             "https://iso639-3.sil.org/sites/iso639-3/files/downloads/iso-639-3.tab",
+			"iso-639-3_Retirements.tab": "https://iso639-3.sil.org/sites/iso639-3/files/downloads/iso-639-3_Retirements.tab",
+		}
 	},
 	Build: buildISO6393,
 }
@@ -47,7 +49,7 @@ func readTab(sources *os.Root, name string, header []string) ([][]string, error)
 	return out, nil
 }
 
-func buildISO6393(sources *os.Root) (datapack.Meta, []datapack.Row, error) {
+func buildISO6393(sources *os.Root, _ []datapack.Source) (datapack.Meta, []datapack.Row, error) {
 	codes, err := readTab(sources, "iso-639-3.tab",
 		[]string{"Id", "Part2b", "Part2t", "Part1", "Scope", "Language_Type", "Ref_Name", "Comment"})
 	if err != nil {

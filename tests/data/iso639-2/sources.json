@@ -1,10 +1,12 @@
 [
  {
+  "file": "changes.html",
   "url": "https://www.loc.gov/standards/iso639-2/php/code_changes.php",
   "retrieved": "2026-12-04",
   "sha256": "31dac95520dd18a3b243e900fb6c947d88dbd5b4339adf2b1b280a4ca9a74f3b"
  },
  {
+  "file": "list.txt",
   "url": "https://www.loc.gov/standards/iso639-2/ISO-639-2_utf-8.txt",
   "retrieved": "2026-12-04",
   "sha256": "b149574680f2e95bfec8e700162130676ac5fd61f9970a25a40e3531b6cc572f"

@@ -3,7 +3,7 @@ module github.com/ZhijieGears/refcodes
 go 1.27.4
 
 require (
-	github.com/ZhijieGears/gearkit/go v0.1.3-0.20261204222054-25016288d8b8
+	github.com/ZhijieGears/gearkit/go v0.1.3-0.20261204223649-7e829cf284ff
 	github.com/go-faster/errors v0.8.0
 	github.com/go-faster/jx v1.2.0
 	github.com/ogen-go/ogen v1.27.0

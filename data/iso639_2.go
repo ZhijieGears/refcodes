@@ -23,9 +23,11 @@ import (
 // deprecated codes are written in brackets with a hyphen, e.g. "srp [-scc]".
 var iso6392 = build.Recipe{
 	License: "ISO 639-2 codes, published by the Library of Congress as the ISO 639-2 Registration Authority; provided by the project, not redistributed",
-	Sources: map[string]string{
-		"list.txt":     "https://www.loc.gov/standards/iso639-2/ISO-639-2_utf-8.txt",
-		"changes.html": "https://www.loc.gov/standards/iso639-2/php/code_changes.php",
+	Sources: func(time.Time) map[string]string {
+		return map[string]string{
+			"list.txt":     "https://www.loc.gov/standards/iso639-2/ISO-639-2_utf-8.txt",
+			"changes.html": "https://www.loc.gov/standards/iso639-2/php/code_changes.php",
+		}
 	},
 	Build: buildISO6392,
 }
@@ -150,7 +152,7 @@ func readChanges(sources *os.Root) ([][]string, error) {
 	return rows, nil
 }
 
-func buildISO6392(sources *os.Root) (datapack.Meta, []datapack.Row, error) {
+func buildISO6392(sources *os.Root, _ []datapack.Source) (datapack.Meta, []datapack.Row, error) {
 	meta := datapack.Meta{}
 	list, err := readList(sources)
 	if err != nil {

@@ -1,10 +1,12 @@
 [
  {
+  "file": "iso-639-3.tab",
   "url": "https://iso639-3.sil.org/sites/iso639-3/files/downloads/iso-639-3.tab",
   "retrieved": "2026-12-04",
   "sha256": "890989372585377b549839983b838f8385245e9fd7a3b6df4460763a138d681d"
  },
  {
+  "file": "iso-639-3_Retirements.tab",
   "url": "https://iso639-3.sil.org/sites/iso639-3/files/downloads/iso-639-3_Retirements.tab",
   "retrieved": "2026-12-04",
   "sha256": "566ff26c853c41c7a63bc3ce8472c08f4e9215ffbbe68f0f6bf0adf1279e149f"
