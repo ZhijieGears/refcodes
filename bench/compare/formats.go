@@ -64,8 +64,6 @@ var formats = Suite{
 	},
 }
 
-// ReadIn is how datapack.Open read packages before gearkit go/v0.2.1 mapped
-// them: the whole file read into the Go heap.
 const ReadIn = "gpk 整个读进内存（os.ReadFile 加 datapack.Parse）"
 
 func readIn(path string) (*datapack.Pack, error) {
