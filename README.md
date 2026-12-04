@@ -36,4 +36,4 @@
 
 ## 候选与选择
 
-还没有测量。[`bench/`](bench/) 比三种数据包的格式：排好序的二进制读进内存、同一个文件用 mmap 映射、JSON 解码后建 map；数据是合成的 1000 行与 100 万行（号段、税则这类大表的规模）。读数在 `bench/run.sh <输出> <部分名>…` 跑过以后写进 [`candidates.yaml`](candidates.yaml)。
+还没有测量。[`bench/`](bench/) 比三种数据包的格式：排好序的二进制读进内存（gearkit 的 `.gpk`）、同一个文件用 mmap 映射、JSON 解码后建 map；数据是合成的 100 万行（号段、税则这类大表的规模）。两部分：读入，按代码与日期查。用 devkit 的 `gearbench` 量（用法与 `bench/` 的约定见 devkit 的 README），读数写进 [`candidates.yaml`](candidates.yaml)。

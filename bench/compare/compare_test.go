@@ -3,7 +3,6 @@ package compare
 import (
 	"fmt"
 	"os"
-	"path/filepath"
 	"runtime"
 	"strings"
 	"syscall"
@@ -11,69 +10,54 @@ import (
 	"time"
 )
 
-type prepared struct {
-	part   Part
-	probes []Probe
-	files  []string
-}
-
-func prepare(tb testing.TB, names []string) []prepared {
+func parts(tb testing.TB) []Part {
 	tb.Helper()
-	parts, err := Find(names)
-	if err != nil {
-		tb.Fatal(err)
-	}
-	dir := tb.TempDir()
-	var out []prepared
-	for _, p := range parts {
-		gpk, err := p.GPK()
-		if err != nil {
-			tb.Fatal(err)
-		}
-		probes, err := p.Probes(gpk)
-		if err != nil {
-			tb.Fatal(err)
-		}
-		pr := prepared{part: p, probes: probes}
-		for i, c := range Candidates {
-			b, err := c.Encode(gpk)
-			if err != nil {
-				tb.Fatal(err)
-			}
-			path := filepath.Join(dir, fmt.Sprintf("%d-%d%s", len(out), i, c.Ext))
-			if err := os.WriteFile(path, b, 0o644); err != nil {
-				tb.Fatal(err)
-			}
-			pr.files = append(pr.files, path)
-		}
-		out = append(out, pr)
-	}
-	return out
-}
-
-func parts() []string {
 	var names []string
 	for _, n := range strings.Split(os.Getenv("PARTS"), "\n") {
 		if n != "" {
 			names = append(names, n)
 		}
 	}
-	return names
+	ps, err := Find(names)
+	if err != nil {
+		tb.Fatal(err)
+	}
+	return ps
+}
+
+func files(tb testing.TB) []string {
+	tb.Helper()
+	dir := tb.TempDir()
+	var out []string
+	for i, c := range Candidates {
+		sub := fmt.Sprintf("%s/c%d", dir, i)
+		if err := os.Mkdir(sub, 0o750); err != nil {
+			tb.Fatal(err)
+		}
+		path, err := Write(c, sub)
+		if err != nil {
+			tb.Fatal(err)
+		}
+		out = append(out, path)
+	}
+	return out
 }
 
 func TestCorrectness(t *testing.T) {
-	for _, p := range prepare(t, parts()) {
-		ref, err := Candidates[0].Load(p.files[0])
-		if err != nil {
-			t.Fatal(err)
-		}
+	paths := files(t)
+	probes := Probes()
+	ref, err := Candidates[0].Load(paths[0])
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, p := range parts(t) {
 		for i, c := range Candidates {
-			tab, err := c.Load(p.files[i])
+			tab, err := c.Load(paths[i])
 			if err != nil {
 				t.Fatal(err)
 			}
 			wrong := 0
-			for _, pr := range p.probes {
+			for _, pr := range probes {
 				wr, ws := Resolve(ref, pr.Index, pr.Key, pr.Day)
 				gr, gs := Resolve(tab, pr.Index, pr.Key, pr.Day)
 				if gs != ws || (wr >= 0 && (gr < 0 || tab.Value(gr, "name") != ref.Value(wr, "name"))) {
@@ -81,10 +65,9 @@ func TestCorrectness(t *testing.T) {
 				}
 			}
 			if wrong > 0 {
-				t.Errorf("%s %s: %d of %d probes differ", p.part.Name, c.Name, wrong, len(p.probes))
+				t.Errorf("%s %s: %d of %d probes differ", p.Name, c.Name, wrong, len(probes))
 			}
-			st, _ := os.Stat(p.files[i])
-			t.Logf("CASES\t%s\t%s\t%d/%d\tsize %d", p.part.Name, c.Name, len(p.probes)-wrong, len(p.probes), st.Size())
+			t.Logf("CASES\t%s\t%s\t%d/%d", p.Name, c.Name, len(probes)-wrong, len(probes))
 		}
 	}
 }
@@ -95,7 +78,7 @@ func cpuTime() time.Duration {
 	return time.Duration(u.Utime.Nano() + u.Stime.Nano())
 }
 
-func measure(b *testing.B, per int, unit string, f func()) {
+func measure(b *testing.B, per int, f func()) {
 	var m0, m1 runtime.MemStats
 	runtime.GC()
 	runtime.ReadMemStats(&m0)
@@ -108,42 +91,43 @@ func measure(b *testing.B, per int, unit string, f func()) {
 	wall, cpu := time.Since(wall0), cpuTime()-cpu0
 	runtime.ReadMemStats(&m1)
 	b.ReportMetric(0, "ns/op")
-	b.ReportMetric(float64(wall.Nanoseconds())/float64(n), "ns/"+unit)
-	b.ReportMetric(float64(cpu.Nanoseconds())/float64(n), "cpu-ns/"+unit)
-	b.ReportMetric(float64(m1.TotalAlloc-m0.TotalAlloc)/float64(n), "B/"+unit)
-	b.ReportMetric(float64(m1.Mallocs-m0.Mallocs)/float64(n), "allocs/"+unit)
+	b.ReportMetric(float64(wall.Nanoseconds())/float64(n), "ns/value")
+	b.ReportMetric(float64(cpu.Nanoseconds())/float64(n), "cpu-ns/value")
+	b.ReportMetric(float64(m1.TotalAlloc-m0.TotalAlloc)/float64(n), "B/value")
+	b.ReportMetric(float64(m1.Mallocs-m0.Mallocs)/float64(n), "allocs/value")
 }
 
-func BenchmarkLoad(b *testing.B) {
-	for pi, p := range prepare(b, parts()) {
-		for ci, c := range Candidates {
-			b.Run(fmt.Sprintf("p%d/c%d", pi, ci), func(b *testing.B) {
-				measure(b, 1, "load", func() {
-					if _, err := c.Load(p.files[ci]); err != nil {
-						b.Fatal(err)
-					}
-				})
-			})
-		}
-	}
-}
-
-func BenchmarkLookup(b *testing.B) {
-	for pi, p := range prepare(b, parts()) {
-		for ci, c := range Candidates {
-			tab, err := c.Load(p.files[ci])
-			if err != nil {
-				b.Fatal(err)
-			}
-			b.Run(fmt.Sprintf("p%d/c%d", pi, ci), func(b *testing.B) {
-				measure(b, len(p.probes), "value", func() {
-					for _, pr := range p.probes {
-						if r, _ := Resolve(tab, pr.Index, pr.Key, pr.Day); r >= 0 {
-							_ = tab.Value(r, "name")
+func BenchmarkFormat(b *testing.B) {
+	ps := parts(b)
+	paths := files(b)
+	probes := Probes()
+	for _, p := range ps {
+		b.Run(BenchPart(p.Name), func(b *testing.B) {
+			for ci, c := range Candidates {
+				if !p.Lookup {
+					b.Run(fmt.Sprintf("c%d", ci), func(b *testing.B) {
+						measure(b, 1, func() {
+							if _, err := c.Load(paths[ci]); err != nil {
+								b.Fatal(err)
+							}
+						})
+					})
+					continue
+				}
+				tab, err := c.Load(paths[ci])
+				if err != nil {
+					b.Fatal(err)
+				}
+				b.Run(fmt.Sprintf("c%d", ci), func(b *testing.B) {
+					measure(b, len(probes), func() {
+						for _, pr := range probes {
+							if r, _ := Resolve(tab, pr.Index, pr.Key, pr.Day); r >= 0 {
+								_ = tab.Value(r, "name")
+							}
 						}
-					}
+					})
 				})
-			})
-		}
+			}
+		})
 	}
 }

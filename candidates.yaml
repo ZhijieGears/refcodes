@@ -1,14 +1,22 @@
 lang: go
 functions:
   标准码表：国家与地区（ISO 3166）、语言（ISO 639）、行业（ISIC 与各国的版本）、职业（ISCO 与各国的版本）、各国的民族与学历码表:
-    - part: 数据包的格式（各张码表共用）
+    - part: 数据包的格式：读入
       status: 进行中
-      note: 格式在 gearkit 的 datapack 里，各 Gear 共用；合成的 1000 行与 100 万行（号段、税则这类大表的规模）上比读入、常驻内存与按代码和日期查
+      note: 格式在 gearkit 的 go/datapack 里，各 Gear 共用；数据是合成的 100 万行（号段、税则这类大表的规模），每个条目两段时间；一个值是从页缓存读入整张表一次；常驻内存是读入并查完 1000 个代码后的堆，mmap 映射的文件页不在堆里（由页缓存承担，可被回收）
       refs: [{title: launchpad docs/platform/gears.md 3.3 节（数据包）}]
       candidates:
-        - {own: true, lang: go, name: 排好序的二进制（gpk），读进内存后二分查找}
-        - {own: true, lang: go, name: 同一个 gpk 文件用 mmap 映射}
-        - {own: true, lang: go, name: JSON，读入时解码并建 map 索引}
+        - {own: true, lang: go}
+        - {name: gpk 用 mmap 映射（syscall.Mmap）, project: https://pkg.go.dev/syscall, version: go1.27.4, lang: go, license: BSD-3-Clause}
+        - {name: JSON（encoding/json）解码后建 map 索引, project: https://pkg.go.dev/encoding/json, version: go1.27.4, lang: go, license: BSD-3-Clause}
+    - part: 数据包的格式：按代码与日期查
+      status: 进行中
+      note: 格式在 gearkit 的 go/datapack 里，各 Gear 共用；数据是合成的 100 万行（号段、税则这类大表的规模），每个条目两段时间；一个值是按代码与日期查一次并读一列；常驻内存是读入并查完 1000 个代码后的堆，mmap 映射的文件页不在堆里（由页缓存承担，可被回收）
+      refs: [{title: launchpad docs/platform/gears.md 3.3 节（数据包）}]
+      candidates:
+        - {own: true, lang: go}
+        - {name: gpk 用 mmap 映射（syscall.Mmap）, project: https://pkg.go.dev/syscall, version: go1.27.4, lang: go, license: BSD-3-Clause}
+        - {name: JSON（encoding/json）解码后建 map 索引, project: https://pkg.go.dev/encoding/json, version: go1.27.4, lang: go, license: BSD-3-Clause}
     - part: 国家与地区（ISO 3166-1）
       status: 进行中
       note: 由项目提供，从项目的 CSV 构建；没有既是官方、又能再分发、又带启用与停用日期的来源

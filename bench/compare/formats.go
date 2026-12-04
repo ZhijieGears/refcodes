@@ -18,29 +18,30 @@ type Table interface {
 }
 
 type Candidate struct {
-	Name   string
-	Ext    string
-	Encode func(gpk []byte) ([]byte, error)
-	Load   func(path string) (Table, error)
+	Name      string
+	Footprint string
+	Ext       string
+	Encode    func(gpk []byte) ([]byte, error)
+	Load      func(path string) (Table, error)
 }
 
 const Own = "自己写"
 
 var Candidates = []Candidate{
 	{
-		Name: Own + "：排好序的二进制（gpk），读进内存后直接二分查找", Ext: ".gpk",
+		Name: Own, Footprint: "gpk", Ext: ".gpk",
 		Encode: func(gpk []byte) ([]byte, error) { return gpk, nil },
 		Load: func(path string) (Table, error) {
 			return loadGPK(datapack.Open(filepath.Dir(path), filepath.Base(path)))
 		},
 	},
 	{
-		Name: Own + "：同一个 gpk 文件用 mmap 映射，不读进堆", Ext: ".gpk",
+		Name: "gpk 用 mmap 映射（syscall.Mmap）", Footprint: "mmap", Ext: ".gpk",
 		Encode: func(gpk []byte) ([]byte, error) { return gpk, nil },
 		Load:   loadMmap,
 	},
 	{
-		Name: "JSON，读入时解码成结构体并建 map 索引", Ext: ".json",
+		Name: "JSON（encoding/json）解码后建 map 索引", Footprint: "json", Ext: ".json",
 		Encode: encodeJSON, Load: loadJSON,
 	},
 }
