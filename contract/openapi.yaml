@@ -20,11 +20,10 @@ paths:
         installed with `serve --fetch` or by the project's setup):
         dbip-country-lite: the country of an IP address, from DB-IP's IP to Country Lite (IP Geolocation by DB-IP,
         https://db-ip.com, CC BY 4.0: an application showing or using the results must credit DB-IP.com, and a web
-        page must link to https://db-ip.com). Each monthly release counts from the first day of its month; a range
-        that changes or disappears in a release ends there, so the table answers for any date since its first
-        release (an earlier date is not_yet_valid). Key: ip (an IPv4 or IPv6 address; an IPv4-mapped IPv6 address
-        reads as its IPv4 address; anything else is unknown). Fields: start and end (the range, both included),
-        country (ISO 3166-1 alpha-2; ZZ for unassigned and reserved space).
+        page must link to https://db-ip.com). A snapshot: the latest monthly release only, without history, so the
+        date of the request is ignored and entries have no valid_from or valid_to. Key: ip (an IPv4 or IPv6
+        address; an IPv4-mapped IPv6 address reads as its IPv4 address; anything else is unknown). Fields: start
+        and end (the range, both included), country (ISO 3166-1 alpha-2; ZZ for unassigned and reserved space).
         Provided by the project (built from the official files with `go run github.com/ZhijieGears/refcodes/data/build`,
         `fetch` then `build`, or from the project's CSV with `csv`; columns and keys are in gear.yaml under provided):
         iso3166-1: ISO 3166-1 country codes, from the project's CSV. Keys: alpha2, alpha3, numeric, entity.
@@ -93,7 +92,7 @@ components:
         date:
           type: string
           format: date
-          description: The date the codes are read at; today (UTC) when left out
+          description: The date the codes are read at; today (UTC) when left out; ignored by snapshot tables
         values:
           type: array
           minItems: 1

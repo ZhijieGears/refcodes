@@ -41,17 +41,17 @@ functions:
   IP 归属地:
     - part: IP 归属地：读入
       status: 进行中
-      note: 数据是 DB-IP 的 IP to Country Lite；自己写的是这个 Gear 发布的数据包（gearkit 的 .gpk 加范围索引，2026-10 到 2026-12 三期并成有效期，92 万行），MMDB 只有 2026-12 一期、没有历史，比的是读入同一个来源的代价；一个值是从页缓存读入整张表一次；常驻内存是读入并查完 1000 个地址后的堆，MMDB 的文件页不在堆里（maxminddb-golang 用 mmap，由页缓存承担）
+      note: 数据是 DB-IP 的 IP to Country Lite；两者都是 2026-12 那一期：自己写的是这个 Gear 发布的快照数据包（gearkit 的 .gpk 加范围索引，71 万行），另一个是 DB-IP 同一期的 MMDB；一个值是从页缓存读入整张表一次；常驻内存是读入并查完 1000 个地址后的堆，MMDB 的文件页不在堆里（maxminddb-golang 用 mmap，由页缓存承担）
       refs:
         - {title: DB-IP IP to Country Lite（CC BY 4.0）, url: https://db-ip.com/db/download/ip-to-country-lite}
       candidates:
         - {own: true, lang: go}
-        - {name: MMDB（oschwald/maxminddb-golang）读 DB-IP 的 MMDB，只有一期, project: https://github.com/oschwald/maxminddb-golang, version: v2.9.1, lang: go, license: ISC}
+        - {name: MMDB（oschwald/maxminddb-golang）读 DB-IP 的 MMDB, project: https://github.com/oschwald/maxminddb-golang, version: v2.9.1, lang: go, license: ISC}
     - part: IP 归属地：按地址查
       status: 进行中
-      note: 同上一部分的数据；一个值是查一个地址在 2026-12-04 的国家（IPv4 与 2000::/3 里的 IPv6 各一半，随机），自己写的按日期取有效的一段；两者对 1000 个地址的回答一致（ZZ 记作没有）
+      note: 同上一部分的数据；一个值是查一个地址在 2026-12-04 的国家（IPv4 与 2000::/3 里的 IPv6 各一半，随机），两者对 1000 个地址的回答一致（ZZ 记作没有）
       refs:
         - {title: DB-IP IP to Country Lite（CC BY 4.0）, url: https://db-ip.com/db/download/ip-to-country-lite}
       candidates:
         - {own: true, lang: go, cases: 1000/1000}
-        - {name: MMDB（oschwald/maxminddb-golang）读 DB-IP 的 MMDB，只有一期, project: https://github.com/oschwald/maxminddb-golang, version: v2.9.1, lang: go, license: ISC, cases: 1000/1000}
+        - {name: MMDB（oschwald/maxminddb-golang）读 DB-IP 的 MMDB, project: https://github.com/oschwald/maxminddb-golang, version: v2.9.1, lang: go, license: ISC, cases: 1000/1000}

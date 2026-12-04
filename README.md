@@ -28,13 +28,13 @@
 
 | 表 | 来源 | 历史 |
 | --- | --- | --- |
-| `dbip-country-lite` | DB-IP 的 IP to Country Lite（每月一份全表，CC BY 4.0）。键 `ip`：IPv4 或 IPv6 地址，IPv4 映射的 IPv6 地址按 IPv4 查；字段 `start`、`end`（范围，两端都含）、`country`（ISO 3166-1 两字母，`ZZ` 是未分配与保留的地址） | 每一期从当月 1 日算起；一段范围在下一期变了或没了就在那一期封口，所以能按日期回答第一期以来的任何一天；第一期之前的日期回 `not_yet_valid` |
+| `dbip-country-lite` | DB-IP 的 IP to Country Lite（每月一份全表，CC BY 4.0）。键 `ip`：IPv4 或 IPv6 地址，IPv4 映射的 IPv6 地址按 IPv4 查；字段 `start`、`end`（范围，两端都含）、`country`（ISO 3166-1 两字母，`ZZ` 是未分配与保留的地址） | 快照：只有取回时最新的一期，不带历史，查询忽略日期，条目没有起止日期 |
 
 **署名**（CC BY 4.0 的要求，DB-IP 的下载页 https://db-ip.com/db/download/ip-to-country-lite）：用这张表的结果的应用要注明数据来自 DB-IP.com；网页上显示或用到结果的页面要链接到 https://db-ip.com，例如 `<a href='https://db-ip.com'>IP Geolocation by DB-IP</a>`。同样的署名写在 `gear.yaml` 的 `data:`、数据包的元数据与每个 Release 的说明里。
 
-来源存档在 [`data/dbip-country-lite/sources/`](data/dbip-country-lite/sources/)，`sources.json` 记着每个文件的网址、取回日期与 sha256。DB-IP 只留最近的几期（2026-12-04 能取到 2026-10 到 2026-12 三期），所以每月发一版：
+来源存档在 [`data/dbip-country-lite/sources/`](data/dbip-country-lite/sources/)，只有构建用的那一期（更早的在 Git 的历史里），`sources.json` 记着网址、取回日期与 sha256。需要更新时手动发一版：
 
-1. `go run ./data/build fetch dbip-country-lite data/dbip-country-lite/sources`：取回当月与前两个月的三期：内容没变的不改记录，存档里更早的期不动；当月那期还没发布时报 404、什么都不改，过一两天再取。隔了三期以上没取，中间缺的期取不回来，那几个月的变化记在下一期取到的日期上。
+1. `go run ./data/build fetch dbip-country-lite data/dbip-country-lite/sources`：取回当月那一期，换掉存档里的旧期；当月那期还没发布时报 404、什么都不改，过一两天再取。
 2. `go run ./data/build build dbip-country-lite data/dbip-country-lite/sources dist`，把印出的版本、大小与 sha256 写进 `gear.yaml`，跑测试，提交。
 3. 在这个提交上打 `data/dbip-country-lite/<版本>` 并推送，CI 构建、核对并发布 Release（ZhijieGears/.github 的 `go-gear-data.yml`）。
 
@@ -55,4 +55,4 @@
 还没有测量。[`bench/`](bench/) 有两组比较，用 devkit 的 `gearbench` 量（用法与 `bench/` 的约定见 devkit 的 README），读数写进 [`candidates.yaml`](candidates.yaml)：
 
 - 数据包的格式：排好序的二进制读进内存（gearkit 的 `.gpk`）、同一个文件用 mmap 映射、JSON 解码后建 map；数据是合成的 100 万行（号段、税则这类大表的规模）。两部分：读入，按代码与日期查。
-- IP 归属地：这个 Gear 发布的 `dbip-country-lite` 数据包（`.gpk` 的范围索引，三期并成有效期）与 DB-IP 同一来源的 MMDB（`maxminddb-golang`，只有一期，[`bench/testdata/`](bench/testdata/)）。两部分：读入，按地址查。
+- IP 归属地：这个 Gear 发布的 `dbip-country-lite` 数据包（`.gpk` 的范围索引）与 DB-IP 同一期的 MMDB（`maxminddb-golang`，[`bench/testdata/`](bench/testdata/)）。两部分：读入，按地址查。

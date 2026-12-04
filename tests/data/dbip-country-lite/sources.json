@@ -1,17 +1,5 @@
 [
  {
-  "file": "dbip-country-lite-2026-10.csv.gz",
-  "url": "https://download.db-ip.com/free/dbip-country-lite-2026-10.csv.gz",
-  "retrieved": "2026-12-04",
-  "sha256": "8f4c2f7355038c6e86ce83c479e213d3ad52a4fd27f276173f45bbda9fcf9a00"
- },
- {
-  "file": "dbip-country-lite-2026-11.csv.gz",
-  "url": "https://download.db-ip.com/free/dbip-country-lite-2026-11.csv.gz",
-  "retrieved": "2026-12-04",
-  "sha256": "04c516d6e1c87238731a4fef69b74ce76b22071146a7972c95e6af4a02fc969a"
- },
- {
   "file": "dbip-country-lite-2026-12.csv.gz",
   "url": "https://download.db-ip.com/free/dbip-country-lite-2026-12.csv.gz",
   "retrieved": "2026-12-04",

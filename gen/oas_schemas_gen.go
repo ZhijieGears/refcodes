@@ -108,7 +108,7 @@ type LookupRequest struct {
 	Table string `json:"table"`
 	// Which code the values are, for example alpha3.
 	Key string `json:"key"`
-	// The date the codes are read at; today (UTC) when left out.
+	// The date the codes are read at; today (UTC) when left out; ignored by snapshot tables.
 	Date   OptDate  `json:"date"`
 	Values []string `json:"values"`
 }

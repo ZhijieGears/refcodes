@@ -39,23 +39,23 @@ func (c *codeRecorder) Unwrap() http.ResponseWriter {
 // data, installed with `serve --fetch` or by the project's setup): dbip-country-lite: the country of
 // an IP address, from DB-IP's IP to Country Lite (IP Geolocation by DB-IP, https://db-ip.com, CC BY
 // 4.0: an application showing or using the results must credit DB-IP.com, and a web page must link to
-// https://db-ip.com). Each monthly release counts from the first day of its month; a range that
-// changes or disappears in a release ends there, so the table answers for any date since its first
-// release (an earlier date is not_yet_valid). Key: ip (an IPv4 or IPv6 address; an IPv4-mapped IPv6
-// address reads as its IPv4 address; anything else is unknown). Fields: start and end (the range, both
-// included), country (ISO 3166-1 alpha-2; ZZ for unassigned and reserved space). Provided by the
-// project (built from the official files with `go run github.com/ZhijieGears/refcodes/data/build`,
-// `fetch` then `build`, or from the project's CSV with `csv`; columns and keys are in gear.yaml under
-// provided): iso3166-1: ISO 3166-1 country codes, from the project's CSV. Keys: alpha2, alpha3,
-// numeric, entity. iso639-2: ISO 639-2 language codes from the ISO 639-2 Registration Authority
-// (Library of Congress), with the dated additions, code changes and deprecations since ISO 639-1:1988
-// and ISO 639-2:1998; codes in the tables before those changes have no start date. Keys: alpha3 (the
-// bibliographic or the terminology code), alpha2 (ISO 639-1), entity. Names are the current names;
-// name changes are not kept as periods. iso639-3: ISO 639-3 language codes from the ISO 639-3
-// Registration Authority (SIL International), with the retired codes until the date their retirement
-// took effect, the reason (C change, D duplicate, N non-existent, S split, M merge), the code to use
-// instead and the remedy. Keys: id, part1, part2. A table with an entity key links the periods of one
-// entry: a withdrawn result carries the period that followed it as successor.
+// https://db-ip.com). A snapshot: the latest monthly release only, without history, so the date of the
+// request is ignored and entries have no valid_from or valid_to. Key: ip (an IPv4 or IPv6 address; an
+// IPv4-mapped IPv6 address reads as its IPv4 address; anything else is unknown). Fields: start and end
+// (the range, both included), country (ISO 3166-1 alpha-2; ZZ for unassigned and reserved space).
+// Provided by the project (built from the official files with
+// `go run github.com/ZhijieGears/refcodes/data/build`, `fetch` then `build`, or from the project's CSV
+// with `csv`; columns and keys are in gear.yaml under provided): iso3166-1: ISO 3166-1 country codes,
+// from the project's CSV. Keys: alpha2, alpha3, numeric, entity. iso639-2: ISO 639-2 language codes
+// from the ISO 639-2 Registration Authority (Library of Congress), with the dated additions, code
+// changes and deprecations since ISO 639-1:1988 and ISO 639-2:1998; codes in the tables before those
+// changes have no start date. Keys: alpha3 (the bibliographic or the terminology code), alpha2 (ISO
+// 639-1), entity. Names are the current names; name changes are not kept as periods. iso639-3: ISO
+// 639-3 language codes from the ISO 639-3 Registration Authority (SIL International), with the retired
+// codes until the date their retirement took effect, the reason (C change, D duplicate, N
+// non-existent, S split, M merge), the code to use instead and the remedy. Keys: id, part1, part2. A
+// table with an entity key links the periods of one entry: a withdrawn result carries the period that
+// followed it as successor.
 //
 // POST /codes/lookup
 func (s *Server) handleLookupCodesRequest(args [0]string, argsEscaped bool, w http.ResponseWriter, r *http.Request) {

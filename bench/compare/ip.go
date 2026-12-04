@@ -21,7 +21,7 @@ import (
 
 // The MMDB file is DB-IP's IP to Country Lite of 2026-12 in MaxMind DB format
 // (https://download.db-ip.com/free/dbip-country-lite-2026-12.mmdb.gz, CC BY
-// 4.0, retrieved 2026-12-04), the same month as the newest CSV in the archive;
+// 4.0, retrieved 2026-12-04), the same month as the CSV in the archive;
 // it holds no record for unassigned and reserved space, which the CSV marks ZZ.
 const mmdbFile = "dbip-country-lite-2026-12.mmdb.gz"
 
@@ -31,7 +31,7 @@ var ipCountry = Suite{
 	Probes: ipProbes,
 	Candidates: []Candidate{
 		{Name: Own, Footprint: "ip-gpk", Write: writeIPGPK, Load: loadIPGPK},
-		{Name: "MMDB（oschwald/maxminddb-golang）读 DB-IP 的 MMDB，只有一期", Footprint: "ip-mmdb", Write: writeMMDB, Load: loadMMDB},
+		{Name: "MMDB（oschwald/maxminddb-golang）读 DB-IP 的 MMDB", Footprint: "ip-mmdb", Write: writeMMDB, Load: loadMMDB},
 	},
 }
 

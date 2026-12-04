@@ -1,6 +1,6 @@
 {
  "operation": "lookupCodes",
- "note": "iso639-2: tests/data/iso639-2 is an excerpt of the ISO 639-2 Registration Authority's files (Library of Congress), https://www.loc.gov/standards/iso639-2/ISO-639-2_utf-8.txt and https://www.loc.gov/standards/iso639-2/php/code_changes.php, retrieved 2026-12-04, built with the iso639-2 recipe. Serbian: the bibliographic code scc was deprecated in favour of srp on 2008-06-28. Moldavian (mo, mol) was deprecated on 2008-11-03. Montenegrin (cnr) was added on 2017-12-21. The ISO 639-1 code bh was deprecated on 2021-05-25 in favour of bih. Hebrew changed from iw to he on 1989-03-11. Javanese changed from jw and jaw to jv and jav on 2001-08-13. qaa-qtz is reserved for local use. iso639-3: tests/data/iso639-3 is an excerpt of the ISO 639-3 Registration Authority's tables (SIL International), https://iso639-3.sil.org/code_tables/download_tables, retrieved 2026-12-04: fri was retired on 2005-11-16 (C, change to fry); bvs was split on 2007-07-18. iso3166-1: tests/data/iso3166-1.csv is an example of a table a project provides as CSV, with withdrawal dates as in Debian iso-codes 4.20.1 (iso_3166-3.json): BU replaced by MM on 1989-12-05, Czechoslovakia (CS) withdrawn on 1993-06-15, Serbia and Montenegro (CS, SCG) from 2003-07-23 to 2006-09-26. dbip-country-lite: tests/data/dbip-country-lite is an excerpt of DB-IP's IP to Country Lite files of 2026-10, 2026-11 and 2026-12 (https://db-ip.com, CC BY 4.0), retrieved 2026-12-04, built with the dbip-country-lite recipe: 1.32.192.0-1.32.197.255 was HK in October, split among HK, JP and SG in November, and partly merged back to HK in December; 2001:218::-2001:218:200f:0:ffff:ffff:ffff:ffff was JP until November and split in December with US in 2001:218:2000:d::-2001:218:2000:52:ffff:ffff:ffff:ffff.",
+ "note": "iso639-2: tests/data/iso639-2 is an excerpt of the ISO 639-2 Registration Authority's files (Library of Congress), https://www.loc.gov/standards/iso639-2/ISO-639-2_utf-8.txt and https://www.loc.gov/standards/iso639-2/php/code_changes.php, retrieved 2026-12-04, built with the iso639-2 recipe. Serbian: the bibliographic code scc was deprecated in favour of srp on 2008-06-28. Moldavian (mo, mol) was deprecated on 2008-11-03. Montenegrin (cnr) was added on 2017-12-21. The ISO 639-1 code bh was deprecated on 2021-05-25 in favour of bih. Hebrew changed from iw to he on 1989-03-11. Javanese changed from jw and jaw to jv and jav on 2001-08-13. qaa-qtz is reserved for local use. iso639-3: tests/data/iso639-3 is an excerpt of the ISO 639-3 Registration Authority's tables (SIL International), https://iso639-3.sil.org/code_tables/download_tables, retrieved 2026-12-04: fri was retired on 2005-11-16 (C, change to fry); bvs was split on 2007-07-18. iso3166-1: tests/data/iso3166-1.csv is an example of a table a project provides as CSV, with withdrawal dates as in Debian iso-codes 4.20.1 (iso_3166-3.json): BU replaced by MM on 1989-12-05, Czechoslovakia (CS) withdrawn on 1993-06-15, Serbia and Montenegro (CS, SCG) from 2003-07-23 to 2006-09-26. dbip-country-lite: tests/data/dbip-country-lite is an excerpt of DB-IP's IP to Country Lite file of 2026-12 (https://db-ip.com, CC BY 4.0), retrieved 2026-12-04, built with the dbip-country-lite recipe; the table is a snapshot, so the date of a lookup does not change its result.",
  "cases": [
   {
    "params": {
@@ -548,49 +548,11 @@
   {
    "params": {
     "table": "dbip-country-lite",
-    "key": "ip",
-    "date": "2026-10-15"
+    "key": "ip"
    },
    "value": "1.32.193.5",
    "status": "valid",
    "entry": {
-    "valid_from": "2026-10-01",
-    "valid_to": "2026-11-01",
-    "fields": {
-     "start": "1.32.192.0",
-     "end": "1.32.197.255",
-     "country": "HK"
-    }
-   }
-  },
-  {
-   "params": {
-    "table": "dbip-country-lite",
-    "key": "ip",
-    "date": "2026-11-15"
-   },
-   "value": "1.32.193.5",
-   "status": "valid",
-   "entry": {
-    "valid_from": "2026-11-01",
-    "valid_to": "2026-12-01",
-    "fields": {
-     "start": "1.32.193.0",
-     "end": "1.32.193.255",
-     "country": "JP"
-    }
-   }
-  },
-  {
-   "params": {
-    "table": "dbip-country-lite",
-    "key": "ip",
-    "date": "2026-12-04"
-   },
-   "value": "1.32.193.5",
-   "status": "valid",
-   "entry": {
-    "valid_from": "2026-12-01",
     "fields": {
      "start": "1.32.192.0",
      "end": "1.32.195.255",
@@ -602,12 +564,26 @@
    "params": {
     "table": "dbip-country-lite",
     "key": "ip",
-    "date": "2026-12-04"
+    "date": "1990-01-01"
+   },
+   "value": "1.32.193.5",
+   "status": "valid",
+   "entry": {
+    "fields": {
+     "start": "1.32.192.0",
+     "end": "1.32.195.255",
+     "country": "HK"
+    }
+   }
+  },
+  {
+   "params": {
+    "table": "dbip-country-lite",
+    "key": "ip"
    },
    "value": "1.32.197.9",
    "status": "valid",
    "entry": {
-    "valid_from": "2026-11-01",
     "fields": {
      "start": "1.32.197.0",
      "end": "1.32.197.255",
@@ -618,13 +594,11 @@
   {
    "params": {
     "table": "dbip-country-lite",
-    "key": "ip",
-    "date": "2026-12-04"
+    "key": "ip"
    },
    "value": "::ffff:1.32.197.9",
    "status": "valid",
    "entry": {
-    "valid_from": "2026-11-01",
     "fields": {
      "start": "1.32.197.0",
      "end": "1.32.197.255",
@@ -635,13 +609,11 @@
   {
    "params": {
     "table": "dbip-country-lite",
-    "key": "ip",
-    "date": "2026-12-04"
+    "key": "ip"
    },
    "value": "1.32.196.1",
    "status": "valid",
    "entry": {
-    "valid_from": "2026-11-01",
     "fields": {
      "start": "1.32.196.0",
      "end": "1.32.196.255",
@@ -652,31 +624,11 @@
   {
    "params": {
     "table": "dbip-country-lite",
-    "key": "ip",
-    "date": "2026-11-20"
+    "key": "ip"
    },
    "value": "2001:218:2000:20::1",
    "status": "valid",
    "entry": {
-    "valid_from": "2026-10-01",
-    "valid_to": "2026-12-01",
-    "fields": {
-     "start": "2001:218::",
-     "end": "2001:218:200f:0:ffff:ffff:ffff:ffff",
-     "country": "JP"
-    }
-   }
-  },
-  {
-   "params": {
-    "table": "dbip-country-lite",
-    "key": "ip",
-    "date": "2026-12-04"
-   },
-   "value": "2001:218:2000:20::1",
-   "status": "valid",
-   "entry": {
-    "valid_from": "2026-12-01",
     "fields": {
      "start": "2001:218:2000:d::",
      "end": "2001:218:2000:52:ffff:ffff:ffff:ffff",
@@ -687,13 +639,11 @@
   {
    "params": {
     "table": "dbip-country-lite",
-    "key": "ip",
-    "date": "2026-12-04"
+    "key": "ip"
    },
    "value": "2001:218:2000:60::1",
    "status": "valid",
    "entry": {
-    "valid_from": "2026-12-01",
     "fields": {
      "start": "2001:218:2000:53::",
      "end": "2001:218:4000:5:ffff:ffff:ffff:ffff",
@@ -704,13 +654,11 @@
   {
    "params": {
     "table": "dbip-country-lite",
-    "key": "ip",
-    "date": "2026-12-04"
+    "key": "ip"
    },
    "value": "230.1.2.3",
    "status": "valid",
    "entry": {
-    "valid_from": "2026-10-01",
     "fields": {
      "start": "224.0.0.0",
      "end": "255.255.255.255",
@@ -721,26 +669,7 @@
   {
    "params": {
     "table": "dbip-country-lite",
-    "key": "ip",
-    "date": "2026-09-01"
-   },
-   "value": "1.32.193.5",
-   "status": "not_yet_valid",
-   "entry": {
-    "valid_from": "2026-10-01",
-    "valid_to": "2026-11-01",
-    "fields": {
-     "start": "1.32.192.0",
-     "end": "1.32.197.255",
-     "country": "HK"
-    }
-   }
-  },
-  {
-   "params": {
-    "table": "dbip-country-lite",
-    "key": "ip",
-    "date": "2026-12-04"
+    "key": "ip"
    },
    "value": "1.32.198.0",
    "status": "unknown"
@@ -748,8 +677,7 @@
   {
    "params": {
     "table": "dbip-country-lite",
-    "key": "ip",
-    "date": "2026-12-04"
+    "key": "ip"
    },
    "value": "1.32.193.5/24",
    "status": "unknown"
