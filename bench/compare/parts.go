@@ -13,6 +13,7 @@ type Probe struct {
 
 type Table interface {
 	Answer(p Probe) string
+	Close() error
 }
 
 type Candidate struct {

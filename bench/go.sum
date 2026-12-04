@@ -1,5 +1,5 @@
-github.com/ZhijieGears/gearkit/go v0.2.0 h1:nZk3ZmNF8ysjsnClrVvalaMZGncvVpTSpjhXnUthZf0=
-github.com/ZhijieGears/gearkit/go v0.2.0/go.mod h1:7ltc2zUQ8sFJIyxahunkOBYz/YnXPehSgrwC6/ch0Wo=
+github.com/ZhijieGears/gearkit/go v0.2.1 h1:TnEODbleApkFD8TFFg2ayeNGMMJWobD5H5NjkVFCSvU=
+github.com/ZhijieGears/gearkit/go v0.2.1/go.mod h1:7ltc2zUQ8sFJIyxahunkOBYz/YnXPehSgrwC6/ch0Wo=
 github.com/cespare/xxhash/v2 v2.3.0 h1:UL815xU9SqsFlibzuggzjXhog7bL6oX9BbNZnL2UFvs=
 github.com/cespare/xxhash/v2 v2.3.0/go.mod h1:VGX0DQ3Q6kWi7AoAeZDth3/j3BFtOZR5XLFGgcrjCOs=
 github.com/dlclark/regexp2/v2 v2.13.3 h1:yaOp65mbYbiTPk4kYd3MLa35486bjjHC4PYxaojrRCY=

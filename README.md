@@ -54,19 +54,15 @@
 
 各项读数在 [`candidates.yaml`](candidates.yaml)，原始输出在 [`bench/results/`](bench/results/)，对比程序在 [`bench/`](bench/)（单独的模块，候选库不进这个 Gear 的依赖）。两组比较：
 
-- **数据包的格式**：合成的 100 万行（号段、税则这类大表的规模），比整个 `.gpk` 读进内存（gearkit 现在的做法）、同一个文件用 mmap 映射、JSON 解码后建 map。
-- **IP 归属地**：这个 Gear 发布的 `dbip-country-lite`（`.gpk` 的范围索引）与 DB-IP 同一期的 MMDB（`maxminddb-golang`，[`bench/testdata/`](bench/testdata/)）。
+- **数据包的格式**：合成的 100 万行（号段、税则这类大表的规模），比 gearkit 现在的 mmap 映射、整个 `.gpk` 读进内存（gearkit go/v0.2.0 及以前的做法）、JSON 解码后建 map。
+- **IP 归属地**：这个 Gear 发布的 `dbip-country-lite`（`.gpk` 的范围索引，mmap 映射）、同一个包整个读进内存，与 DB-IP 同一期的 MMDB（`maxminddb-golang`，[`bench/testdata/`](bench/testdata/)）。
 
 每个候选都先比对 1000 个查询，全部一致。
 
 结论：
 - **JSON 不用**：读入一张 100 万行的表要 1.7–1.9 s，堆约 570 MB；`.gpk` 读进内存是 16–18 ms、69 MB。JSON 查得快一些（每个 0.3–0.4 µs，`.gpk` 0.5–0.8 µs），抵不过读入的代价。
-- **mmap 明显更好，还没有采用，待维护者定**：mmap 映射同一个文件，读入只要 25–28 µs，几乎不占堆；文件页在页缓存里，可以回收，多个进程共用。查询与读进内存在波动之内相同。它的代价有两个：
-  - 要放弃不是 Unix 的平台；
-  - 文件被原地改写时，映射着它的进程会崩（SIGBUS），装数据包要改成写到临时文件再改名。
-  
-  在 gearkit 的 `datapack.Open` 里换掉，接口不变。
-- **IP 归属地用自己的数据包**：MMDB 读入快、不占堆，原因与上一条相同（`maxminddb-golang` 用 mmap）；查询在波动之内相同（0.30–0.37 对 0.32–0.43 µs）。用 MMDB 要多一种格式与依赖，构建、署名与发布也走不了数据包的流程。`.gpk` 改用 mmap 后，这部分差别也就没有了。
+- **用 mmap**：mmap 映射同一个文件，读入只要 25–28 µs，几乎不占堆；文件页在页缓存里，可以回收，多个进程共用。查询与读进内存在波动之内相同。gearkit go/v0.2.1 起 `datapack.Open` 就这样做（只支持 Unix，数据包一律写临时文件再改名替换，见 gearkit 的 README）。整个读进内存的旧做法留在 `bench/` 里作对照；换实现以后要复测。
+- **IP 归属地用自己的数据包**：MMDB 读入快、不占堆，原因与上一条相同（`maxminddb-golang` 用 mmap）；查询在波动之内相同（0.30–0.37 对 0.32–0.43 µs）。用 MMDB 要多一种格式与依赖，构建、署名与发布也走不了数据包的流程。`.gpk` 改用 mmap 后，这部分差别应当没有了，待复测。
 
 测量：Go 1.27.4，Intel i5-12450H，Linux 7.0，性能电源模式，devkit 的 `gearbench` v0.4.0，两轮、每轮每个候选 5 次取中位数。测量时别的程序占着 2.7–4.0 个核，机器不空：
 - 同一候选两轮之间最多差约 1.6 倍，例如 `.gpk` 的查询 754 对 485 ns、IP 表的读入 11.4 对 18.3 ms；

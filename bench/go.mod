@@ -3,7 +3,7 @@ module github.com/ZhijieGears/refcodes/bench
 go 1.27.4
 
 require (
-	github.com/ZhijieGears/gearkit/go v0.2.0
+	github.com/ZhijieGears/gearkit/go v0.2.1
 	github.com/ZhijieGears/refcodes v0.0.0
 	github.com/oschwald/maxminddb-golang/v2 v2.9.1
 )

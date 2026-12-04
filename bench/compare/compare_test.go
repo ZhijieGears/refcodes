@@ -56,6 +56,7 @@ func TestCorrectness(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
+		defer func() { _ = ref.Close() }()
 		for i, c := range p.Suite.Candidates {
 			tab, err := c.Load(ps[i])
 			if err != nil {
@@ -69,6 +70,9 @@ func TestCorrectness(t *testing.T) {
 					}
 					wrong++
 				}
+			}
+			if err := tab.Close(); err != nil {
+				t.Error(err)
 			}
 			if wrong > 0 {
 				t.Errorf("%s %s: %d of %d probes differ", p.Name, c.Name, wrong, len(probes))
@@ -117,7 +121,11 @@ func BenchmarkFormat(b *testing.B) {
 				if !p.Lookup {
 					b.Run(fmt.Sprintf("c%d", ci), func(b *testing.B) {
 						measure(b, 1, func() {
-							if _, err := c.Load(ps[ci]); err != nil {
+							tab, err := c.Load(ps[ci])
+							if err != nil {
+								b.Fatal(err)
+							}
+							if err := tab.Close(); err != nil {
 								b.Fatal(err)
 							}
 						})
@@ -135,6 +143,9 @@ func BenchmarkFormat(b *testing.B) {
 						}
 					})
 				})
+				if err := tab.Close(); err != nil {
+					b.Fatal(err)
+				}
 			}
 		})
 	}

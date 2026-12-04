@@ -4,9 +4,7 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
-	"runtime"
 	"sort"
-	"syscall"
 
 	"github.com/ZhijieGears/gearkit/go/datapack"
 )
@@ -15,6 +13,7 @@ type rowTable interface {
 	Find(index, key string, buf []int) []int
 	Period(row int) (from, to int64)
 	Value(row int, col string) string
+	Close() error
 }
 
 type formatTable struct{ rowTable }
@@ -60,32 +59,21 @@ var formats = Suite{
 		formatCandidate(Own, "gpk", ".gpk", same, func(path string) (rowTable, error) {
 			return datapack.Open(filepath.Dir(path), filepath.Base(path))
 		}),
-		formatCandidate("gpk 用 mmap 映射（syscall.Mmap）", "mmap", ".gpk", same, loadMmap),
+		formatCandidate(ReadIn, "gpk-read", ".gpk", same, func(path string) (rowTable, error) { return readIn(path) }),
 		formatCandidate("JSON（encoding/json）解码后建 map 索引", "json", ".json", encodeJSON, loadJSON),
 	},
 }
 
-func loadMmap(path string) (rowTable, error) {
-	f, err := os.Open(path)
+// ReadIn is how datapack.Open read packages before gearkit go/v0.2.1 mapped
+// them: the whole file read into the Go heap.
+const ReadIn = "gpk 整个读进内存（os.ReadFile 加 datapack.Parse）"
+
+func readIn(path string) (*datapack.Pack, error) {
+	b, err := os.ReadFile(path)
 	if err != nil {
 		return nil, err
 	}
-	defer func() { _ = f.Close() }()
-	st, err := f.Stat()
-	if err != nil {
-		return nil, err
-	}
-	b, err := syscall.Mmap(int(f.Fd()), 0, int(st.Size()), syscall.PROT_READ, syscall.MAP_SHARED)
-	if err != nil {
-		return nil, err
-	}
-	p, err := datapack.Parse(b)
-	if err != nil {
-		_ = syscall.Munmap(b)
-		return nil, err
-	}
-	runtime.AddCleanup(p, func(b []byte) { _ = syscall.Munmap(b) }, b)
-	return p, nil
+	return datapack.Parse(b)
 }
 
 type jsonFile struct {
@@ -151,6 +139,8 @@ func loadJSON(path string) (rowTable, error) {
 	}
 	return t, nil
 }
+
+func (t *jsonTable) Close() error { return nil }
 
 func (t *jsonTable) Find(index, key string, _ []int) []int { return t.indexes[index][key] }
 

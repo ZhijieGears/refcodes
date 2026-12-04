@@ -31,6 +31,13 @@ var ipCountry = Suite{
 	Probes: ipProbes,
 	Candidates: []Candidate{
 		{Name: Own, Footprint: "ip-gpk", Write: writeIPGPK, Load: loadIPGPK},
+		{Name: ReadIn, Footprint: "ip-gpk-read", Write: writeIPGPK, Load: func(path string) (Table, error) {
+			p, err := readIn(path)
+			if err != nil {
+				return nil, err
+			}
+			return ipGPK{p}, nil
+		}},
 		{Name: "MMDB（oschwald/maxminddb-golang）读 DB-IP 的 MMDB", Footprint: "ip-mmdb", Write: writeMMDB, Load: loadMMDB},
 	},
 }
@@ -73,6 +80,8 @@ func loadIPGPK(path string) (Table, error) {
 	}
 	return ipGPK{p}, nil
 }
+
+func (t ipGPK) Close() error { return t.p.Close() }
 
 func (t ipGPK) Answer(pr Probe) string {
 	var buf [8]int
@@ -117,6 +126,8 @@ func loadMMDB(path string) (Table, error) {
 	}
 	return mmdb{r}, nil
 }
+
+func (t mmdb) Close() error { return t.r.Close() }
 
 func (t mmdb) Answer(pr Probe) string {
 	a, err := netip.ParseAddr(pr.Key)
