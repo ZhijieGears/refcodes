@@ -11,49 +11,61 @@ import (
 	"github.com/ZhijieGears/gearkit/go/datapack"
 )
 
-type Table interface {
+type rowTable interface {
 	Find(index, key string, buf []int) []int
 	Period(row int) (from, to int64)
 	Value(row int, col string) string
 }
 
-type Candidate struct {
-	Name      string
-	Footprint string
-	Ext       string
-	Encode    func(gpk []byte) ([]byte, error)
-	Load      func(path string) (Table, error)
-}
+type formatTable struct{ rowTable }
 
-const Own = "自己写"
-
-var Candidates = []Candidate{
-	{
-		Name: Own, Footprint: "gpk", Ext: ".gpk",
-		Encode: func(gpk []byte) ([]byte, error) { return gpk, nil },
-		Load: func(path string) (Table, error) {
-			return loadGPK(datapack.Open(filepath.Dir(path), filepath.Base(path)))
-		},
-	},
-	{
-		Name: "gpk 用 mmap 映射（syscall.Mmap）", Footprint: "mmap", Ext: ".gpk",
-		Encode: func(gpk []byte) ([]byte, error) { return gpk, nil },
-		Load:   loadMmap,
-	},
-	{
-		Name: "JSON（encoding/json）解码后建 map 索引", Footprint: "json", Ext: ".json",
-		Encode: encodeJSON, Load: loadJSON,
-	},
-}
-
-func loadGPK(p *datapack.Pack, err error) (Table, error) {
-	if err != nil {
-		return nil, err
+func (t formatTable) Answer(p Probe) string {
+	r, status := Resolve(t, p.Index, p.Key, p.Day)
+	if r < 0 {
+		return status
 	}
-	return p, nil
+	return status + "\t" + t.Value(r, "name")
 }
 
-func loadMmap(path string) (Table, error) {
+func formatCandidate(name, footprint, ext string, encode func([]byte) ([]byte, error), load func(string) (rowTable, error)) Candidate {
+	return Candidate{
+		Name: name, Footprint: footprint,
+		Write: func(dir string) (string, error) {
+			gpk, err := Synthetic()
+			if err != nil {
+				return "", err
+			}
+			b, err := encode(gpk)
+			if err != nil {
+				return "", err
+			}
+			path := filepath.Join(dir, "synthetic"+ext)
+			return path, os.WriteFile(path, b, 0o600)
+		},
+		Load: func(path string) (Table, error) {
+			t, err := load(path)
+			if err != nil {
+				return nil, err
+			}
+			return formatTable{t}, nil
+		},
+	}
+}
+
+func same(gpk []byte) ([]byte, error) { return gpk, nil }
+
+var formats = Suite{
+	Probes: Probes,
+	Candidates: []Candidate{
+		formatCandidate(Own, "gpk", ".gpk", same, func(path string) (rowTable, error) {
+			return datapack.Open(filepath.Dir(path), filepath.Base(path))
+		}),
+		formatCandidate("gpk 用 mmap 映射（syscall.Mmap）", "mmap", ".gpk", same, loadMmap),
+		formatCandidate("JSON（encoding/json）解码后建 map 索引", "json", ".json", encodeJSON, loadJSON),
+	},
+}
+
+func loadMmap(path string) (rowTable, error) {
 	f, err := os.Open(path)
 	if err != nil {
 		return nil, err
@@ -111,7 +123,7 @@ type jsonTable struct {
 	indexes map[string]map[string][]int
 }
 
-func loadJSON(path string) (Table, error) {
+func loadJSON(path string) (rowTable, error) {
 	b, err := os.ReadFile(path)
 	if err != nil {
 		return nil, err
@@ -146,7 +158,7 @@ func (t *jsonTable) Period(row int) (int64, int64) { return t.rows[row].From, t.
 
 func (t *jsonTable) Value(row int, col string) string { return t.rows[row].Values[col] }
 
-func Resolve(t Table, index, key string, day int64) (row int, status string) {
+func Resolve(t rowTable, index, key string, day int64) (row int, status string) {
 	var buf [8]int
 	rows := t.Find(index, key, buf[:0])
 	if len(rows) == 0 {

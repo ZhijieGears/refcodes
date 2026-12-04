@@ -4,14 +4,13 @@ import (
 	"fmt"
 	"os"
 	"runtime"
-	"slices"
 
 	"github.com/ZhijieGears/refcodes/bench/compare"
 )
 
 //go:noinline
 func write(c compare.Candidate, dir string) string {
-	path, err := compare.Write(c, dir)
+	path, err := c.Write(dir)
 	if err != nil {
 		panic(err)
 	}
@@ -24,17 +23,23 @@ func Run(name string) {
 		panic(err)
 	}
 	defer func() { _ = os.RemoveAll(dir) }()
-	probes := compare.Probes()
+	if err := os.Setenv("XDG_CACHE_HOME", dir); err != nil {
+		panic(err)
+	}
 	var tab compare.Table
+	var probes []compare.Probe
 	if name != "" {
-		i := slices.IndexFunc(compare.Candidates, func(c compare.Candidate) bool { return c.Footprint == name })
-		path := write(compare.Candidates[i], dir)
-		tab, err = compare.Candidates[i].Load(path)
+		suite, c, ok := compare.ByFootprint(name)
+		if !ok {
+			panic("no candidate " + name)
+		}
+		probes = suite.Probes()
+		tab, err = c.Load(write(c, dir))
 		if err != nil {
 			panic(err)
 		}
 		for _, pr := range probes {
-			compare.Resolve(tab, pr.Index, pr.Key, pr.Day)
+			_ = tab.Answer(pr)
 		}
 	}
 	runtime.GC()

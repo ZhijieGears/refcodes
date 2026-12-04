@@ -25,16 +25,16 @@ func parts(tb testing.TB) []Part {
 	return ps
 }
 
-func files(tb testing.TB) []string {
+func files(tb testing.TB, s *Suite) []string {
 	tb.Helper()
 	dir := tb.TempDir()
 	var out []string
-	for i, c := range Candidates {
+	for i, c := range s.Candidates {
 		sub := fmt.Sprintf("%s/c%d", dir, i)
 		if err := os.Mkdir(sub, 0o750); err != nil {
 			tb.Fatal(err)
 		}
-		path, err := Write(c, sub)
+		path, err := c.Write(sub)
 		if err != nil {
 			tb.Fatal(err)
 		}
@@ -44,23 +44,29 @@ func files(tb testing.TB) []string {
 }
 
 func TestCorrectness(t *testing.T) {
-	paths := files(t)
-	probes := Probes()
-	ref, err := Candidates[0].Load(paths[0])
-	if err != nil {
-		t.Fatal(err)
-	}
+	t.Setenv("XDG_CACHE_HOME", t.TempDir())
+	paths := map[*Suite][]string{}
 	for _, p := range parts(t) {
-		for i, c := range Candidates {
-			tab, err := c.Load(paths[i])
+		if paths[p.Suite] == nil {
+			paths[p.Suite] = files(t, p.Suite)
+		}
+		ps := paths[p.Suite]
+		probes := p.Suite.Probes()
+		ref, err := p.Suite.Candidates[0].Load(ps[0])
+		if err != nil {
+			t.Fatal(err)
+		}
+		for i, c := range p.Suite.Candidates {
+			tab, err := c.Load(ps[i])
 			if err != nil {
 				t.Fatal(err)
 			}
 			wrong := 0
 			for _, pr := range probes {
-				wr, ws := Resolve(ref, pr.Index, pr.Key, pr.Day)
-				gr, gs := Resolve(tab, pr.Index, pr.Key, pr.Day)
-				if gs != ws || (wr >= 0 && (gr < 0 || tab.Value(gr, "name") != ref.Value(wr, "name"))) {
+				if w, g := ref.Answer(pr), tab.Answer(pr); g != w {
+					if wrong < 5 {
+						t.Logf("%s %s %v: %q, want %q", p.Name, c.Name, pr, g, w)
+					}
 					wrong++
 				}
 			}
@@ -98,32 +104,34 @@ func measure(b *testing.B, per int, f func()) {
 }
 
 func BenchmarkFormat(b *testing.B) {
-	ps := parts(b)
-	paths := files(b)
-	probes := Probes()
-	for _, p := range ps {
+	b.Setenv("XDG_CACHE_HOME", b.TempDir())
+	paths := map[*Suite][]string{}
+	for _, p := range parts(b) {
+		if paths[p.Suite] == nil {
+			paths[p.Suite] = files(b, p.Suite)
+		}
+		ps := paths[p.Suite]
+		probes := p.Suite.Probes()
 		b.Run(BenchPart(p.Name), func(b *testing.B) {
-			for ci, c := range Candidates {
+			for ci, c := range p.Suite.Candidates {
 				if !p.Lookup {
 					b.Run(fmt.Sprintf("c%d", ci), func(b *testing.B) {
 						measure(b, 1, func() {
-							if _, err := c.Load(paths[ci]); err != nil {
+							if _, err := c.Load(ps[ci]); err != nil {
 								b.Fatal(err)
 							}
 						})
 					})
 					continue
 				}
-				tab, err := c.Load(paths[ci])
+				tab, err := c.Load(ps[ci])
 				if err != nil {
 					b.Fatal(err)
 				}
 				b.Run(fmt.Sprintf("c%d", ci), func(b *testing.B) {
 					measure(b, len(probes), func() {
 						for _, pr := range probes {
-							if r, _ := Resolve(tab, pr.Index, pr.Key, pr.Day); r >= 0 {
-								_ = tab.Value(r, "name")
-							}
+							_ = tab.Answer(pr)
 						}
 					})
 				})

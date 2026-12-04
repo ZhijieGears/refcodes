@@ -3,46 +3,10 @@ package compare
 import (
 	"fmt"
 	"math/rand/v2"
-	"os"
-	"path/filepath"
-	"slices"
-	"strings"
 	"time"
 
 	"github.com/ZhijieGears/gearkit/go/datapack"
 )
-
-type Probe struct {
-	Index, Key string
-	Day        int64
-}
-
-type Part struct {
-	Name   string
-	Lookup bool
-}
-
-var Parts = []Part{
-	{Name: "数据包的格式：读入", Lookup: false},
-	{Name: "数据包的格式：按代码与日期查", Lookup: true},
-}
-
-func BenchPart(name string) string { return strings.ReplaceAll(name, " ", "_") }
-
-func Find(names []string) ([]Part, error) {
-	if len(names) == 0 {
-		return Parts, nil
-	}
-	var out []Part
-	for _, n := range names {
-		i := slices.IndexFunc(Parts, func(p Part) bool { return p.Name == n })
-		if i < 0 {
-			return nil, fmt.Errorf("no part named %q", n)
-		}
-		out = append(out, Parts[i])
-	}
-	return out, nil
-}
 
 const entities = 500_000
 
@@ -74,17 +38,4 @@ func Probes() []Probe {
 		out[i] = Probe{"code", code(rng.IntN(3 * entities)), days[0] + rng.Int64N(days[1]-days[0]+1)}
 	}
 	return out
-}
-
-func Write(c Candidate, dir string) (string, error) {
-	gpk, err := Synthetic()
-	if err != nil {
-		return "", err
-	}
-	b, err := c.Encode(gpk)
-	if err != nil {
-		return "", err
-	}
-	path := filepath.Join(dir, "synthetic"+c.Ext)
-	return path, os.WriteFile(path, b, 0o600)
 }

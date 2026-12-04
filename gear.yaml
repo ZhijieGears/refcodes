@@ -8,7 +8,15 @@ operations:
 config: {type: object, additionalProperties: false}
 health: /healthz
 models: []
-data: []
+data:
+  - name: dbip-country-lite
+    format: 1
+    version: "2026.12.04"
+    release: https://github.com/ZhijieGears/refcodes/releases/download/data/dbip-country-lite/2026.12.04/dbip-country-lite.gpk
+    size: 58007227
+    sha256: d443e5911b0231e845b2b6f1b6a8633d7f4ff48b1d249d57c3b70bfedb78b7b4
+    license: CC-BY-4.0
+    attribution: IP Geolocation by DB-IP (https://db-ip.com), IP to Country Lite, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
 provided:
   - name: iso3166-1
     format: 1

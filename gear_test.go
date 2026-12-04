@@ -28,6 +28,7 @@ func dataDir(t *testing.T) string {
 	for _, args := range [][]string{
 		{"build", "iso639-2", filepath.Join("tests", "data", "iso639-2"), dir},
 		{"build", "iso639-3", filepath.Join("tests", "data", "iso639-3"), dir},
+		{"build", "dbip-country-lite", filepath.Join("tests", "data", "dbip-country-lite"), dir},
 		{"csv", "iso3166-1", filepath.Join("tests", "data", "iso3166-1.csv"), dir},
 	} {
 		if err := build.Run(Manifest, data.Recipes, args, io.Discard); err != nil {
