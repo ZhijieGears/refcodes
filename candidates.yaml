@@ -1,14 +1,32 @@
 lang: go
 functions:
   标准码表：国家与地区（ISO 3166）、语言（ISO 639）、行业（ISIC 与各国的版本）、职业（ISCO 与各国的版本）、各国的民族与学历码表:
-    - part: 语言（ISO 639-2）
+    - part: 数据包的格式（各张码表共用）
       status: 进行中
-      note: 数据包的格式在这一部分上比（读入、常驻内存、按代码与日期查）；格式定下来以前不发布
-      refs:
-        - {title: ISO 639-2 Registration Authority 代码表（Library of Congress）, url: https://www.loc.gov/standards/iso639-2/ISO-639-2_utf-8.txt}
-        - {title: ISO 639-2 Registration Authority 代码变更表, url: https://www.loc.gov/standards/iso639-2/php/code_changes.php}
+      note: 格式在 gearkit 的 datapack 里，各 Gear 共用；合成的 1000 行与 100 万行（号段、税则这类大表的规模）上比读入、常驻内存与按代码和日期查
+      refs: [{title: launchpad docs/platform/gears.md 3.3 节（数据包）}]
       candidates:
-        - {own: true, lang: go, name: 排好序的二进制（gpk），读进内存后二分查找, cases: 15/15}
+        - {own: true, lang: go, name: 排好序的二进制（gpk），读进内存后二分查找}
         - {own: true, lang: go, name: 同一个 gpk 文件用 mmap 映射}
         - {own: true, lang: go, name: JSON，读入时解码并建 map 索引}
-    - {part: 国家与地区（ISO 3166-1）, status: 未开始, note: 官方来源能否再分发待定；Debian iso-codes（LGPL-2.1）只有停用日期，没有启用日期}
+    - part: 国家与地区（ISO 3166-1）
+      status: 进行中
+      note: 由项目提供，从项目的 CSV 构建；没有既是官方、又能再分发、又带启用与停用日期的来源
+      refs: [{title: ISO 3166-1}]
+      candidates:
+        - {own: true, lang: go, cases: 8/8}
+    - part: 语言（ISO 639-2）
+      status: 进行中
+      note: 由项目提供，构建程序从注册机构公开的代码表与变更表构建
+      refs:
+        - {title: ISO 639-2 注册机构的代码表（Library of Congress）, url: https://www.loc.gov/standards/iso639-2/ISO-639-2_utf-8.txt}
+        - {title: ISO 639-2 注册机构的代码变更表, url: https://www.loc.gov/standards/iso639-2/php/code_changes.php}
+      candidates:
+        - {own: true, lang: go, cases: 15/15}
+    - part: 语言（ISO 639-3）
+      status: 进行中
+      note: 由项目提供，构建程序从注册机构公开的代码表与停用表构建；注册机构的条款只许它的网站分发
+      refs:
+        - {title: ISO 639-3 注册机构的代码表（SIL International）, url: https://iso639-3.sil.org/code_tables/download_tables}
+      candidates:
+        - {own: true, lang: go, cases: 5/5}

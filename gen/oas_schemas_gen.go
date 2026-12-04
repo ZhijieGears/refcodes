@@ -104,7 +104,7 @@ func (s *LookupCodesOK) SetResults(val []LookupResult) {
 
 // Ref: #/components/schemas/LookupRequest
 type LookupRequest struct {
-	// Name of the table, for example iso639-2.
+	// Name of the table, for example iso3166-1.
 	Table string `json:"table"`
 	// Which code the values are, for example alpha3.
 	Key string `json:"key"`

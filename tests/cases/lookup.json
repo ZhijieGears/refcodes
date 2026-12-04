@@ -1,37 +1,549 @@
 {
  "operation": "lookupCodes",
- "note": "From the ISO 639-2 Registration Authority (Library of Congress): the code list https://www.loc.gov/standards/iso639-2/ISO-639-2_utf-8.txt and the dated changes https://www.loc.gov/standards/iso639-2/php/code_changes.php, retrieved 2026-12-04. Serbian: the bibliographic code scc was deprecated in favour of srp on 2008-06-28. Moldavian (mo, mol) was deprecated on 2008-11-03. Montenegrin (cnr) was added on 2017-12-21. The ISO 639-1 code bh was deprecated on 2021-05-25 in favour of bih. Hebrew changed from iw to he on 1989-03-11. Javanese changed from jw and jaw to jv and jav on 2001-08-13. qaa-qtz is reserved for local use.",
+ "note": "iso639-2: tests/data/iso639-2 is an excerpt of the ISO 639-2 Registration Authority's files (Library of Congress), https://www.loc.gov/standards/iso639-2/ISO-639-2_utf-8.txt and https://www.loc.gov/standards/iso639-2/php/code_changes.php, retrieved 2026-12-04, built with the iso639-2 recipe. Serbian: the bibliographic code scc was deprecated in favour of srp on 2008-06-28. Moldavian (mo, mol) was deprecated on 2008-11-03. Montenegrin (cnr) was added on 2017-12-21. The ISO 639-1 code bh was deprecated on 2021-05-25 in favour of bih. Hebrew changed from iw to he on 1989-03-11. Javanese changed from jw and jaw to jv and jav on 2001-08-13. qaa-qtz is reserved for local use. iso639-3: tests/data/iso639-3 is an excerpt of the ISO 639-3 Registration Authority's tables (SIL International), https://iso639-3.sil.org/code_tables/download_tables, retrieved 2026-12-04: fri was retired on 2005-11-16 (C, change to fry); bvs was split on 2007-07-18. iso3166-1: tests/data/iso3166-1.csv is an example of a table a project provides as CSV, with withdrawal dates as in Debian iso-codes 4.20.1 (iso_3166-3.json): BU replaced by MM on 1989-12-05, Czechoslovakia (CS) withdrawn on 1993-06-15, Serbia and Montenegro (CS, SCG) from 2003-07-23 to 2006-09-26.",
  "cases": [
-  {"params": {"table": "iso639-2", "key": "alpha3", "date": "2026-12-04"}, "value": "fre", "status": "valid",
-   "entry": {"fields": {"alpha3_b": "fre", "alpha3_t": "fra", "alpha2": "fr", "name_en": "French", "name_fr": "français"}}},
-  {"params": {"table": "iso639-2", "key": "alpha3", "date": "2026-12-04"}, "value": "fra", "status": "valid",
-   "entry": {"fields": {"alpha3_b": "fre", "alpha3_t": "fra", "alpha2": "fr", "name_en": "French", "name_fr": "français"}}},
-  {"params": {"table": "iso639-2", "key": "alpha3", "date": "2026-12-04"}, "value": "xyz", "status": "unknown"},
-  {"params": {"table": "iso639-2", "key": "alpha3", "date": "2026-12-04"}, "value": "qab", "status": "valid",
-   "entry": {"fields": {"alpha3_b": "qab", "alpha3_t": "qab", "name_en": "Reserved for local use", "name_fr": "réservée à l'usage local"}}},
-  {"params": {"table": "iso639-2", "key": "alpha3", "date": "2026-12-04"}, "value": "scc", "status": "withdrawn",
-   "entry": {"valid_to": "2008-06-28", "fields": {"alpha3_b": "scc", "alpha3_t": "srp", "alpha2": "sr", "name_en": "Serbian", "name_fr": "serbe", "note": "ISO 639-2/B code deprecated in favor of ISO 639-2/T code"}},
-   "successor": {"valid_from": "2008-06-28", "fields": {"alpha3_b": "srp", "alpha3_t": "srp", "alpha2": "sr", "name_en": "Serbian", "name_fr": "serbe"}}},
-  {"params": {"table": "iso639-2", "key": "alpha3", "date": "2008-06-27"}, "value": "scc", "status": "valid",
-   "entry": {"valid_to": "2008-06-28", "fields": {"alpha3_b": "scc", "alpha3_t": "srp", "alpha2": "sr", "name_en": "Serbian", "name_fr": "serbe", "note": "ISO 639-2/B code deprecated in favor of ISO 639-2/T code"}}},
-  {"params": {"table": "iso639-2", "key": "alpha3", "date": "2008-06-27"}, "value": "srp", "status": "valid",
-   "entry": {"valid_to": "2008-06-28", "fields": {"alpha3_b": "scc", "alpha3_t": "srp", "alpha2": "sr", "name_en": "Serbian", "name_fr": "serbe", "note": "ISO 639-2/B code deprecated in favor of ISO 639-2/T code"}}},
-  {"params": {"table": "iso639-2", "key": "alpha3", "date": "2017-12-20"}, "value": "cnr", "status": "not_yet_valid",
-   "entry": {"valid_from": "2017-12-21", "fields": {"alpha3_b": "cnr", "alpha3_t": "cnr", "name_en": "Montenegrin", "name_fr": "monténégrin"}}},
-  {"params": {"table": "iso639-2", "key": "alpha3", "date": "2017-12-21"}, "value": "cnr", "status": "valid",
-   "entry": {"valid_from": "2017-12-21", "fields": {"alpha3_b": "cnr", "alpha3_t": "cnr", "name_en": "Montenegrin", "name_fr": "monténégrin"}}},
-  {"params": {"table": "iso639-2", "key": "alpha2", "date": "2008-11-02"}, "value": "mo", "status": "valid",
-   "entry": {"valid_to": "2008-11-03", "fields": {"alpha3_b": "mol", "alpha3_t": "mol", "alpha2": "mo", "name_en": "Moldavian; Moldovan", "name_fr": "moldave", "note": "The identifiers mo and mol are deprecated, leaving ro and ron (639-2/T) and rum (639-2/B) the current language identifiers to be used for the variant of the Romanian language also known as Moldavian and Moldovan in English and moldave in French. The identifiers mo and mol will not be assigned to different items, and recordings using these identifiers will not be invalid."}}},
-  {"params": {"table": "iso639-2", "key": "alpha2", "date": "2026-12-04"}, "value": "mo", "status": "withdrawn",
-   "entry": {"valid_to": "2008-11-03", "fields": {"alpha3_b": "mol", "alpha3_t": "mol", "alpha2": "mo", "name_en": "Moldavian; Moldovan", "name_fr": "moldave", "note": "The identifiers mo and mol are deprecated, leaving ro and ron (639-2/T) and rum (639-2/B) the current language identifiers to be used for the variant of the Romanian language also known as Moldavian and Moldovan in English and moldave in French. The identifiers mo and mol will not be assigned to different items, and recordings using these identifiers will not be invalid."}}},
-  {"params": {"table": "iso639-2", "key": "alpha2", "date": "2026-12-04"}, "value": "bh", "status": "withdrawn",
-   "entry": {"valid_to": "2021-05-25", "fields": {"alpha3_b": "bih", "alpha3_t": "bih", "alpha2": "bh", "name_en": "Bihari languages", "name_fr": "langues biharis", "note": "Two-letter identifier bh deprecated in ISO 639-1; use of three-letter identifier bih for Bihari languages is favored."}},
-   "successor": {"valid_from": "2021-05-25", "fields": {"alpha3_b": "bih", "alpha3_t": "bih", "name_en": "Bihari languages", "name_fr": "langues biharis"}}},
-  {"params": {"table": "iso639-2", "key": "alpha2", "date": "2001-08-12"}, "value": "jw", "status": "valid",
-   "entry": {"valid_to": "2001-08-13", "fields": {"alpha3_b": "jaw", "alpha3_t": "jaw", "alpha2": "jw", "name_en": "Javanese", "name_fr": "javanais", "note": "jw published in error; withdrawn in favor of jv.; jaw based on incorrect code; withdrawn in favor of jav."}}},
-  {"params": {"table": "iso639-2", "key": "alpha2", "date": "1989-03-10"}, "value": "iw", "status": "valid",
-   "entry": {"valid_to": "1989-03-11", "fields": {"alpha3_b": "heb", "alpha3_t": "heb", "alpha2": "iw", "name_en": "Hebrew", "name_fr": "hébreu", "note": "Withdrawn"}}},
-  {"params": {"table": "iso639-2", "key": "alpha2", "date": "1989-03-10"}, "value": "he", "status": "not_yet_valid",
-   "entry": {"valid_from": "1989-03-11", "fields": {"alpha3_b": "heb", "alpha3_t": "heb", "alpha2": "he", "name_en": "Hebrew", "name_fr": "hébreu"}}}
+  {
+   "params": {
+    "table": "iso639-2",
+    "key": "alpha3",
+    "date": "2026-12-04"
+   },
+   "value": "fre",
+   "status": "valid",
+   "entry": {
+    "fields": {
+     "alpha3_b": "fre",
+     "alpha3_t": "fra",
+     "alpha2": "fr",
+     "name_en": "French",
+     "name_fr": "français"
+    }
+   }
+  },
+  {
+   "params": {
+    "table": "iso639-2",
+    "key": "alpha3",
+    "date": "2026-12-04"
+   },
+   "value": "fra",
+   "status": "valid",
+   "entry": {
+    "fields": {
+     "alpha3_b": "fre",
+     "alpha3_t": "fra",
+     "alpha2": "fr",
+     "name_en": "French",
+     "name_fr": "français"
+    }
+   }
+  },
+  {
+   "params": {
+    "table": "iso639-2",
+    "key": "alpha3",
+    "date": "2026-12-04"
+   },
+   "value": "xyz",
+   "status": "unknown"
+  },
+  {
+   "params": {
+    "table": "iso639-2",
+    "key": "alpha3",
+    "date": "2026-12-04"
+   },
+   "value": "qab",
+   "status": "valid",
+   "entry": {
+    "fields": {
+     "alpha3_b": "qab",
+     "alpha3_t": "qab",
+     "name_en": "Reserved for local use",
+     "name_fr": "réservée à l'usage local"
+    }
+   }
+  },
+  {
+   "params": {
+    "table": "iso639-2",
+    "key": "alpha3",
+    "date": "2026-12-04"
+   },
+   "value": "scc",
+   "status": "withdrawn",
+   "entry": {
+    "valid_to": "2008-06-28",
+    "fields": {
+     "alpha3_b": "scc",
+     "alpha3_t": "srp",
+     "alpha2": "sr",
+     "name_en": "Serbian",
+     "name_fr": "serbe",
+     "note": "ISO 639-2/B code deprecated in favor of ISO 639-2/T code"
+    }
+   },
+   "successor": {
+    "valid_from": "2008-06-28",
+    "fields": {
+     "alpha3_b": "srp",
+     "alpha3_t": "srp",
+     "alpha2": "sr",
+     "name_en": "Serbian",
+     "name_fr": "serbe"
+    }
+   }
+  },
+  {
+   "params": {
+    "table": "iso639-2",
+    "key": "alpha3",
+    "date": "2008-06-27"
+   },
+   "value": "scc",
+   "status": "valid",
+   "entry": {
+    "valid_to": "2008-06-28",
+    "fields": {
+     "alpha3_b": "scc",
+     "alpha3_t": "srp",
+     "alpha2": "sr",
+     "name_en": "Serbian",
+     "name_fr": "serbe",
+     "note": "ISO 639-2/B code deprecated in favor of ISO 639-2/T code"
+    }
+   }
+  },
+  {
+   "params": {
+    "table": "iso639-2",
+    "key": "alpha3",
+    "date": "2008-06-27"
+   },
+   "value": "srp",
+   "status": "valid",
+   "entry": {
+    "valid_to": "2008-06-28",
+    "fields": {
+     "alpha3_b": "scc",
+     "alpha3_t": "srp",
+     "alpha2": "sr",
+     "name_en": "Serbian",
+     "name_fr": "serbe",
+     "note": "ISO 639-2/B code deprecated in favor of ISO 639-2/T code"
+    }
+   }
+  },
+  {
+   "params": {
+    "table": "iso639-2",
+    "key": "alpha3",
+    "date": "2017-12-20"
+   },
+   "value": "cnr",
+   "status": "not_yet_valid",
+   "entry": {
+    "valid_from": "2017-12-21",
+    "fields": {
+     "alpha3_b": "cnr",
+     "alpha3_t": "cnr",
+     "name_en": "Montenegrin",
+     "name_fr": "monténégrin"
+    }
+   }
+  },
+  {
+   "params": {
+    "table": "iso639-2",
+    "key": "alpha3",
+    "date": "2017-12-21"
+   },
+   "value": "cnr",
+   "status": "valid",
+   "entry": {
+    "valid_from": "2017-12-21",
+    "fields": {
+     "alpha3_b": "cnr",
+     "alpha3_t": "cnr",
+     "name_en": "Montenegrin",
+     "name_fr": "monténégrin"
+    }
+   }
+  },
+  {
+   "params": {
+    "table": "iso639-2",
+    "key": "alpha2",
+    "date": "2008-11-02"
+   },
+   "value": "mo",
+   "status": "valid",
+   "entry": {
+    "valid_to": "2008-11-03",
+    "fields": {
+     "alpha3_b": "mol",
+     "alpha3_t": "mol",
+     "alpha2": "mo",
+     "name_en": "Moldavian; Moldovan",
+     "name_fr": "moldave",
+     "note": "The identifiers mo and mol are deprecated, leaving ro and ron (639-2/T) and rum (639-2/B) the current language identifiers to be used for the variant of the Romanian language also known as Moldavian and Moldovan in English and moldave in French. The identifiers mo and mol will not be assigned to different items, and recordings using these identifiers will not be invalid."
+    }
+   }
+  },
+  {
+   "params": {
+    "table": "iso639-2",
+    "key": "alpha2",
+    "date": "2026-12-04"
+   },
+   "value": "mo",
+   "status": "withdrawn",
+   "entry": {
+    "valid_to": "2008-11-03",
+    "fields": {
+     "alpha3_b": "mol",
+     "alpha3_t": "mol",
+     "alpha2": "mo",
+     "name_en": "Moldavian; Moldovan",
+     "name_fr": "moldave",
+     "note": "The identifiers mo and mol are deprecated, leaving ro and ron (639-2/T) and rum (639-2/B) the current language identifiers to be used for the variant of the Romanian language also known as Moldavian and Moldovan in English and moldave in French. The identifiers mo and mol will not be assigned to different items, and recordings using these identifiers will not be invalid."
+    }
+   }
+  },
+  {
+   "params": {
+    "table": "iso639-2",
+    "key": "alpha2",
+    "date": "2026-12-04"
+   },
+   "value": "bh",
+   "status": "withdrawn",
+   "entry": {
+    "valid_to": "2021-05-25",
+    "fields": {
+     "alpha3_b": "bih",
+     "alpha3_t": "bih",
+     "alpha2": "bh",
+     "name_en": "Bihari languages",
+     "name_fr": "langues biharis",
+     "note": "Two-letter identifier bh deprecated in ISO 639-1; use of three-letter identifier bih for Bihari languages is favored."
+    }
+   },
+   "successor": {
+    "valid_from": "2021-05-25",
+    "fields": {
+     "alpha3_b": "bih",
+     "alpha3_t": "bih",
+     "name_en": "Bihari languages",
+     "name_fr": "langues biharis"
+    }
+   }
+  },
+  {
+   "params": {
+    "table": "iso639-2",
+    "key": "alpha2",
+    "date": "2001-08-12"
+   },
+   "value": "jw",
+   "status": "valid",
+   "entry": {
+    "valid_to": "2001-08-13",
+    "fields": {
+     "alpha3_b": "jaw",
+     "alpha3_t": "jaw",
+     "alpha2": "jw",
+     "name_en": "Javanese",
+     "name_fr": "javanais",
+     "note": "jw published in error; withdrawn in favor of jv.; jaw based on incorrect code; withdrawn in favor of jav."
+    }
+   }
+  },
+  {
+   "params": {
+    "table": "iso639-2",
+    "key": "alpha2",
+    "date": "1989-03-10"
+   },
+   "value": "iw",
+   "status": "valid",
+   "entry": {
+    "valid_to": "1989-03-11",
+    "fields": {
+     "alpha3_b": "heb",
+     "alpha3_t": "heb",
+     "alpha2": "iw",
+     "name_en": "Hebrew",
+     "name_fr": "hébreu",
+     "note": "Withdrawn"
+    }
+   }
+  },
+  {
+   "params": {
+    "table": "iso639-2",
+    "key": "alpha2",
+    "date": "1989-03-10"
+   },
+   "value": "he",
+   "status": "not_yet_valid",
+   "entry": {
+    "valid_from": "1989-03-11",
+    "fields": {
+     "alpha3_b": "heb",
+     "alpha3_t": "heb",
+     "alpha2": "he",
+     "name_en": "Hebrew",
+     "name_fr": "hébreu"
+    }
+   }
+  },
+  {
+   "params": {
+    "table": "iso639-3",
+    "key": "id",
+    "date": "2005-11-15"
+   },
+   "value": "fri",
+   "status": "valid",
+   "entry": {
+    "valid_to": "2005-11-16",
+    "fields": {
+     "id": "fri",
+     "name": "Western Frisian",
+     "retired_reason": "C",
+     "change_to": "fry"
+    }
+   }
+  },
+  {
+   "params": {
+    "table": "iso639-3",
+    "key": "id",
+    "date": "2026-12-04"
+   },
+   "value": "fri",
+   "status": "withdrawn",
+   "entry": {
+    "valid_to": "2005-11-16",
+    "fields": {
+     "id": "fri",
+     "name": "Western Frisian",
+     "retired_reason": "C",
+     "change_to": "fry"
+    }
+   }
+  },
+  {
+   "params": {
+    "table": "iso639-3",
+    "key": "id",
+    "date": "2026-12-04"
+   },
+   "value": "bvs",
+   "status": "withdrawn",
+   "entry": {
+    "valid_to": "2007-07-18",
+    "fields": {
+     "id": "bvs",
+     "name": "Belgian Sign Language",
+     "retired_reason": "S",
+     "remedy": "Split into Langue des signes de Belgique Francophone [sfb], and Vlaamse Gebarentaal [vgt]"
+    }
+   }
+  },
+  {
+   "params": {
+    "table": "iso639-3",
+    "key": "part1",
+    "date": "2026-12-04"
+   },
+   "value": "fy",
+   "status": "valid",
+   "entry": {
+    "fields": {
+     "id": "fry",
+     "part2b": "fry",
+     "part2t": "fry",
+     "part1": "fy",
+     "scope": "I",
+     "type": "L",
+     "name": "Western Frisian"
+    }
+   }
+  },
+  {
+   "params": {
+    "table": "iso639-3",
+    "key": "part2",
+    "date": "2026-12-04"
+   },
+   "value": "zza",
+   "status": "valid",
+   "entry": {
+    "fields": {
+     "id": "zza",
+     "part2b": "zza",
+     "part2t": "zza",
+     "scope": "M",
+     "type": "L",
+     "name": "Zaza"
+    }
+   }
+  },
+  {
+   "params": {
+    "table": "iso3166-1",
+    "key": "alpha2",
+    "date": "2026-12-04"
+   },
+   "value": "DE",
+   "status": "valid",
+   "entry": {
+    "fields": {
+     "alpha2": "DE",
+     "alpha3": "DEU",
+     "numeric": "276",
+     "name": "Germany"
+    }
+   }
+  },
+  {
+   "params": {
+    "table": "iso3166-1",
+    "key": "alpha2",
+    "date": "2026-12-04"
+   },
+   "value": "BU",
+   "status": "withdrawn",
+   "entry": {
+    "valid_to": "1989-12-05",
+    "fields": {
+     "alpha2": "BU",
+     "alpha3": "BUR",
+     "numeric": "104",
+     "name": "Burma"
+    }
+   },
+   "successor": {
+    "valid_from": "1989-12-05",
+    "fields": {
+     "alpha2": "MM",
+     "alpha3": "MMR",
+     "numeric": "104",
+     "name": "Myanmar"
+    }
+   }
+  },
+  {
+   "params": {
+    "table": "iso3166-1",
+    "key": "alpha2",
+    "date": "1980-01-01"
+   },
+   "value": "MM",
+   "status": "not_yet_valid",
+   "entry": {
+    "valid_from": "1989-12-05",
+    "fields": {
+     "alpha2": "MM",
+     "alpha3": "MMR",
+     "numeric": "104",
+     "name": "Myanmar"
+    }
+   }
+  },
+  {
+   "params": {
+    "table": "iso3166-1",
+    "key": "numeric",
+    "date": "1980-01-01"
+   },
+   "value": "104",
+   "status": "valid",
+   "entry": {
+    "valid_to": "1989-12-05",
+    "fields": {
+     "alpha2": "BU",
+     "alpha3": "BUR",
+     "numeric": "104",
+     "name": "Burma"
+    }
+   }
+  },
+  {
+   "params": {
+    "table": "iso3166-1",
+    "key": "alpha2",
+    "date": "1990-01-01"
+   },
+   "value": "CS",
+   "status": "valid",
+   "entry": {
+    "valid_to": "1993-06-15",
+    "fields": {
+     "alpha2": "CS",
+     "alpha3": "CSK",
+     "numeric": "200",
+     "name": "Czechoslovakia"
+    }
+   }
+  },
+  {
+   "params": {
+    "table": "iso3166-1",
+    "key": "alpha2",
+    "date": "2000-01-01"
+   },
+   "value": "CS",
+   "status": "withdrawn",
+   "entry": {
+    "valid_to": "1993-06-15",
+    "fields": {
+     "alpha2": "CS",
+     "alpha3": "CSK",
+     "numeric": "200",
+     "name": "Czechoslovakia"
+    }
+   }
+  },
+  {
+   "params": {
+    "table": "iso3166-1",
+    "key": "alpha2",
+    "date": "2004-01-01"
+   },
+   "value": "CS",
+   "status": "valid",
+   "entry": {
+    "valid_from": "2003-07-23",
+    "valid_to": "2006-09-26",
+    "fields": {
+     "alpha2": "CS",
+     "alpha3": "SCG",
+     "numeric": "891",
+     "name": "Serbia and Montenegro"
+    }
+   }
+  },
+  {
+   "params": {
+    "table": "iso3166-1",
+    "key": "alpha2",
+    "date": "2026-12-04"
+   },
+   "value": "CS",
+   "status": "withdrawn",
+   "entry": {
+    "valid_from": "2003-07-23",
+    "valid_to": "2006-09-26",
+    "fields": {
+     "alpha2": "CS",
+     "alpha3": "SCG",
+     "numeric": "891",
+     "name": "Serbia and Montenegro"
+    }
+   }
+  }
  ]
 }

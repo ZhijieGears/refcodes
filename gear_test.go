@@ -16,27 +16,22 @@ import (
 
 	gearkit "github.com/ZhijieGears/gearkit/go"
 
-	"github.com/ZhijieGears/refcodes/pack"
+	"github.com/ZhijieGears/gearkit/go/datapack/build"
+
+	"github.com/ZhijieGears/refcodes/data"
 )
 
 func dataDir(t *testing.T) string {
 	t.Helper()
-	ds, err := DataPackages()
-	if err != nil {
-		t.Fatal(err)
-	}
+	t.Setenv("XDG_CACHE_HOME", t.TempDir())
 	dir := t.TempDir()
-	for _, d := range ds {
-		path, err := pack.Fetch(d.Release, d.SHA256)
-		if err != nil {
-			t.Fatalf("data package %s: %v (build it with go run ./data/build)", d.Name, err)
-		}
-		b, err := os.ReadFile(path)
-		if err != nil {
-			t.Fatal(err)
-		}
-		if err := os.WriteFile(filepath.Join(dir, d.Name+".gpk"), b, 0o600); err != nil {
-			t.Fatal(err)
+	for _, args := range [][]string{
+		{"build", "iso639-2", filepath.Join("tests", "data", "iso639-2"), dir},
+		{"build", "iso639-3", filepath.Join("tests", "data", "iso639-3"), dir},
+		{"csv", "iso3166-1", filepath.Join("tests", "data", "iso3166-1.csv"), dir},
+	} {
+		if err := build.Run(Manifest, data.Recipes, args, io.Discard); err != nil {
+			t.Fatalf("%v: %v", args, err)
 		}
 	}
 	return dir
@@ -148,7 +143,7 @@ func TestRejectedRequests(t *testing.T) {
 	}{
 		{"unknown table", s, with("table", "nope"), 400, "refcodes.unknown_table"},
 		{"unknown key", s, with("key", "numeric"), 400, "refcodes.unknown_key"},
-		{"package not installed", missing, ok, 503, "refcodes.data_missing"},
+		{"package not installed", missing, ok, 503, gearkit.CodeDataMissing},
 		{"no values", s, with("values", []string{}), 400, gearkit.CodeInvalidRequest},
 		{"too many", s, with("values", make([]string, 1001)), 400, gearkit.CodeInvalidRequest},
 		{"bad date", s, with("date", "2026-13-01"), 400, gearkit.CodeInvalidRequest},

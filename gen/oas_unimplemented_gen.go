@@ -15,10 +15,19 @@ var _ Handler = UnimplementedHandler{}
 
 // LookupCodes implements lookupCodes operation.
 //
-// Tables: iso639-2: ISO 639-2 language codes from the ISO 639-2 Registration Authority, with the dated
-// additions, code changes and deprecations since ISO 639-1:1988 and ISO 639-2:1998. Keys: alpha3 (the
-// bibliographic or the terminology code), alpha2 (ISO 639-1). Fields: alpha3_b, alpha3_t, alpha2,
-// name_en, name_fr, note. Names are the current names; name changes are not yet kept as periods.
+// Tables (all provided by the project: each is a data package .gpk in the Gear's data directory, built
+// from the official files with `go run github.com/ZhijieGears/refcodes/data/build`, `fetch` then
+// `build`, or from the project's CSV with `csv`; columns and keys are in gear.yaml under provided):
+// iso3166-1: ISO 3166-1 country codes, from the project's CSV. Keys: alpha2, alpha3, numeric, entity.
+// iso639-2: ISO 639-2 language codes from the ISO 639-2 Registration Authority (Library of Congress),
+// with the dated additions, code changes and deprecations since ISO 639-1:1988 and ISO 639-2:1998;
+// codes in the tables before those changes have no start date. Keys: alpha3 (the bibliographic or the
+// terminology code), alpha2 (ISO 639-1), entity. Names are the current names; name changes are not
+// kept as periods. iso639-3: ISO 639-3 language codes from the ISO 639-3 Registration Authority (SIL
+// International), with the retired codes until the date their retirement took effect, the reason (C
+// change, D duplicate, N non-existent, S split, M merge), the code to use instead and the remedy.
+// Keys: id, part1, part2. A table with an entity key links the periods of one entry: a withdrawn
+// result carries the period that followed it as successor.
 //
 // POST /codes/lookup
 func (UnimplementedHandler) LookupCodes(ctx context.Context, req *LookupRequest) (r *LookupCodesOK, _ error) {

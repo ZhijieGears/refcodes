@@ -2,12 +2,12 @@ package ops
 
 import (
 	"github.com/ZhijieGears/refcodes/gen"
-	"github.com/ZhijieGears/refcodes/pack"
+	"github.com/ZhijieGears/gearkit/go/datapack"
 )
 
 const entityColumn = "entity"
 
-func Lookup(p *pack.Pack, key string, day int64, value string) gen.LookupResult {
+func Lookup(p *datapack.Pack, key string, day int64, value string) gen.LookupResult {
 	var buf [8]int
 	rows := p.Find(key, value, buf[:0])
 	if len(rows) == 0 {
@@ -33,7 +33,7 @@ func Lookup(p *pack.Pack, key string, day int64, value string) gen.LookupResult 
 	return res
 }
 
-func successor(p *pack.Pack, row int) (int, bool) {
+func successor(p *datapack.Pack, row int) (int, bool) {
 	if !p.HasIndex(entityColumn) {
 		return 0, false
 	}
@@ -47,14 +47,14 @@ func successor(p *pack.Pack, row int) (int, bool) {
 	return 0, false
 }
 
-func entry(p *pack.Pack, row int) gen.Entry {
+func entry(p *datapack.Pack, row int) gen.Entry {
 	from, to := p.Period(row)
 	e := gen.Entry{Fields: gen.EntryFields{}}
-	if from != pack.OpenFrom {
-		e.ValidFrom = gen.NewOptDate(pack.DayTime(from))
+	if from != datapack.OpenFrom {
+		e.ValidFrom = gen.NewOptDate(datapack.DayTime(from))
 	}
-	if to != pack.OpenTo {
-		e.ValidTo = gen.NewOptDate(pack.DayTime(to))
+	if to != datapack.OpenTo {
+		e.ValidTo = gen.NewOptDate(datapack.DayTime(to))
 	}
 	for _, c := range p.Meta.Columns {
 		if v := p.Value(row, c); c != entityColumn && v != "" {

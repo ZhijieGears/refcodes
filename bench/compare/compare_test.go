@@ -76,7 +76,7 @@ func TestCorrectness(t *testing.T) {
 			for _, pr := range p.probes {
 				wr, ws := Resolve(ref, pr.Index, pr.Key, pr.Day)
 				gr, gs := Resolve(tab, pr.Index, pr.Key, pr.Day)
-				if gs != ws || (wr >= 0 && (gr < 0 || tab.Value(gr, "name_en")+tab.Value(gr, "name") != ref.Value(wr, "name_en")+ref.Value(wr, "name"))) {
+				if gs != ws || (wr >= 0 && (gr < 0 || tab.Value(gr, "name") != ref.Value(wr, "name"))) {
 					wrong++
 				}
 			}

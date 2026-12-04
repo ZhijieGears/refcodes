@@ -8,7 +8,7 @@ import (
 	"sort"
 	"syscall"
 
-	"github.com/ZhijieGears/refcodes/pack"
+	"github.com/ZhijieGears/gearkit/go/datapack"
 )
 
 type Table interface {
@@ -30,7 +30,9 @@ var Candidates = []Candidate{
 	{
 		Name: Own + "：排好序的二进制（gpk），读进内存后直接二分查找", Ext: ".gpk",
 		Encode: func(gpk []byte) ([]byte, error) { return gpk, nil },
-		Load:   func(path string) (Table, error) { return loadGPK(pack.Open(filepath.Dir(path), filepath.Base(path))) },
+		Load: func(path string) (Table, error) {
+			return loadGPK(datapack.Open(filepath.Dir(path), filepath.Base(path)))
+		},
 	},
 	{
 		Name: Own + "：同一个 gpk 文件用 mmap 映射，不读进堆", Ext: ".gpk",
@@ -43,7 +45,7 @@ var Candidates = []Candidate{
 	},
 }
 
-func loadGPK(p *pack.Pack, err error) (Table, error) {
+func loadGPK(p *datapack.Pack, err error) (Table, error) {
 	if err != nil {
 		return nil, err
 	}
@@ -64,7 +66,7 @@ func loadMmap(path string) (Table, error) {
 	if err != nil {
 		return nil, err
 	}
-	p, err := pack.Parse(b)
+	p, err := datapack.Parse(b)
 	if err != nil {
 		_ = syscall.Munmap(b)
 		return nil, err
@@ -74,8 +76,8 @@ func loadMmap(path string) (Table, error) {
 }
 
 type jsonFile struct {
-	Meta pack.Meta `json:"meta"`
-	Rows []jsonRow `json:"rows"`
+	Meta datapack.Meta `json:"meta"`
+	Rows []jsonRow     `json:"rows"`
 }
 
 type jsonRow struct {
@@ -85,7 +87,7 @@ type jsonRow struct {
 }
 
 func encodeJSON(gpk []byte) ([]byte, error) {
-	p, err := pack.Parse(gpk)
+	p, err := datapack.Parse(gpk)
 	if err != nil {
 		return nil, err
 	}

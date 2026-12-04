@@ -8,13 +8,19 @@ operations:
 config: {type: object, additionalProperties: false}
 health: /healthz
 models: []
-data:
+data: []
+provided:
+  - name: iso3166-1
+    format: 1
+    columns: [entity, alpha2, alpha3, numeric, name]
+    keys: {alpha2: [alpha2], alpha3: [alpha3], numeric: [numeric], entity: [entity]}
   - name: iso639-2
     format: 1
-    release: https://github.com/ZhijieGears/refcodes/releases/download/data/iso639-2/2026.12.04/iso639-2.gpk
-    version: 2026.12.04
-    size: 79757
-    sha256: a814f599aa5ddb38b453f5db6ace52a50b93234e04cad0197220df1c1fee337a
-provided: []
+    columns: [entity, alpha3_b, alpha3_t, alpha2, name_en, name_fr, note]
+    keys: {alpha2: [alpha2], alpha3: [alpha3_b, alpha3_t], entity: [entity]}
+  - name: iso639-3
+    format: 1
+    columns: [id, part2b, part2t, part1, scope, type, name, comment, retired_reason, change_to, remedy]
+    keys: {id: [id], part1: [part1], part2: [part2b, part2t]}
 services: []
 needs: []

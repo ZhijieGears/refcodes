@@ -1,0 +1,8 @@
+﻿bih|||Bihari languages|langues biharis
+cnr|||Montenegrin|monténégrin
+fre|fra|fr|French|français
+heb||he|Hebrew|hébreu
+jav||jv|Javanese|javanais
+qaa-qtz|||Reserved for local use|réservée à l'usage local
+rum|ron|ro|Romanian; Moldavian; Moldovan|roumain; moldave
+srp||sr|Serbian|serbe

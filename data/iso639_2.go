@@ -1,4 +1,4 @@
-package main
+package data
 
 import (
 	"bytes"
@@ -12,7 +12,8 @@ import (
 
 	"golang.org/x/text/encoding/charmap"
 
-	"github.com/ZhijieGears/refcodes/pack"
+	"github.com/ZhijieGears/gearkit/go/datapack"
+	"github.com/ZhijieGears/gearkit/go/datapack/build"
 )
 
 // The ISO 639-2 Registration Authority (Library of Congress) publishes the
@@ -20,13 +21,13 @@ import (
 // and ISO 639-2:1998. Category key from the changes page: Add newly added,
 // Dep deprecated, CC code change, NC name change, NA variant names added;
 // deprecated codes are written in brackets with a hyphen, e.g. "srp [-scc]".
-var iso6392 = recipe{
-	license: "ISO 639-2/RA (Library of Congress); see README",
-	sources: map[string]string{
+var iso6392 = build.Recipe{
+	License: "ISO 639-2 codes, published by the Library of Congress as the ISO 639-2 Registration Authority; provided by the project, not redistributed",
+	Sources: map[string]string{
 		"list.txt":     "https://www.loc.gov/standards/iso639-2/ISO-639-2_utf-8.txt",
 		"changes.html": "https://www.loc.gov/standards/iso639-2/php/code_changes.php",
 	},
-	build: buildISO6392,
+	Build: buildISO6392,
 }
 
 type lang struct {
@@ -150,11 +151,8 @@ func readChanges(sources *os.Root) ([][]string, error) {
 	return rows, nil
 }
 
-func buildISO6392(sources *os.Root) (pack.Meta, []pack.Row, error) {
-	meta := pack.Meta{
-		Columns: []string{"entity", "alpha3_b", "alpha3_t", "alpha2", "name_en", "name_fr", "note"},
-		Keys:    map[string][]string{"alpha2": {"alpha2"}, "alpha3": {"alpha3_b", "alpha3_t"}, "entity": {"entity"}},
-	}
+func buildISO6392(sources *os.Root) (datapack.Meta, []datapack.Row, error) {
+	meta := datapack.Meta{}
 	list, err := readList(sources)
 	if err != nil {
 		return meta, nil, err
@@ -166,7 +164,7 @@ func buildISO6392(sources *os.Root) (pack.Meta, []pack.Row, error) {
 	byCode := map[string]*entity{}
 	var ents []*entity
 	for _, l := range list {
-		e := &entity{cur: l, from: pack.OpenFrom}
+		e := &entity{cur: l, from: datapack.OpenFrom}
 		ents = append(ents, e)
 		for _, c := range []string{l.b, l.t, l.a2} {
 			if c != "" {
@@ -174,7 +172,7 @@ func buildISO6392(sources *os.Root) (pack.Meta, []pack.Row, error) {
 			}
 		}
 	}
-	var rows []pack.Row
+	var rows []datapack.Row
 	for _, c := range changes {
 		cat := c[5]
 		if cat != "Add" && cat != "Dep" && cat != "CC" {
@@ -184,7 +182,7 @@ func buildISO6392(sources *os.Root) (pack.Meta, []pack.Row, error) {
 		if err != nil {
 			return meta, nil, fmt.Errorf("change %q: %w", c, err)
 		}
-		day := pack.Day(d)
+		day := datapack.Day(d)
 		cur2, old2 := codes(c[0])
 		cur3, old3 := codes(c[1])
 		a2, err := one(old2)
@@ -198,7 +196,7 @@ func buildISO6392(sources *os.Root) (pack.Meta, []pack.Row, error) {
 		key := append(cur3, cur2...)
 		if len(key) == 0 {
 			// the whole entry was withdrawn: it keeps its own row
-			rows = append(rows, pack.Row{From: pack.OpenFrom, To: day, Values: map[string]string{
+			rows = append(rows, datapack.Row{From: datapack.OpenFrom, To: day, Values: map[string]string{
 				"entity": firstNonEmpty(a3, a2), "alpha3_b": a3, "alpha3_t": a3, "alpha2": a2,
 				"name_en": c[2], "name_fr": c[3], "note": c[6],
 			}})
@@ -238,15 +236,15 @@ func firstNonEmpty(s ...string) string {
 	return ""
 }
 
-func (e *entity) rows() ([]pack.Row, error) {
+func (e *entity) rows() ([]datapack.Row, error) {
 	sort.SliceStable(e.changes, func(i, j int) bool { return e.changes[i].date > e.changes[j].date })
 	l := e.cur
 	id := l.t
-	to := int64(pack.OpenTo)
+	to := int64(datapack.OpenTo)
 	note := ""
-	var out []pack.Row
+	var out []datapack.Row
 	emit := func(from int64) {
-		out = append(out, pack.Row{From: from, To: to, Values: map[string]string{
+		out = append(out, datapack.Row{From: from, To: to, Values: map[string]string{
 			"entity": id, "alpha3_b": l.b, "alpha3_t": l.t, "alpha2": l.a2,
 			"name_en": l.en, "name_fr": l.fr, "note": note,
 		}})

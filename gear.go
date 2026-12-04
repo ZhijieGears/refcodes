@@ -4,72 +4,43 @@ import (
 	"context"
 	_ "embed"
 	"errors"
-	"fmt"
 	"net/http"
-	"os"
 	"time"
 
 	gearkit "github.com/ZhijieGears/gearkit/go"
-	"github.com/go-faster/yaml"
+	"github.com/ZhijieGears/gearkit/go/datapack"
 
 	"github.com/ZhijieGears/refcodes/gen"
 	"github.com/ZhijieGears/refcodes/ops"
-	"github.com/ZhijieGears/refcodes/pack"
 )
 
 //go:embed gear.yaml
 var Manifest []byte
 
-type DataPackage struct {
-	Name    string `yaml:"name"`
-	Format  int    `yaml:"format"`
-	Release string `yaml:"release"`
-	Version string `yaml:"version"`
-	Size    int64  `yaml:"size"`
-	SHA256  string `yaml:"sha256"`
-}
-
-func DataPackages() ([]DataPackage, error) {
-	var m struct {
-		Data []DataPackage `yaml:"data"`
-	}
-	if err := yaml.Unmarshal(Manifest, &m); err != nil {
-		return nil, fmt.Errorf("gear.yaml: %w", err)
-	}
-	return m.Data, nil
-}
-
 type Gear struct {
 	now    func() time.Time
-	tables map[string]*pack.Pack
+	tables *datapack.Set
 }
 
 var _ gen.Handler = (*Gear)(nil)
 
-func New(dir string) (*Gear, error) {
-	ds, err := DataPackages()
+func New(dataDir string) (*Gear, error) {
+	s, err := datapack.Load(dataDir, Manifest)
 	if err != nil {
 		return nil, err
 	}
-	g := &Gear{now: time.Now, tables: map[string]*pack.Pack{}}
-	for _, d := range ds {
-		p, err := pack.Open(dir, d.Name+".gpk")
-		switch {
-		case errors.Is(err, os.ErrNotExist):
-			g.tables[d.Name] = nil
-		case err != nil:
-			return nil, fmt.Errorf("data package %s: %w", d.Name, err)
-		case p.Meta.Name != d.Name:
-			return nil, fmt.Errorf("data package %s.gpk holds %s", d.Name, p.Meta.Name)
-		default:
-			g.tables[d.Name] = p
-		}
+	return &Gear{now: time.Now, tables: s}, nil
+}
+
+func Open(dataDir string) (http.Handler, error) {
+	g, err := New(dataDir)
+	if err != nil {
+		return nil, err
 	}
-	return g, nil
+	return Server(g)
 }
 
 type requestError struct {
-	status int
 	code   string
 	detail string
 }
@@ -77,19 +48,16 @@ type requestError struct {
 func (e *requestError) Error() string { return e.detail }
 
 func (g *Gear) LookupCodes(_ context.Context, req *gen.LookupRequest) (*gen.LookupCodesOK, error) {
-	p, known := g.tables[req.Table]
+	p, err := g.tables.Get(req.Table)
 	switch {
-	case !known:
-		return nil, &requestError{http.StatusBadRequest, "refcodes.unknown_table", "no table " + req.Table}
-	case p == nil:
-		return nil, &requestError{
-			http.StatusServiceUnavailable, "refcodes.data_missing",
-			"the data package of table " + req.Table + " is not installed",
-		}
+	case errors.Is(err, datapack.ErrUnknown):
+		return nil, &requestError{"refcodes.unknown_table", "no table " + req.Table}
+	case err != nil:
+		return nil, err
 	case !p.HasIndex(req.Key):
-		return nil, &requestError{http.StatusBadRequest, "refcodes.unknown_key", "table " + req.Table + " has no key " + req.Key}
+		return nil, &requestError{"refcodes.unknown_key", "table " + req.Table + " has no key " + req.Key}
 	}
-	day := pack.Day(req.Date.Or(g.now()))
+	day := datapack.Day(req.Date.Or(g.now()))
 	out := &gen.LookupCodesOK{Table: req.Table, Version: p.Meta.Version, Results: make([]gen.LookupResult, len(req.Values))}
 	for i, v := range req.Values {
 		out.Results[i] = ops.Lookup(p, req.Key, day, v)
@@ -100,7 +68,7 @@ func (g *Gear) LookupCodes(_ context.Context, req *gen.LookupRequest) (*gen.Look
 func (g *Gear) NewError(ctx context.Context, err error) *gen.ProblemStatusCode {
 	var p gearkit.Problem
 	if re, ok := errors.AsType[*requestError](err); ok {
-		p = gearkit.Problem{Status: re.status, Code: re.code, Detail: re.detail}
+		p = gearkit.Problem{Status: http.StatusBadRequest, Code: re.code, Detail: re.detail}
 	} else {
 		p = gearkit.ProblemFor(ctx, err)
 	}
