@@ -1,0 +1,63 @@
+package ops
+
+import (
+	"github.com/ZhijieGears/refcodes/gen"
+	"github.com/ZhijieGears/refcodes/pack"
+)
+
+const entityColumn = "entity"
+
+func Lookup(p *pack.Pack, key string, day int32, value string) gen.LookupResult {
+	rows := p.Find(key, value)
+	if len(rows) == 0 {
+		return gen.LookupResult{Status: gen.LookupResultStatusUnknown}
+	}
+	before := -1
+	for _, r := range rows {
+		from, to := p.Period(r)
+		switch {
+		case from <= day && day < to:
+			return gen.LookupResult{Status: gen.LookupResultStatusValid, Entry: gen.NewOptEntry(entry(p, r))}
+		case to <= day:
+			before = r
+		}
+	}
+	if before < 0 {
+		return gen.LookupResult{Status: gen.LookupResultStatusNotYetValid, Entry: gen.NewOptEntry(entry(p, rows[0]))}
+	}
+	res := gen.LookupResult{Status: gen.LookupResultStatusWithdrawn, Entry: gen.NewOptEntry(entry(p, before))}
+	if s, ok := successor(p, before); ok {
+		res.Successor = gen.NewOptEntry(entry(p, s))
+	}
+	return res
+}
+
+func successor(p *pack.Pack, row int) (int, bool) {
+	if !p.HasIndex(entityColumn) {
+		return 0, false
+	}
+	_, to := p.Period(row)
+	for _, r := range p.Find(entityColumn, p.Value(row, entityColumn)) {
+		if from, _ := p.Period(r); from == to {
+			return r, true
+		}
+	}
+	return 0, false
+}
+
+func entry(p *pack.Pack, row int) gen.Entry {
+	from, to := p.Period(row)
+	e := gen.Entry{Fields: gen.EntryFields{}}
+	if from != pack.OpenFrom {
+		e.ValidFrom = gen.NewOptDate(pack.DayTime(from))
+	}
+	if to != pack.OpenTo {
+		e.ValidTo = gen.NewOptDate(pack.DayTime(to))
+	}
+	for _, c := range p.Meta.Columns {
+		if v := p.Value(row, c); c != entityColumn && v != "" {
+			e.Fields[c] = v
+		}
+	}
+	return e
+}

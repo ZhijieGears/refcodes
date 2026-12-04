@@ -1,0 +1,20 @@
+name: refcodes
+category: D1
+language: go
+license: Apache-2.0
+contract: contract/openapi.yaml
+operations:
+  lookupCodes: {call: request}
+config: {type: object, additionalProperties: false}
+health: /healthz
+models: []
+data:
+  - name: iso639-2
+    format: 1
+    release: https://github.com/ZhijieGears/refcodes/releases/download/data/iso639-2/2026.12.04/iso639-2.gpk
+    version: 2026.12.04
+    size: 73115
+    sha256: 7f96e127488b98eb25dc92cdde06b954cc04fcc2fab8db86f0524ff97ce82213
+provided: []
+services: []
+needs: []

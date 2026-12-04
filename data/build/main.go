@@ -1,0 +1,160 @@
+// Command build fetches the official sources of a data package and builds the
+// package from them.
+//
+//	go run ./data/build fetch <table> <sources dir>
+//	go run ./data/build build <table> <sources dir> <output dir>
+//
+// fetch downloads every source and records its URL, the retrieval date and its
+// sha256 in sources.json; build reads only the sources dir, checks the hashes
+// and always gives the same bytes for the same sources.
+package main
+
+import (
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
+	"fmt"
+	"io"
+	"net/http"
+	"os"
+	"path/filepath"
+	"sort"
+	"strings"
+	"time"
+
+	"github.com/ZhijieGears/refcodes/pack"
+)
+
+type recipe struct {
+	license string
+	sources map[string]string
+	build   func(dir string) (pack.Meta, map[string][]string, []pack.Row, error)
+}
+
+var recipes = map[string]recipe{
+	"iso639-2": iso6392,
+}
+
+func main() {
+	if err := run(os.Args[1:]); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+}
+
+func run(args []string) error {
+	if len(args) < 3 {
+		return fmt.Errorf("usage: build fetch <table> <sources dir> | build <table> <sources dir> <output dir>")
+	}
+	r, ok := recipes[args[1]]
+	if !ok {
+		return fmt.Errorf("no recipe for table %q", args[1])
+	}
+	switch args[0] {
+	case "fetch":
+		return fetch(r, args[2])
+	case "build":
+		if len(args) != 4 {
+			return fmt.Errorf("build needs an output dir")
+		}
+		return build(args[1], r, args[2], args[3])
+	}
+	return fmt.Errorf("unknown command %q", args[0])
+}
+
+func fetch(r recipe, dir string) error {
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		return err
+	}
+	today := time.Now().UTC().Format(time.DateOnly)
+	var srcs []pack.Source
+	for _, file := range sortedKeys(r.sources) {
+		url := r.sources[file]
+		resp, err := http.Get(url)
+		if err != nil {
+			return err
+		}
+		b, err := io.ReadAll(resp.Body)
+		_ = resp.Body.Close()
+		if err != nil {
+			return err
+		}
+		if resp.StatusCode != http.StatusOK {
+			return fmt.Errorf("%s: %s", url, resp.Status)
+		}
+		if err := os.WriteFile(filepath.Join(dir, file), b, 0o644); err != nil {
+			return err
+		}
+		srcs = append(srcs, pack.Source{URL: url, Retrieved: today, SHA256: sum(b)})
+	}
+	j, err := json.MarshalIndent(srcs, "", " ")
+	if err != nil {
+		return err
+	}
+	return os.WriteFile(filepath.Join(dir, "sources.json"), append(j, '\n'), 0o644)
+}
+
+func build(name string, r recipe, dir, out string) error {
+	j, err := os.ReadFile(filepath.Join(dir, "sources.json"))
+	if err != nil {
+		return err
+	}
+	var srcs []pack.Source
+	if err := json.Unmarshal(j, &srcs); err != nil {
+		return err
+	}
+	latest := ""
+	for _, s := range srcs {
+		file := ""
+		for f, u := range r.sources {
+			if u == s.URL {
+				file = f
+			}
+		}
+		b, err := os.ReadFile(filepath.Join(dir, file))
+		if err != nil {
+			return err
+		}
+		if sum(b) != s.SHA256 {
+			return fmt.Errorf("%s does not match the sha256 in sources.json", file)
+		}
+		latest = max(latest, s.Retrieved)
+	}
+	meta, keys, rows, err := r.build(dir)
+	if err != nil {
+		return err
+	}
+	meta.Name = name
+	meta.Version = strings.ReplaceAll(latest, "-", ".")
+	meta.License = r.license
+	meta.Sources = srcs
+	b, err := pack.Build(meta, keys, rows)
+	if err != nil {
+		return err
+	}
+	if err := os.MkdirAll(out, 0o755); err != nil {
+		return err
+	}
+	if err := os.WriteFile(filepath.Join(out, name+".gpk"), b, 0o644); err != nil {
+		return err
+	}
+	if err := pack.Store(b); err != nil {
+		return err
+	}
+	fmt.Printf("%s %s size %d sha256 %s\n", name, meta.Version, len(b), sum(b))
+	return nil
+}
+
+func sum(b []byte) string {
+	s := sha256.Sum256(b)
+	return hex.EncodeToString(s[:])
+}
+
+func sortedKeys(m map[string]string) []string {
+	out := make([]string, 0, len(m))
+	for k := range m {
+		out = append(out, k)
+	}
+	sort.Strings(out)
+	return out
+}

@@ -1,0 +1,114 @@
+openapi: 3.0.3
+info:
+  title: refcodes
+  version: 0.1.0
+  description: |
+    Code tables with their history. Every table is a data package with its own name and version; each row of a
+    table is one period in which an entry had the codes and names it shows. A lookup takes a batch of codes and the
+    date they are to be read at, and returns one result per code, in the same order. A code that is unknown or not
+    in force on that date is a normal result, not an error; errors are only for requests that cannot be processed
+    at all.
+  license:
+    name: Apache-2.0
+paths:
+  /codes/lookup:
+    post:
+      operationId: lookupCodes
+      summary: Look up codes of a table as they stood on a date
+      description: |
+        Tables:
+        iso639-2: ISO 639-2 language codes from the ISO 639-2 Registration Authority, with the dated additions,
+        code changes and deprecations since ISO 639-1:1988 and ISO 639-2:1998. Keys: alpha3 (the bibliographic or
+        the terminology code), alpha2 (ISO 639-1). Fields: alpha3_b, alpha3_t, alpha2, name_en, name_fr, note.
+        Names are the current names; name changes are not yet kept as periods.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/LookupRequest'}
+      responses:
+        '200':
+          description: One result per value
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [table, version, results]
+                properties:
+                  table: {type: string}
+                  version:
+                    type: string
+                    description: Version of the data package that answered, for example 2026.12.04
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/LookupResult'}
+        default: {$ref: '#/components/responses/Problem'}
+components:
+  responses:
+    Problem:
+      description: |
+        The request could not be processed (RFC 9457). Codes besides those of gearkit:
+        refcodes.unknown_table (400, not retryable): no such table;
+        refcodes.unknown_key (400, not retryable): the table has no such key;
+        refcodes.data_missing (503, not retryable): the table is known but its data package is not installed.
+      content:
+        application/problem+json:
+          schema: {$ref: '#/components/schemas/Problem'}
+  schemas:
+    Problem:
+      type: object
+      required: [type, status, code, retryable]
+      properties:
+        type: {type: string}
+        status: {type: integer}
+        code:
+          type: string
+          description: Reason code, for example gear.invalid_request
+        retryable:
+          type: boolean
+          description: True when the same request may succeed later (unavailable, timed out); false when it never will
+        detail: {type: string}
+    LookupRequest:
+      type: object
+      required: [table, key, values]
+      properties:
+        table: {type: string, maxLength: 64, description: 'Name of the table, for example iso639-2'}
+        key: {type: string, maxLength: 64, description: 'Which code the values are, for example alpha3'}
+        date:
+          type: string
+          format: date
+          description: The date the codes are read at; today (UTC) when left out
+        values:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: {type: string, maxLength: 64}
+    LookupResult:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [valid, withdrawn, not_yet_valid, unknown]
+          description: |
+            valid: in force on the date; withdrawn: in force before the date and not on it (entry is the last period
+            before the date, successor the period of the same entry that followed, if any); not_yet_valid: in force
+            only after the date (entry is the first period); unknown: the table never had this code.
+        entry: {$ref: '#/components/schemas/Entry'}
+        successor: {$ref: '#/components/schemas/Entry'}
+    Entry:
+      type: object
+      required: [fields]
+      properties:
+        valid_from:
+          type: string
+          format: date
+          description: First day of the period; left out when the period starts before the table's history
+        valid_to:
+          type: string
+          format: date
+          description: First day the period no longer holds; left out when it still holds
+        fields:
+          type: object
+          additionalProperties: {type: string}
+          description: The table's fields of this period; empty fields are left out
