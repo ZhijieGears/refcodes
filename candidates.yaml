@@ -7,37 +7,31 @@ functions:
       refs: [{title: launchpad docs/platform/gears.md 3.3 节（数据包）}]
       candidates:
         - {own: true, lang: go, cases: 1000/1000, ns: [17994961, 16010887], cpu: [19074091, 16956556], alloc: [68400497, 68400380], mem: [68521712, 68521552], chosen: true, note: 现在的做法：整个文件读进内存}
-        - {name: gpk 用 mmap 映射（syscall.Mmap）, project: https://pkg.go.dev/syscall, version: go1.27.4, lang: go, license: BSD-3-Clause, cases: 1000/1000, ns: [28320, 25013], cpu: [40414, 35787], alloc: [2458, 2459], mem: [126984, 126712], note: 读入快约 600 倍，几乎不占堆（文件页在页缓存里，可回收、多个进程共用），查询在波动之内相同；还没有选：要放弃不是 Unix 的平台，文件被原地改写时进程会崩（SIGBUS），待维护者定（README）}
-        - {name: JSON（encoding/json）解码后建 map 索引, project: https://pkg.go.dev/encoding/json, version: go1.27.4, lang: go, license: BSD-3-Clause, cases: 1000/1000, ns: [1856641116, 1652235754], cpu: [2282758000, 2084635000], alloc: [1036760136, 1036858504], mem: [569069248, 568724576], note: 读入慢约 100 倍、堆约 8 倍；查询快一些，但读入的代价远大于它}
+        - {name: gpk 用 mmap 映射（syscall.Mmap）, project: https://pkg.go.dev/syscall, version: go1.27.4, lang: go, license: BSD-3-Clause, cases: 1000/1000, ns: [28320, 25013], cpu: [40414, 35787], alloc: [2458, 2459], mem: [126984, 126712], why: 读入快约 600 倍，几乎不占堆（文件页在页缓存里，可回收、多个进程共用），查询在波动之内相同；还没有选：要放弃不是 Unix 的平台，文件被原地改写时进程会崩（SIGBUS），待维护者定（README）}
+        - {name: JSON（encoding/json）解码后建 map 索引, project: https://pkg.go.dev/encoding/json, version: go1.27.4, lang: go, license: BSD-3-Clause, cases: 1000/1000, ns: [1856641116, 1652235754], cpu: [2282758000, 2084635000], alloc: [1036760136, 1036858504], mem: [569069248, 568724576], why: 读入慢约 100 倍、堆约 8 倍；查询快一些，但读入的代价远大于它}
     - part: 数据包的格式：按代码与日期查
       status: 进行中
       note: 格式在 gearkit 的 go/datapack 里，各 Gear 共用；数据是合成的 100 万行（号段、税则这类大表的规模），每个条目两段时间；一个值是按代码与日期查一次并读一列；常驻内存是读入并查完 1000 个代码后的堆，mmap 映射的文件页不在堆里（由页缓存承担，可被回收）
       refs: [{title: launchpad docs/platform/gears.md 3.3 节（数据包）}]
       candidates:
         - {own: true, lang: go, cases: 1000/1000, ns: [754, 485], cpu: [764, 503], alloc: [145, 145], mem: [68521712, 68521552], chosen: true, note: 现在的做法：整个文件读进内存}
-        - {name: gpk 用 mmap 映射（syscall.Mmap）, project: https://pkg.go.dev/syscall, version: go1.27.4, lang: go, license: BSD-3-Clause, cases: 1000/1000, ns: [754, 519], cpu: [809, 563], alloc: [145, 145], mem: [126984, 126712], note: 读入快约 600 倍，几乎不占堆（文件页在页缓存里，可回收、多个进程共用），查询在波动之内相同；还没有选：要放弃不是 Unix 的平台，文件被原地改写时进程会崩（SIGBUS），待维护者定（README）}
-        - {name: JSON（encoding/json）解码后建 map 索引, project: https://pkg.go.dev/encoding/json, version: go1.27.4, lang: go, license: BSD-3-Clause, cases: 1000/1000, ns: [295, 377], cpu: [328, 373], alloc: [113, 113], mem: [569069248, 568724576], note: 读入慢约 100 倍、堆约 8 倍；查询快一些，但读入的代价远大于它}
+        - {name: gpk 用 mmap 映射（syscall.Mmap）, project: https://pkg.go.dev/syscall, version: go1.27.4, lang: go, license: BSD-3-Clause, cases: 1000/1000, ns: [754, 519], cpu: [809, 563], alloc: [145, 145], mem: [126984, 126712], why: 读入快约 600 倍，几乎不占堆（文件页在页缓存里，可回收、多个进程共用），查询在波动之内相同；还没有选：要放弃不是 Unix 的平台，文件被原地改写时进程会崩（SIGBUS），待维护者定（README）}
+        - {name: JSON（encoding/json）解码后建 map 索引, project: https://pkg.go.dev/encoding/json, version: go1.27.4, lang: go, license: BSD-3-Clause, cases: 1000/1000, ns: [295, 377], cpu: [328, 373], alloc: [113, 113], mem: [569069248, 568724576], why: 读入慢约 100 倍、堆约 8 倍；查询快一些，但读入的代价远大于它}
     - part: 国家与地区（ISO 3166-1）
       status: 进行中
-      note: 由项目提供，从项目的 CSV 构建；没有既是官方、又能再分发、又带启用与停用日期的来源
+      note: 由项目提供，从项目的 CSV 构建；没有既是官方、又能再分发、又带启用与停用日期的来源；用例 8/8 通过（tests/cases/lookup.json），不比候选
       refs: [{title: ISO 3166-1}]
-      candidates:
-        - {own: true, lang: go, cases: 8/8}
     - part: 语言（ISO 639-2）
       status: 进行中
-      note: 由项目提供，构建程序从注册机构公开的代码表与变更表构建
+      note: 由项目提供，构建程序从注册机构公开的代码表与变更表构建；用例 15/15 通过（tests/cases/lookup.json），不比候选
       refs:
         - {title: ISO 639-2 注册机构的代码表（Library of Congress）, url: https://www.loc.gov/standards/iso639-2/ISO-639-2_utf-8.txt}
         - {title: ISO 639-2 注册机构的代码变更表, url: https://www.loc.gov/standards/iso639-2/php/code_changes.php}
-      candidates:
-        - {own: true, lang: go, cases: 15/15}
     - part: 语言（ISO 639-3）
       status: 进行中
-      note: 由项目提供，构建程序从注册机构公开的代码表与停用表构建；注册机构的条款只许它的网站分发
+      note: 由项目提供，构建程序从注册机构公开的代码表与停用表构建；注册机构的条款只许它的网站分发；用例 5/5 通过（tests/cases/lookup.json），不比候选
       refs:
         - {title: ISO 639-3 注册机构的代码表（SIL International）, url: https://iso639-3.sil.org/code_tables/download_tables}
-      candidates:
-        - {own: true, lang: go, cases: 5/5}
   IP 归属地:
     - part: IP 归属地：读入
       status: 进行中
@@ -46,7 +40,7 @@ functions:
         - {title: DB-IP IP to Country Lite（CC BY 4.0）, url: https://db-ip.com/db/download/ip-to-country-lite}
       candidates:
         - {own: true, lang: go, cases: 1000/1000, ns: [11435702, 18311387], cpu: [13110770, 19820564], alloc: [43841681, 43843024], mem: [43978368, 43978528], chosen: true}
-        - {name: MMDB（oschwald/maxminddb-golang）读 DB-IP 的 MMDB, project: https://github.com/oschwald/maxminddb-golang, version: v2.9.1, lang: go, license: ISC, cases: 1000/1000, ns: [17534, 30392], cpu: [23237, 34358], alloc: [1312, 1312], mem: [152192, 146472], note: 读入与常驻内存的差别与 gpk 对 mmap 是同一件事（这个库用 mmap）；查询在波动之内相同；没有选：要多一种格式与依赖，构建、署名与发布走不了数据包的流程，格式改用 mmap 后同样省下读入与堆}
+        - {name: MMDB（oschwald/maxminddb-golang）读 DB-IP 的 MMDB, project: https://github.com/oschwald/maxminddb-golang, version: v2.9.1, lang: go, license: ISC, cases: 1000/1000, ns: [17534, 30392], cpu: [23237, 34358], alloc: [1312, 1312], mem: [152192, 146472], why: 读入与常驻内存的差别与 gpk 对 mmap 是同一件事（这个库用 mmap）；查询在波动之内相同；没有选：要多一种格式与依赖，构建、署名与发布走不了数据包的流程，格式改用 mmap 后同样省下读入与堆}
     - part: IP 归属地：按地址查
       status: 进行中
       note: 同上一部分的数据；一个值是查一个地址在 2026-12-04 的国家（IPv4 与 2000::/3 里的 IPv6 各一半，随机），两者对 1000 个地址的回答一致（ZZ 记作没有）
@@ -54,4 +48,11 @@ functions:
         - {title: DB-IP IP to Country Lite（CC BY 4.0）, url: https://db-ip.com/db/download/ip-to-country-lite}
       candidates:
         - {own: true, lang: go, cases: 1000/1000, ns: [302, 368], cpu: [304, 372], alloc: [17, 17], mem: [43978368, 43978528], chosen: true}
-        - {name: MMDB（oschwald/maxminddb-golang）读 DB-IP 的 MMDB, project: https://github.com/oschwald/maxminddb-golang, version: v2.9.1, lang: go, license: ISC, cases: 1000/1000, ns: [315, 426], cpu: [322, 436], alloc: [16, 16], mem: [152192, 146472], note: 读入与常驻内存的差别与 gpk 对 mmap 是同一件事（这个库用 mmap）；查询在波动之内相同；没有选：要多一种格式与依赖，构建、署名与发布走不了数据包的流程，格式改用 mmap 后同样省下读入与堆}
+        - {name: MMDB（oschwald/maxminddb-golang）读 DB-IP 的 MMDB, project: https://github.com/oschwald/maxminddb-golang, version: v2.9.1, lang: go, license: ISC, cases: 1000/1000, ns: [315, 426], cpu: [322, 436], alloc: [16, 16], mem: [152192, 146472], why: 读入与常驻内存的差别与 gpk 对 mmap 是同一件事（这个库用 mmap）；查询在波动之内相同；没有选：要多一种格式与依赖，构建、署名与发布走不了数据包的流程，格式改用 mmap 后同样省下读入与堆}
+  UN/LOCODE、IATA 机场与航司代码: []
+  税收与商品分类编码的查询与映射（各国的码表）: []
+  ICD-10、ICD-9-CM-3、LOINC、ATC 编码查询与映射: []
+  各国的医保与药品编码（例如中国的医保 15 项编码与药品本位码、美国的 NDC）: []
+  HS 编码查询与映射（自动归类是 B4 的分类或组合）: []
+  危险品 UN 编号: []
+  汽车故障码（OBD）: []
