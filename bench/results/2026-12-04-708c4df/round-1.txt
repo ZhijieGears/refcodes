@@ -1,0 +1,78 @@
+# power profile: performance (was balanced)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit 708c4df; 2026-12-04T23:35:56Z
+# parts: 数据包的格式：读入, 数据包的格式：按代码与日期查, IP 归属地：读入, IP 归属地：按地址查; round 1 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/refcodes/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkFormat/数据包的格式：读入/c0-12                        	   31945	      2648 B/value	        32.02 allocs/value	     45668 cpu-ns/value	     38790 ns/value
+BenchmarkFormat/数据包的格式：读入/c0-12                        	   29031	      2649 B/value	        32.02 allocs/value	     43214 cpu-ns/value	     41760 ns/value
+BenchmarkFormat/数据包的格式：读入/c0-12                        	   26892	      2649 B/value	        32.02 allocs/value	     41638 cpu-ns/value	     39924 ns/value
+BenchmarkFormat/数据包的格式：读入/c0-12                        	   29373	      2648 B/value	        32.02 allocs/value	     40673 cpu-ns/value	     38748 ns/value
+BenchmarkFormat/数据包的格式：读入/c0-12                        	   37647	      2649 B/value	        32.02 allocs/value	     37187 cpu-ns/value	     35302 ns/value
+BenchmarkFormat/数据包的格式：读入/c1-12                        	      31	  68401797 B/value	        32.42 allocs/value	  38961581 cpu-ns/value	  37138521 ns/value
+BenchmarkFormat/数据包的格式：读入/c1-12                        	      43	  68401936 B/value	        32.65 allocs/value	  36605279 cpu-ns/value	  34692843 ns/value
+BenchmarkFormat/数据包的格式：读入/c1-12                        	      39	  68401943 B/value	        32.67 allocs/value	  33910000 cpu-ns/value	  31910511 ns/value
+BenchmarkFormat/数据包的格式：读入/c1-12                        	      39	  68402084 B/value	        33.00 allocs/value	  34026436 cpu-ns/value	  32056135 ns/value
+BenchmarkFormat/数据包的格式：读入/c1-12                        	      30	  68401523 B/value	        31.80 allocs/value	  38682733 cpu-ns/value	  36816196 ns/value
+BenchmarkFormat/数据包的格式：读入/c2-12                        	       1	1036169928 B/value	   9539736 allocs/value	3877392000 cpu-ns/value	3316966343 ns/value
+BenchmarkFormat/数据包的格式：读入/c2-12                        	       1	1036956888 B/value	   9539768 allocs/value	3419184000 cpu-ns/value	2859294574 ns/value
+BenchmarkFormat/数据包的格式：读入/c2-12                        	       1	1036563416 B/value	   9539752 allocs/value	2995017000 cpu-ns/value	2426574837 ns/value
+BenchmarkFormat/数据包的格式：读入/c2-12                        	       1	1036956984 B/value	   9539769 allocs/value	2955836000 cpu-ns/value	2372830588 ns/value
+BenchmarkFormat/数据包的格式：读入/c2-12                        	       1	1037055240 B/value	   9539772 allocs/value	2829733000 cpu-ns/value	2256746556 ns/value
+BenchmarkFormat/数据包的格式：按代码与日期查/c0-12                                  	     922	       145.0 B/value	         3.316 allocs/value	      1495 cpu-ns/value	      1363 ns/value
+BenchmarkFormat/数据包的格式：按代码与日期查/c0-12                                  	     906	       145.0 B/value	         3.316 allocs/value	      1333 cpu-ns/value	      1273 ns/value
+BenchmarkFormat/数据包的格式：按代码与日期查/c0-12                                  	     922	       145.0 B/value	         3.316 allocs/value	      1267 cpu-ns/value	      1206 ns/value
+BenchmarkFormat/数据包的格式：按代码与日期查/c0-12                                  	     804	       145.0 B/value	         3.316 allocs/value	      1484 cpu-ns/value	      1421 ns/value
+BenchmarkFormat/数据包的格式：按代码与日期查/c0-12                                  	     954	       145.0 B/value	         3.316 allocs/value	      1394 cpu-ns/value	      1330 ns/value
+BenchmarkFormat/数据包的格式：按代码与日期查/c1-12                                  	    1028	       145.0 B/value	         3.316 allocs/value	      1107 cpu-ns/value	      1093 ns/value
+BenchmarkFormat/数据包的格式：按代码与日期查/c1-12                                  	    1113	       145.0 B/value	         3.316 allocs/value	      1104 cpu-ns/value	      1084 ns/value
+BenchmarkFormat/数据包的格式：按代码与日期查/c1-12                                  	     990	       145.0 B/value	         3.316 allocs/value	      1156 cpu-ns/value	      1136 ns/value
+BenchmarkFormat/数据包的格式：按代码与日期查/c1-12                                  	    1082	       145.0 B/value	         3.316 allocs/value	      1176 cpu-ns/value	      1154 ns/value
+BenchmarkFormat/数据包的格式：按代码与日期查/c1-12                                  	    1118	       145.0 B/value	         3.316 allocs/value	      1135 cpu-ns/value	      1116 ns/value
+BenchmarkFormat/数据包的格式：按代码与日期查/c2-12                                  	    4555	       113.4 B/value	         2.658 allocs/value	       294.6 cpu-ns/value	       290.2 ns/value
+BenchmarkFormat/数据包的格式：按代码与日期查/c2-12                                  	    5173	       113.4 B/value	         2.658 allocs/value	       327.3 cpu-ns/value	       238.0 ns/value
+BenchmarkFormat/数据包的格式：按代码与日期查/c2-12                                  	    5818	       113.4 B/value	         2.658 allocs/value	       306.1 cpu-ns/value	       228.7 ns/value
+BenchmarkFormat/数据包的格式：按代码与日期查/c2-12                                  	    5640	       113.4 B/value	         2.658 allocs/value	       306.6 cpu-ns/value	       225.2 ns/value
+BenchmarkFormat/数据包的格式：按代码与日期查/c2-12                                  	    6133	       113.4 B/value	         2.658 allocs/value	       293.4 cpu-ns/value	       220.6 ns/value
+BenchmarkFormat/IP_归属地：读入/c0-12                                       	   29246	      2923 B/value	        29.03 allocs/value	     43409 cpu-ns/value	     38063 ns/value
+BenchmarkFormat/IP_归属地：读入/c0-12                                       	   34288	      2924 B/value	        29.03 allocs/value	     42678 cpu-ns/value	     40652 ns/value
+BenchmarkFormat/IP_归属地：读入/c0-12                                       	   29881	      2923 B/value	        29.03 allocs/value	     43440 cpu-ns/value	     41336 ns/value
+BenchmarkFormat/IP_归属地：读入/c0-12                                       	   27968	      2926 B/value	        29.04 allocs/value	     47003 cpu-ns/value	     45526 ns/value
+BenchmarkFormat/IP_归属地：读入/c0-12                                       	   29155	      2924 B/value	        29.03 allocs/value	     40066 cpu-ns/value	     38363 ns/value
+BenchmarkFormat/IP_归属地：读入/c1-12                                       	      50	  43843298 B/value	        36.06 allocs/value	  23997120 cpu-ns/value	  22060252 ns/value
+BenchmarkFormat/IP_归属地：读入/c1-12                                       	      64	  43843178 B/value	        35.66 allocs/value	  24136625 cpu-ns/value	  21945947 ns/value
+BenchmarkFormat/IP_归属地：读入/c1-12                                       	      49	  43842786 B/value	        34.24 allocs/value	  25169714 cpu-ns/value	  23413879 ns/value
+BenchmarkFormat/IP_归属地：读入/c1-12                                       	      51	  43842679 B/value	        33.90 allocs/value	  25290667 cpu-ns/value	  23473821 ns/value
+BenchmarkFormat/IP_归属地：读入/c1-12                                       	      56	  43842835 B/value	        34.45 allocs/value	  23654750 cpu-ns/value	  21609158 ns/value
+BenchmarkFormat/IP_归属地：读入/c2-12                                       	   53238	      1312 B/value	        31.00 allocs/value	     22008 cpu-ns/value	     20331 ns/value
+BenchmarkFormat/IP_归属地：读入/c2-12                                       	   72098	      1312 B/value	        31.00 allocs/value	     17042 cpu-ns/value	     15615 ns/value
+BenchmarkFormat/IP_归属地：读入/c2-12                                       	   77923	      1312 B/value	        31.00 allocs/value	     19649 cpu-ns/value	     18593 ns/value
+BenchmarkFormat/IP_归属地：读入/c2-12                                       	   54858	      1312 B/value	        31.00 allocs/value	     21105 cpu-ns/value	     19877 ns/value
+BenchmarkFormat/IP_归属地：读入/c2-12                                       	   57602	      1312 B/value	        31.00 allocs/value	     21066 cpu-ns/value	     19518 ns/value
+BenchmarkFormat/IP_归属地：按地址查/c0-12                                     	    3316	        17.33 B/value	         2.000 allocs/value	       501.2 cpu-ns/value	       490.6 ns/value
+BenchmarkFormat/IP_归属地：按地址查/c0-12                                     	    2594	        17.33 B/value	         2.000 allocs/value	       478.7 cpu-ns/value	       468.3 ns/value
+BenchmarkFormat/IP_归属地：按地址查/c0-12                                     	    2480	        17.33 B/value	         2.000 allocs/value	       488.0 cpu-ns/value	       477.1 ns/value
+BenchmarkFormat/IP_归属地：按地址查/c0-12                                     	    2821	        17.33 B/value	         2.000 allocs/value	       453.6 cpu-ns/value	       444.8 ns/value
+BenchmarkFormat/IP_归属地：按地址查/c0-12                                     	    2200	        17.33 B/value	         2.000 allocs/value	       478.5 cpu-ns/value	       469.7 ns/value
+BenchmarkFormat/IP_归属地：按地址查/c1-12                                     	    2436	        17.33 B/value	         2.000 allocs/value	       452.9 cpu-ns/value	       449.7 ns/value
+BenchmarkFormat/IP_归属地：按地址查/c1-12                                     	    2720	        17.33 B/value	         2.000 allocs/value	       431.3 cpu-ns/value	       425.5 ns/value
+BenchmarkFormat/IP_归属地：按地址查/c1-12                                     	    2402	        17.33 B/value	         2.000 allocs/value	       626.3 cpu-ns/value	       644.4 ns/value
+BenchmarkFormat/IP_归属地：按地址查/c1-12                                     	    3387	        17.33 B/value	         2.000 allocs/value	       357.0 cpu-ns/value	       352.2 ns/value
+BenchmarkFormat/IP_归属地：按地址查/c1-12                                     	    2815	        17.33 B/value	         2.000 allocs/value	       393.9 cpu-ns/value	       389.1 ns/value
+BenchmarkFormat/IP_归属地：按地址查/c2-12                                     	    2842	        16.03 B/value	         1.000 allocs/value	       489.8 cpu-ns/value	       475.5 ns/value
+BenchmarkFormat/IP_归属地：按地址查/c2-12                                     	    2940	        16.00 B/value	         1.000 allocs/value	       487.2 cpu-ns/value	       478.6 ns/value
+BenchmarkFormat/IP_归属地：按地址查/c2-12                                     	    2508	        16.00 B/value	         1.000 allocs/value	       490.7 cpu-ns/value	       481.2 ns/value
+BenchmarkFormat/IP_归属地：按地址查/c2-12                                     	    2757	        16.00 B/value	         1.000 allocs/value	       477.6 cpu-ns/value	       466.4 ns/value
+BenchmarkFormat/IP_归属地：按地址查/c2-12                                     	    3004	        16.00 B/value	         1.000 allocs/value	       495.4 cpu-ns/value	       483.7 ns/value
+PASS
+ok  	github.com/ZhijieGears/refcodes/bench/compare	103.793s
+footprint baseline heap_bytes 506880
+footprint gpk heap_bytes 633800
+footprint gpk-read heap_bytes 69028912
+footprint json heap_bytes 569570760
+footprint ip-gpk heap_bytes 650376
+footprint ip-gpk-read heap_bytes 44485536
+footprint ip-mmdb heap_bytes 664296
+# other programs used 5.35 cores during the round (limit 12.00)
