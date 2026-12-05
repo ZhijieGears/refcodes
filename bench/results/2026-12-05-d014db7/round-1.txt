@@ -1,0 +1,15 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit d014db7; 2026-12-05T15:14:21Z
+# parts: ; load: true; round 1 of 2
+load-all ns 413386 cpu 430000 heap_bytes 24680
+load-all ns 282411 cpu 293000 heap_bytes 13736
+load-all ns 284038 cpu 288000 heap_bytes 19104
+load-all ns 404909 cpu 410000 heap_bytes 19312
+load-all ns 682334 cpu 1298000 heap_bytes 19264
+load-unit dbip-country-lite ns 186666 cpu 188000 heap_bytes 23768
+load-unit dbip-country-lite ns 127962 cpu 147000 heap_bytes 23912
+load-unit dbip-country-lite ns 202045 cpu 210000 heap_bytes 18288
+load-unit dbip-country-lite ns 142626 cpu 148000 heap_bytes 23928
+load-unit dbip-country-lite ns 196222 cpu 356000 heap_bytes 18192
+# other programs used 1.89 cores during the round
