@@ -4,8 +4,9 @@
 
 - 契约：[`contract/openapi.yaml`](contract/openapi.yaml)；清单：[`gear.yaml`](gear.yaml)。
 - 各语言的实现都要通过的用例：[`tests/cases/`](tests/cases/)。
-- Go：`github.com/ZhijieGears/refcodes`；`refcodes.New(数据目录)` 实现生成的 `gen.Handler`，`refcodes.Open` 交给 gearkit。
+- Go：`github.com/ZhijieGears/refcodes`；`refcodes.New(数据目录, 配置)` 实现生成的 `gen.Handler`，并给出加载单位（gearkit 的 `*Units`）；`refcodes.Open` 交给 gearkit。
 - 单独运行：`gear-refcodes serve --data DIR --socket PATH` 或 `--port N`；`DIR` 里放各张表的数据包 `<表名>.gpk`，缺的表查询时返回 `gear.data_missing`。
+- 加载单位：每张表一个（`dbip-country-lite`、`iso3166-1`、`iso639-2`、`iso639-3`），默认启动时映射装上的表；配置的 `lazy`（`serve --config FILE`，例如 `{"lazy": ["iso639-*"]}`）列出第一次查到时才映射的表。
 
 现在只有一个操作 `lookupCodes`。
 
@@ -48,7 +49,7 @@
 | `iso639-2` | 从注册机构（美国国会图书馆）公开的代码表与变更表：`… fetch iso639-2 <来源目录>`，再 `… build iso639-2 <来源目录> <目录>` | 1989 年以来的新增、换代码与停用，精确到日；之前就有的代码不写启用日期；名称是现在的名称 |
 | `iso639-3` | 从注册机构（SIL）公开的代码表与停用表：`… fetch iso639-3`、`… build iso639-3` | 停用的代码到生效日为止，带原因、改用的代码与处理办法；现行代码不写启用日期 |
 
-构建程序与格式在 gearkit 的 `go/datapack`。测试用 [`tests/data/`](tests/data/) 里的来源节选与示例 CSV 现场构建。
+构建程序与格式在 gearkit 的 `go/datapack`。测试用清单里发布的 `dbip-country-lite`（先找本机缓存，没有就从 Release 下载），由项目提供的三张表用 [`tests/data/`](tests/data/) 里的来源节选与示例 CSV 现场构建；查询与拒绝的请求在启动时加载与懒加载两种方式下各跑一遍。
 
 ## 候选与选择
 
@@ -59,7 +60,9 @@
 
 每个候选都先比对 1000 个查询，全部一致。
 
-结论（读数是 gearkit go/v0.2.1 的这一次测量，`bench/results/2026-12-04-708c4df/`）：
+四个部分都已经足够强（用例全过、没有硬性缺陷、换实现对项目没有实际差别，数字在 `candidates.yaml` 的 `strong`），不再找新的候选。
+
+结论（读数是 gearkit go/v0.2.1 的这一次测量，`bench/results/2026-12-04-708c4df/`；之后升到 go/v0.4.2，查询的代码只把范围键的编码从 map 换成 switch，没有重测）：
 - **用 mmap**：gearkit go/v0.2.1 起，`datapack.Open` 用 mmap 只读映射文件（只支持 Unix；数据包一律先写临时文件再改名替换，见 gearkit 的 README）。
   - 读入：100 万行的表要 35–39 µs（含解除映射），常驻堆 0.13 MB；整个读进内存要 23–35 ms，堆 69 MB。文件页在页缓存里，可以回收，多个进程共用。
   - 查询：这次 mmap 每个 1.2–1.3 µs，读进内存 1.0–1.1 µs，两轮都慢约 20%；但单次读数的范围重叠，上一次测量两者相同（`bench/results/2026-12-04-3166112/`），所以算在机器负载的波动之内。即使是真的，每次查询多约 0.2 µs，相比一次 HTTP 调用可以忽略。要确定得在空闲的机器上复测，选择不取决于它。
@@ -75,6 +78,8 @@
 - 两次测量之间整体也有差别，例如 JSON 的读入这一次 2.4 s，上一次 1.7–1.9 s。
 
 所以只把超出这个幅度的差别当作证据。上面的结论都靠几百倍的差别，或者是“在波动之内”，不依赖幅度之内的差别。
+
+加载的读数（每张表单独加载与全部在启动时加载的耗时与常驻内存）在 `candidates.yaml` 顶层的 `load:`，由 `bench/load` 在清单里发布的表上量；由项目提供的表大小随项目，不在其中。
 
 常驻内存由 `bench/footprint/` 里每个候选单独的程序量：查完全部查询、回收之后的堆比基线多出的部分，两轮相差不到 1 MB。
 
