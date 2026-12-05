@@ -26,18 +26,18 @@ functions:
         - {name: gpk 整个读进内存（os.ReadFile 加 datapack.Parse）, project: https://github.com/ZhijieGears/gearkit, version: go/v0.2.0, lang: go, license: Apache-2.0, roles: [measured], fit: {extras: none, released: "2026-12-04", commits: 24, license_use: project, deploy: Go 库，进程内，纯 Go；整个文件读进堆, vulns: none}, cases: 1000/1000, ns: [1116, 967], cpu: [1135, 984], alloc: [145, 145], mem: [68522032, 68521488], why: gearkit go/v0.2.0 及以前的读法；查询与 mmap 在机器负载的波动之内，读入慢约 700 倍、堆约等于文件}
         - {name: JSON（encoding/json）解码后建 map 索引, project: https://pkg.go.dev/encoding/json, version: go1.27.4, lang: go, license: BSD-3-Clause, roles: [measured, reference], fit: {extras: none, released: "2026-11-10", commits: 109, license_use: project, deploy: Go 标准库，进程内；表另存一份 JSON, vulns: none}, cases: 1000/1000, ns: [229, 312], cpu: [306, 399], alloc: [113, 113], mem: [569063880, 568872064], why: 读入一张表要 2.4 s、堆约 570 MB；查询快一些，但读入的代价远大于它}
     - part: 国家与地区（ISO 3166-1）
-      status: 进行中
-      note: 由项目提供，从项目的 CSV 构建；没有既是官方、又能再分发、又带启用与停用日期的来源；用例 8/8 通过（tests/cases/lookup.json），不比候选
+      status: 已发布
+      provided: 由项目提供，从项目的 CSV 构建；没有既是官方、又能再分发、又带启用与停用日期的来源；用例 8/8 通过（tests/cases/lookup.json），不比候选
       refs: [{title: ISO 3166-1}]
     - part: 语言（ISO 639-2）
-      status: 进行中
-      note: 由项目提供，构建程序从注册机构公开的代码表与变更表构建；用例 15/15 通过（tests/cases/lookup.json），不比候选
+      status: 已发布
+      provided: 由项目提供，构建程序从注册机构公开的代码表与变更表构建；用例 15/15 通过（tests/cases/lookup.json），不比候选
       refs:
         - {title: ISO 639-2 注册机构的代码表（Library of Congress）, url: https://www.loc.gov/standards/iso639-2/ISO-639-2_utf-8.txt}
         - {title: ISO 639-2 注册机构的代码变更表, url: https://www.loc.gov/standards/iso639-2/php/code_changes.php}
     - part: 语言（ISO 639-3）
-      status: 进行中
-      note: 由项目提供，构建程序从注册机构公开的代码表与停用表构建；注册机构的条款只许它的网站分发；用例 5/5 通过（tests/cases/lookup.json），不比候选
+      status: 已发布
+      provided: 由项目提供，构建程序从注册机构公开的代码表与停用表构建；注册机构的条款只许它的网站分发；用例 5/5 通过（tests/cases/lookup.json），不比候选
       refs:
         - {title: ISO 639-3 注册机构的代码表（SIL International）, url: https://iso639-3.sil.org/code_tables/download_tables}
   IP 归属地:
