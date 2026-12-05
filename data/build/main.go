@@ -7,4 +7,4 @@ import (
 	"github.com/ZhijieGears/refcodes/data"
 )
 
-func main() { build.Main(refcodes.Manifest, data.Recipes) }
+func main() { build.Main(refcodes.Manifest, data.Recipes()) }

@@ -8,6 +8,7 @@ import (
 	"regexp"
 	"sort"
 	"strings"
+	"sync"
 	"time"
 
 	"golang.org/x/text/encoding/charmap"
@@ -50,13 +51,13 @@ type entity struct {
 	changes []change
 }
 
-var deprecated = regexp.MustCompile(`\[-([a-z]+)\]`)
+var deprecated = sync.OnceValue(func() *regexp.Regexp { return regexp.MustCompile(`\[-([a-z]+)\]`) })
 
 func codes(cell string) (current, old []string) {
-	for _, m := range deprecated.FindAllStringSubmatch(cell, -1) {
+	for _, m := range deprecated().FindAllStringSubmatch(cell, -1) {
 		old = append(old, m[1])
 	}
-	for _, f := range strings.Fields(deprecated.ReplaceAllString(cell, " ")) {
+	for _, f := range strings.Fields(deprecated().ReplaceAllString(cell, " ")) {
 		if f != "(none)" {
 			current = append(current, f)
 		}
@@ -119,9 +120,9 @@ func next(c string) string {
 }
 
 var (
-	rowRE  = regexp.MustCompile(`(?is)<tr[^>]*>(.*?)</tr>`)
-	cellRE = regexp.MustCompile(`(?i)<td[^>]*>`)
-	tagRE  = regexp.MustCompile(`<[^>]*>`)
+	rowRE  = sync.OnceValue(func() *regexp.Regexp { return regexp.MustCompile(`(?is)<tr[^>]*>(.*?)</tr>`) })
+	cellRE = sync.OnceValue(func() *regexp.Regexp { return regexp.MustCompile(`(?i)<td[^>]*>`) })
+	tagRE  = sync.OnceValue(func() *regexp.Regexp { return regexp.MustCompile(`<[^>]*>`) })
 )
 
 func readChanges(sources *os.Root) ([][]string, error) {
@@ -134,14 +135,14 @@ func readChanges(sources *os.Root) ([][]string, error) {
 		return nil, err
 	}
 	var rows [][]string
-	for _, m := range rowRE.FindAllStringSubmatch(string(b), -1) {
-		parts := cellRE.Split(m[1], -1)
+	for _, m := range rowRE().FindAllStringSubmatch(string(b), -1) {
+		parts := cellRE().Split(m[1], -1)
 		if len(parts) != 8 {
 			continue
 		}
 		cells := make([]string, 7)
 		for i, p := range parts[1:] {
-			t := html.UnescapeString(tagRE.ReplaceAllString(p, ""))
+			t := html.UnescapeString(tagRE().ReplaceAllString(p, ""))
 			cells[i] = strings.Join(strings.Fields(strings.ReplaceAll(t, "\u00a0", " ")), " ")
 		}
 		rows = append(rows, cells)

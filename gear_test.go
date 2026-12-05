@@ -3,6 +3,7 @@ package refcodes
 import (
 	"bytes"
 	"encoding/json"
+	"fmt"
 	"io"
 	"log/slog"
 	"net/http"
@@ -16,31 +17,58 @@ import (
 
 	gearkit "github.com/ZhijieGears/gearkit/go"
 
+	"github.com/ZhijieGears/gearkit/go/datapack"
 	"github.com/ZhijieGears/gearkit/go/datapack/build"
 
 	"github.com/ZhijieGears/refcodes/data"
 )
 
-func dataDir(t *testing.T) string {
-	t.Helper()
-	t.Setenv("XDG_CACHE_HOME", t.TempDir())
-	dir := t.TempDir()
-	for _, args := range [][]string{
-		{"build", "iso639-2", filepath.Join("tests", "data", "iso639-2"), dir},
-		{"build", "iso639-3", filepath.Join("tests", "data", "iso639-3"), dir},
-		{"build", "dbip-country-lite", filepath.Join("tests", "data", "dbip-country-lite"), dir},
-		{"csv", "iso3166-1", filepath.Join("tests", "data", "iso3166-1.csv"), dir},
-	} {
-		if err := build.Run(Manifest, data.Recipes, args, io.Discard); err != nil {
-			t.Fatalf("%v: %v", args, err)
+// dataDir holds the released dbip-country-lite package, which the tests read in the version gear.yaml names
+// (launchpad docs/platform/gears.md section 3.3), and the tables a project provides, built from tests/data into a
+// throwaway cache.
+var dataDir string
+
+func TestMain(m *testing.M) {
+	os.Exit(func() int {
+		var err error
+		if dataDir, err = os.MkdirTemp("", "refcodes-data"); err != nil {
+			panic(err)
 		}
-	}
-	return dir
+		defer func() { _ = os.RemoveAll(dataDir) }()
+		if err := datapack.Install(dataDir, Manifest); err != nil {
+			panic(err)
+		}
+		cache, err := os.MkdirTemp("", "refcodes-cache")
+		if err != nil {
+			panic(err)
+		}
+		defer func() { _ = os.RemoveAll(cache) }()
+		if err := os.Setenv("XDG_CACHE_HOME", cache); err != nil {
+			panic(err)
+		}
+		for _, args := range [][]string{
+			{"build", "iso639-2", filepath.Join("tests", "data", "iso639-2"), dataDir},
+			{"build", "iso639-3", filepath.Join("tests", "data", "iso639-3"), dataDir},
+			{"csv", "iso3166-1", filepath.Join("tests", "data", "iso3166-1.csv"), dataDir},
+		} {
+			if err := build.Run(Manifest, data.Recipes(), args, io.Discard); err != nil {
+				panic(fmt.Sprintf("%v: %v", args, err))
+			}
+		}
+		return m.Run()
+	}())
 }
 
-func testServer(t *testing.T, dir string) *httptest.Server {
+// loadModes are the two times the tables load (launchpad docs/platform/performance.md section 2): the tests of
+// the lookups and of the rejected requests run in both.
+var loadModes = []struct {
+	name string
+	c    gearkit.Config
+}{{"eager", gearkit.LoadModes()["eager"]}, {"lazy", gearkit.LoadModes()["lazy"]}}
+
+func testServer(t *testing.T, dir string, c gearkit.Config) *httptest.Server {
 	t.Helper()
-	g, err := New(dir)
+	g, _, err := New(dir, c)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -69,7 +97,12 @@ func post(t *testing.T, url string, body any) (int, string, []byte) {
 }
 
 func TestCasesOverHTTP(t *testing.T) {
-	s := testServer(t, dataDir(t))
+	for _, m := range loadModes {
+		t.Run(m.name, func(t *testing.T) { casesOverHTTP(t, testServer(t, dataDir, m.c)) })
+	}
+}
+
+func casesOverHTTP(t *testing.T, s *httptest.Server) {
 	raw, err := os.ReadFile(filepath.Join("tests", "cases", "lookup.json"))
 	if err != nil {
 		t.Fatal(err)
@@ -111,7 +144,7 @@ func TestCasesOverHTTP(t *testing.T) {
 }
 
 func TestBatchKeepsOrder(t *testing.T) {
-	s := testServer(t, dataDir(t))
+	s := testServer(t, dataDir, loadModes[0].c)
 	code, _, body := post(t, s.URL+"/codes/lookup", map[string]any{
 		"table": "iso639-2", "key": "alpha2", "values": []string{"fr", "zz", "mo"},
 	})
@@ -124,8 +157,12 @@ func TestBatchKeepsOrder(t *testing.T) {
 }
 
 func TestRejectedRequests(t *testing.T) {
-	s := testServer(t, dataDir(t))
-	missing := testServer(t, t.TempDir())
+	for _, m := range loadModes {
+		t.Run(m.name, func(t *testing.T) { rejectedRequests(t, testServer(t, dataDir, m.c), testServer(t, t.TempDir(), m.c)) })
+	}
+}
+
+func rejectedRequests(t *testing.T, s, missing *httptest.Server) {
 	ok := map[string]any{"table": "iso639-2", "key": "alpha3", "values": []string{"fre"}}
 	with := func(k string, v any) map[string]any {
 		m := map[string]any{}
@@ -161,7 +198,7 @@ func TestRejectedRequests(t *testing.T) {
 }
 
 func TestManifest(t *testing.T) {
-	s := testServer(t, dataDir(t))
+	s := testServer(t, dataDir, loadModes[0].c)
 	resp, err := http.Get(s.URL + "/manifest")
 	if err != nil {
 		t.Fatal(err)

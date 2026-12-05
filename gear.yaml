@@ -5,7 +5,16 @@ license: Apache-2.0
 contract: contract/openapi.yaml
 operations:
   lookupCodes: {call: request}
-config: {type: object, additionalProperties: false}
+config:
+  type: object
+  additionalProperties: false
+  properties:
+    lazy:
+      type: array
+      items: {type: string}
+      description: >-
+        Tables opened on first use instead of at start-up, as path.Match patterns; each table is one unit:
+        dbip-country-lite, iso3166-1, iso639-2, iso639-3.
 health: /healthz
 models: []
 data:

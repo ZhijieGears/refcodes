@@ -65,7 +65,7 @@ func writeIPGPK(dir string) (string, error) {
 		return "", err
 	}
 	src := filepath.Join(repo, "data", "dbip-country-lite", "sources")
-	if err := build.Run(refcodes.Manifest, data.Recipes, []string{"build", "dbip-country-lite", src, dir}, io.Discard); err != nil {
+	if err := build.Run(refcodes.Manifest, data.Recipes(), []string{"build", "dbip-country-lite", src, dir}, io.Discard); err != nil {
 		return "", err
 	}
 	return filepath.Join(dir, "dbip-country-lite.gpk"), nil

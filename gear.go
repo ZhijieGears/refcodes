@@ -24,16 +24,22 @@ type Gear struct {
 
 var _ gen.Handler = (*Gear)(nil)
 
-func New(dataDir string) (*Gear, error) {
-	s, err := datapack.Load(dataDir, Manifest)
+// New opens the Gear on a data directory; its load units (launchpad docs/platform/performance.md section 2) are the
+// tables, one data package each, opened at start-up unless the config makes them lazy.
+func New(dataDir string, c gearkit.Config) (*Gear, *gearkit.Units, error) {
+	units := gearkit.NewUnits(c)
+	s, err := units.Data(dataDir, Manifest)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
-	return &Gear{now: time.Now, tables: s}, nil
+	if err := units.Start(); err != nil {
+		return nil, nil, err
+	}
+	return &Gear{now: time.Now, tables: s}, units, nil
 }
 
-func Open(dataDir string) (http.Handler, error) {
-	g, err := New(dataDir)
+func Open(dataDir string, c gearkit.Config) (http.Handler, error) {
+	g, _, err := New(dataDir, c)
 	if err != nil {
 		return nil, err
 	}
