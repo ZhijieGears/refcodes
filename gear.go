@@ -43,7 +43,7 @@ func Open(dataDir string, c gearkit.Config) (http.Handler, error) {
 	if err != nil {
 		return nil, err
 	}
-	return Server(g)
+	return Handler(g)
 }
 
 type requestError struct {
@@ -84,7 +84,7 @@ func (g *Gear) NewError(ctx context.Context, err error) *gen.ProblemStatusCode {
 	}}
 }
 
-func Server(g *Gear) (*gen.Server, error) {
+func Handler(g *Gear) (http.Handler, error) {
 	return gen.NewServer(g,
 		gen.WithErrorHandler(gearkit.ErrorHandler),
 		gen.WithNotFound(gearkit.NotFound),

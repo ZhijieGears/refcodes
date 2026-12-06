@@ -1,8 +1,11 @@
 {
  "operation": "lookupCodes",
  "note": "iso639-2: tests/data/iso639-2 is an excerpt of the ISO 639-2 Registration Authority's files (Library of Congress), https://www.loc.gov/standards/iso639-2/ISO-639-2_utf-8.txt and https://www.loc.gov/standards/iso639-2/php/code_changes.php, retrieved 2026-12-04, built with the iso639-2 recipe. Serbian: the bibliographic code scc was deprecated in favour of srp on 2008-06-28. Moldavian (mo, mol) was deprecated on 2008-11-03. Montenegrin (cnr) was added on 2017-12-21. The ISO 639-1 code bh was deprecated on 2021-05-25 in favour of bih. Hebrew changed from iw to he on 1989-03-11. Javanese changed from jw and jaw to jv and jav on 2001-08-13. qaa-qtz is reserved for local use. iso639-3: tests/data/iso639-3 is an excerpt of the ISO 639-3 Registration Authority's tables (SIL International), https://iso639-3.sil.org/code_tables/download_tables, retrieved 2026-12-04: fri was retired on 2005-11-16 (C, change to fry); bvs was split on 2007-07-18. iso3166-1: tests/data/iso3166-1.csv is an example of a table a project provides as CSV, with withdrawal dates as in Debian iso-codes 4.20.1 (iso_3166-3.json): BU replaced by MM on 1989-12-05, Czechoslovakia (CS) withdrawn on 1993-06-15, Serbia and Montenegro (CS, SCG) from 2003-07-23 to 2006-09-26. dbip-country-lite: the released package of gear.yaml (2026.12.04), built from DB-IP's IP to Country Lite file of 2026-12 (https://db-ip.com, CC BY 4.0), retrieved 2026-12-04; 1.32.198.0 is the first address of a range that follows 1.32.197.255 directly; the table is a snapshot, so the date of a lookup does not change its result.",
+ "echo": [],
  "cases": [
   {
+   "note": "iso639-2 bibliographic code",
+   "source": "https://www.loc.gov/standards/iso639-2/ISO-639-2_utf-8.txt",
    "params": {
     "table": "iso639-2",
     "key": "alpha3",
@@ -21,6 +24,8 @@
    }
   },
   {
+   "note": "iso639-2 terminology code, same entry",
+   "source": "https://www.loc.gov/standards/iso639-2/ISO-639-2_utf-8.txt",
    "params": {
     "table": "iso639-2",
     "key": "alpha3",
@@ -39,6 +44,8 @@
    }
   },
   {
+   "note": "iso639-2 code never assigned",
+   "source": "https://www.loc.gov/standards/iso639-2/ISO-639-2_utf-8.txt",
    "params": {
     "table": "iso639-2",
     "key": "alpha3",
@@ -48,6 +55,8 @@
    "status": "unknown"
   },
   {
+   "note": "iso639-2 reserved for local use",
+   "source": "https://www.loc.gov/standards/iso639-2/ISO-639-2_utf-8.txt",
    "params": {
     "table": "iso639-2",
     "key": "alpha3",
@@ -65,6 +74,8 @@
    }
   },
   {
+   "note": "iso639-2 scc withdrawn, successor srp",
+   "source": "https://www.loc.gov/standards/iso639-2/php/code_changes.php",
    "params": {
     "table": "iso639-2",
     "key": "alpha3",
@@ -95,6 +106,8 @@
    }
   },
   {
+   "note": "iso639-2 scc the day before its withdrawal",
+   "source": "https://www.loc.gov/standards/iso639-2/php/code_changes.php",
    "params": {
     "table": "iso639-2",
     "key": "alpha3",
@@ -115,6 +128,8 @@
    }
   },
   {
+   "note": "iso639-2 srp as the terminology code before 2008-06-28",
+   "source": "https://www.loc.gov/standards/iso639-2/php/code_changes.php",
    "params": {
     "table": "iso639-2",
     "key": "alpha3",
@@ -135,6 +150,8 @@
    }
   },
   {
+   "note": "iso639-2 cnr the day before it was added",
+   "source": "https://www.loc.gov/standards/iso639-2/php/code_changes.php",
    "params": {
     "table": "iso639-2",
     "key": "alpha3",
@@ -153,6 +170,8 @@
    }
   },
   {
+   "note": "iso639-2 cnr on the day it was added",
+   "source": "https://www.loc.gov/standards/iso639-2/php/code_changes.php",
    "params": {
     "table": "iso639-2",
     "key": "alpha3",
@@ -171,6 +190,8 @@
    }
   },
   {
+   "note": "iso639-2 mo the day before its withdrawal",
+   "source": "https://www.loc.gov/standards/iso639-2/php/code_changes.php",
    "params": {
     "table": "iso639-2",
     "key": "alpha2",
@@ -191,6 +212,8 @@
    }
   },
   {
+   "note": "iso639-2 mo withdrawn without a successor",
+   "source": "https://www.loc.gov/standards/iso639-2/php/code_changes.php",
    "params": {
     "table": "iso639-2",
     "key": "alpha2",
@@ -211,6 +234,8 @@
    }
   },
   {
+   "note": "iso639-2 bh withdrawn, successor bih",
+   "source": "https://www.loc.gov/standards/iso639-2/php/code_changes.php",
    "params": {
     "table": "iso639-2",
     "key": "alpha2",
@@ -240,6 +265,8 @@
    }
   },
   {
+   "note": "iso639-2 jw before the change to jv",
+   "source": "https://www.loc.gov/standards/iso639-2/php/code_changes.php",
    "params": {
     "table": "iso639-2",
     "key": "alpha2",
@@ -260,6 +287,8 @@
    }
   },
   {
+   "note": "iso639-2 iw before the change to he",
+   "source": "https://www.loc.gov/standards/iso639-2/php/code_changes.php",
    "params": {
     "table": "iso639-2",
     "key": "alpha2",
@@ -280,6 +309,8 @@
    }
   },
   {
+   "note": "iso639-2 he before it was assigned",
+   "source": "https://www.loc.gov/standards/iso639-2/php/code_changes.php",
    "params": {
     "table": "iso639-2",
     "key": "alpha2",
@@ -299,6 +330,8 @@
    }
   },
   {
+   "note": "iso639-3 fri the day before its retirement",
+   "source": "https://iso639-3.sil.org/code_tables/download_tables",
    "params": {
     "table": "iso639-3",
     "key": "id",
@@ -317,6 +350,8 @@
    }
   },
   {
+   "note": "iso639-3 fri retired, change to fry",
+   "source": "https://iso639-3.sil.org/code_tables/download_tables",
    "params": {
     "table": "iso639-3",
     "key": "id",
@@ -335,6 +370,8 @@
    }
   },
   {
+   "note": "iso639-3 bvs retired by a split",
+   "source": "https://iso639-3.sil.org/code_tables/download_tables",
    "params": {
     "table": "iso639-3",
     "key": "id",
@@ -353,6 +390,8 @@
    }
   },
   {
+   "note": "iso639-3 by its part 1 code",
+   "source": "https://iso639-3.sil.org/code_tables/download_tables",
    "params": {
     "table": "iso639-3",
     "key": "part1",
@@ -373,6 +412,8 @@
    }
   },
   {
+   "note": "iso639-3 by its part 2 code",
+   "source": "https://iso639-3.sil.org/code_tables/download_tables",
    "params": {
     "table": "iso639-3",
     "key": "part2",
@@ -392,6 +433,8 @@
    }
   },
   {
+   "note": "iso3166-1 current code",
+   "source": "https://salsa.debian.org/iso-codes-team/iso-codes/-/raw/v4.20.1/data/iso_3166-1.json",
    "params": {
     "table": "iso3166-1",
     "key": "alpha2",
@@ -409,6 +452,8 @@
    }
   },
   {
+   "note": "iso3166-1 BU withdrawn, successor MM",
+   "source": "https://salsa.debian.org/iso-codes-team/iso-codes/-/raw/v4.20.1/data/iso_3166-3.json",
    "params": {
     "table": "iso3166-1",
     "key": "alpha2",
@@ -436,6 +481,8 @@
    }
   },
   {
+   "note": "iso3166-1 MM before it was assigned",
+   "source": "https://salsa.debian.org/iso-codes-team/iso-codes/-/raw/v4.20.1/data/iso_3166-3.json",
    "params": {
     "table": "iso3166-1",
     "key": "alpha2",
@@ -454,6 +501,8 @@
    }
   },
   {
+   "note": "iso3166-1 numeric code of Burma",
+   "source": "https://salsa.debian.org/iso-codes-team/iso-codes/-/raw/v4.20.1/data/iso_3166-3.json",
    "params": {
     "table": "iso3166-1",
     "key": "numeric",
@@ -472,6 +521,8 @@
    }
   },
   {
+   "note": "iso3166-1 CS as Czechoslovakia",
+   "source": "https://salsa.debian.org/iso-codes-team/iso-codes/-/raw/v4.20.1/data/iso_3166-3.json",
    "params": {
     "table": "iso3166-1",
     "key": "alpha2",
@@ -490,6 +541,8 @@
    }
   },
   {
+   "note": "iso3166-1 CS between its two uses",
+   "source": "https://salsa.debian.org/iso-codes-team/iso-codes/-/raw/v4.20.1/data/iso_3166-3.json",
    "params": {
     "table": "iso3166-1",
     "key": "alpha2",
@@ -508,6 +561,8 @@
    }
   },
   {
+   "note": "iso3166-1 CS as Serbia and Montenegro",
+   "source": "https://salsa.debian.org/iso-codes-team/iso-codes/-/raw/v4.20.1/data/iso_3166-3.json",
    "params": {
     "table": "iso3166-1",
     "key": "alpha2",
@@ -527,6 +582,8 @@
    }
   },
   {
+   "note": "iso3166-1 CS withdrawn the second time",
+   "source": "https://salsa.debian.org/iso-codes-team/iso-codes/-/raw/v4.20.1/data/iso_3166-3.json",
    "params": {
     "table": "iso3166-1",
     "key": "alpha2",
@@ -546,6 +603,8 @@
    }
   },
   {
+   "note": "dbip-country-lite IPv4 address",
+   "source": "https://db-ip.com/db/download/ip-to-country-lite",
    "params": {
     "table": "dbip-country-lite",
     "key": "ip"
@@ -561,6 +620,8 @@
    }
   },
   {
+   "note": "dbip-country-lite snapshot ignores the date",
+   "source": "https://db-ip.com/db/download/ip-to-country-lite",
    "params": {
     "table": "dbip-country-lite",
     "key": "ip",
@@ -577,6 +638,8 @@
    }
   },
   {
+   "note": "dbip-country-lite last range before 1.32.198.0",
+   "source": "https://db-ip.com/db/download/ip-to-country-lite",
    "params": {
     "table": "dbip-country-lite",
     "key": "ip"
@@ -592,6 +655,8 @@
    }
   },
   {
+   "note": "dbip-country-lite IPv4-mapped IPv6 address reads as IPv4",
+   "source": "https://www.rfc-editor.org/rfc/rfc4291#section-2.5.5.2",
    "params": {
     "table": "dbip-country-lite",
     "key": "ip"
@@ -607,6 +672,8 @@
    }
   },
   {
+   "note": "dbip-country-lite address in a neighbouring range",
+   "source": "https://db-ip.com/db/download/ip-to-country-lite",
    "params": {
     "table": "dbip-country-lite",
     "key": "ip"
@@ -622,6 +689,8 @@
    }
   },
   {
+   "note": "dbip-country-lite IPv6 address",
+   "source": "https://db-ip.com/db/download/ip-to-country-lite",
    "params": {
     "table": "dbip-country-lite",
     "key": "ip"
@@ -637,6 +706,8 @@
    }
   },
   {
+   "note": "dbip-country-lite next IPv6 range",
+   "source": "https://db-ip.com/db/download/ip-to-country-lite",
    "params": {
     "table": "dbip-country-lite",
     "key": "ip"
@@ -652,6 +723,8 @@
    }
   },
   {
+   "note": "dbip-country-lite reserved space is ZZ",
+   "source": "https://db-ip.com/db/download/ip-to-country-lite",
    "params": {
     "table": "dbip-country-lite",
     "key": "ip"
@@ -667,6 +740,8 @@
    }
   },
   {
+   "note": "dbip-country-lite first address of a range",
+   "source": "https://db-ip.com/db/download/ip-to-country-lite",
    "params": {
     "table": "dbip-country-lite",
     "key": "ip"
@@ -682,6 +757,8 @@
    }
   },
   {
+   "note": "dbip-country-lite a prefix is not an address",
+   "source": "https://www.rfc-editor.org/rfc/rfc4632#section-3.1",
    "params": {
     "table": "dbip-country-lite",
     "key": "ip"

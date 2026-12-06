@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: refcodes
-  version: 0.1.3
+  version: 0.2.0
   description: |
     Code tables with their history. Every table is a data package with its own name and version; each row of a
     table is one period in which an entry had the codes and names it shows. A lookup takes a batch of codes and the
