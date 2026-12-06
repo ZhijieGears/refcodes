@@ -1,0 +1,88 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit 202249b; 2026-12-06T13:47:25Z
+# parts: 数据包的格式：读入, 数据包的格式：按代码与日期查, IP 归属地：读入, IP 归属地：按地址查; load: true; round 1 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/refcodes/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkParts/数据包的格式：读入/c0-12                        	   18745	      2712 B/value	        33.01 allocs/value	     67401 cpu-ns/value	     63320 ns/value
+BenchmarkParts/数据包的格式：读入/c0-12                        	   19036	      2712 B/value	        33.01 allocs/value	     63861 cpu-ns/value	     62564 ns/value
+BenchmarkParts/数据包的格式：读入/c0-12                        	   19051	      2713 B/value	        33.02 allocs/value	     64602 cpu-ns/value	     63188 ns/value
+BenchmarkParts/数据包的格式：读入/c0-12                        	   17510	      2711 B/value	        33.01 allocs/value	     67450 cpu-ns/value	     66147 ns/value
+BenchmarkParts/数据包的格式：读入/c0-12                        	   19075	      2712 B/value	        33.02 allocs/value	     64225 cpu-ns/value	     62863 ns/value
+BenchmarkParts/数据包的格式：读入/c1-12                        	      87	  68400695 B/value	        30.97 allocs/value	  16206494 cpu-ns/value	  15241733 ns/value
+BenchmarkParts/数据包的格式：读入/c1-12                        	      73	  68400449 B/value	        30.41 allocs/value	  15714918 cpu-ns/value	  14798417 ns/value
+BenchmarkParts/数据包的格式：读入/c1-12                        	      86	  68400890 B/value	        31.34 allocs/value	  15625105 cpu-ns/value	  14684062 ns/value
+BenchmarkParts/数据包的格式：读入/c1-12                        	      66	  68400254 B/value	        30.03 allocs/value	  16086439 cpu-ns/value	  15167590 ns/value
+BenchmarkParts/数据包的格式：读入/c1-12                        	      85	  68400225 B/value	        29.96 allocs/value	  15795247 cpu-ns/value	  14837069 ns/value
+BenchmarkParts/数据包的格式：读入/c2-12                        	       1	1036956936 B/value	   9539769 allocs/value	2072802000 cpu-ns/value	1642753248 ns/value
+BenchmarkParts/数据包的格式：读入/c2-12                        	       1	1036465112 B/value	   9539749 allocs/value	2059621000 cpu-ns/value	1623305841 ns/value
+BenchmarkParts/数据包的格式：读入/c2-12                        	       1	1036465096 B/value	   9539749 allocs/value	2100197000 cpu-ns/value	1678994595 ns/value
+BenchmarkParts/数据包的格式：读入/c2-12                        	       1	1036563464 B/value	   9539753 allocs/value	2062958000 cpu-ns/value	1628889301 ns/value
+BenchmarkParts/数据包的格式：读入/c2-12                        	       1	1036661832 B/value	   9539757 allocs/value	2076715000 cpu-ns/value	1642106009 ns/value
+BenchmarkParts/数据包的格式：按代码与日期查/c0-12                                  	    2320	       145.0 B/value	         3.316 allocs/value	       516.1 cpu-ns/value	       509.3 ns/value
+BenchmarkParts/数据包的格式：按代码与日期查/c0-12                                  	    2433	       145.0 B/value	         3.316 allocs/value	       520.0 cpu-ns/value	       510.5 ns/value
+BenchmarkParts/数据包的格式：按代码与日期查/c0-12                                  	    2282	       145.0 B/value	         3.316 allocs/value	       521.6 cpu-ns/value	       509.7 ns/value
+BenchmarkParts/数据包的格式：按代码与日期查/c0-12                                  	    2394	       145.0 B/value	         3.316 allocs/value	       520.1 cpu-ns/value	       509.5 ns/value
+BenchmarkParts/数据包的格式：按代码与日期查/c0-12                                  	    2481	       145.0 B/value	         3.316 allocs/value	       527.8 cpu-ns/value	       516.8 ns/value
+BenchmarkParts/数据包的格式：按代码与日期查/c1-12                                  	    2020	       145.0 B/value	         3.316 allocs/value	       533.3 cpu-ns/value	       521.0 ns/value
+BenchmarkParts/数据包的格式：按代码与日期查/c1-12                                  	    2416	       145.0 B/value	         3.316 allocs/value	       523.8 cpu-ns/value	       513.7 ns/value
+BenchmarkParts/数据包的格式：按代码与日期查/c1-12                                  	    2371	       145.0 B/value	         3.316 allocs/value	       523.4 cpu-ns/value	       512.2 ns/value
+BenchmarkParts/数据包的格式：按代码与日期查/c1-12                                  	    2428	       145.0 B/value	         3.316 allocs/value	       517.0 cpu-ns/value	       506.7 ns/value
+BenchmarkParts/数据包的格式：按代码与日期查/c1-12                                  	    2320	       145.0 B/value	         3.316 allocs/value	       521.9 cpu-ns/value	       512.8 ns/value
+BenchmarkParts/数据包的格式：按代码与日期查/c2-12                                  	    6314	       113.4 B/value	         2.658 allocs/value	       251.4 cpu-ns/value	       195.6 ns/value
+BenchmarkParts/数据包的格式：按代码与日期查/c2-12                                  	    6691	       113.4 B/value	         2.658 allocs/value	       245.4 cpu-ns/value	       192.3 ns/value
+BenchmarkParts/数据包的格式：按代码与日期查/c2-12                                  	    6826	       113.4 B/value	         2.658 allocs/value	       245.7 cpu-ns/value	       192.5 ns/value
+BenchmarkParts/数据包的格式：按代码与日期查/c2-12                                  	    6661	       113.4 B/value	         2.658 allocs/value	       250.1 cpu-ns/value	       195.2 ns/value
+BenchmarkParts/数据包的格式：按代码与日期查/c2-12                                  	    6555	       113.4 B/value	         2.658 allocs/value	       247.4 cpu-ns/value	       192.4 ns/value
+BenchmarkParts/IP_归属地：读入/c0-12                                       	   55696	      3035 B/value	        33.00 allocs/value	     21491 cpu-ns/value	     20996 ns/value
+BenchmarkParts/IP_归属地：读入/c0-12                                       	   58788	      3035 B/value	        33.00 allocs/value	     20275 cpu-ns/value	     20176 ns/value
+BenchmarkParts/IP_归属地：读入/c0-12                                       	   59088	      3035 B/value	        33.00 allocs/value	     20265 cpu-ns/value	     20110 ns/value
+BenchmarkParts/IP_归属地：读入/c0-12                                       	   60702	      3035 B/value	        33.00 allocs/value	     20160 cpu-ns/value	     20037 ns/value
+BenchmarkParts/IP_归属地：读入/c0-12                                       	   58581	      3035 B/value	        33.00 allocs/value	     20225 cpu-ns/value	     20066 ns/value
+BenchmarkParts/IP_归属地：读入/c1-12                                       	     100	  43839330 B/value	        29.74 allocs/value	  34059890 cpu-ns/value	  10809085 ns/value
+BenchmarkParts/IP_归属地：读入/c1-12                                       	     100	  43839405 B/value	        29.96 allocs/value	  35607020 cpu-ns/value	  10417190 ns/value
+BenchmarkParts/IP_归属地：读入/c1-12                                       	     100	  43839179 B/value	        29.17 allocs/value	  36882060 cpu-ns/value	  10354718 ns/value
+BenchmarkParts/IP_归属地：读入/c1-12                                       	     100	  43839291 B/value	        29.56 allocs/value	  36340830 cpu-ns/value	  10385101 ns/value
+BenchmarkParts/IP_归属地：读入/c1-12                                       	     100	  43839292 B/value	        29.57 allocs/value	  37083840 cpu-ns/value	  10767615 ns/value
+BenchmarkParts/IP_归属地：读入/c2-12                                       	   54267	     75072 B/value	        35.00 allocs/value	     63754 cpu-ns/value	     21039 ns/value
+BenchmarkParts/IP_归属地：读入/c2-12                                       	   58266	     75072 B/value	        35.00 allocs/value	     65563 cpu-ns/value	     21490 ns/value
+BenchmarkParts/IP_归属地：读入/c2-12                                       	   60292	     75072 B/value	        35.00 allocs/value	     63761 cpu-ns/value	     21217 ns/value
+BenchmarkParts/IP_归属地：读入/c2-12                                       	   60714	     75072 B/value	        35.00 allocs/value	     64184 cpu-ns/value	     21587 ns/value
+BenchmarkParts/IP_归属地：读入/c2-12                                       	   59598	     75072 B/value	        35.00 allocs/value	     65441 cpu-ns/value	     21784 ns/value
+BenchmarkParts/IP_归属地：按地址查/c0-12                                     	    3958	        96.39 B/value	         3.941 allocs/value	       324.4 cpu-ns/value	       317.2 ns/value
+BenchmarkParts/IP_归属地：按地址查/c0-12                                     	    3978	        96.39 B/value	         3.941 allocs/value	       321.8 cpu-ns/value	       314.8 ns/value
+BenchmarkParts/IP_归属地：按地址查/c0-12                                     	    3886	        96.39 B/value	         3.941 allocs/value	       323.9 cpu-ns/value	       317.6 ns/value
+BenchmarkParts/IP_归属地：按地址查/c0-12                                     	    4029	        96.39 B/value	         3.941 allocs/value	       322.0 cpu-ns/value	       315.2 ns/value
+BenchmarkParts/IP_归属地：按地址查/c0-12                                     	    3859	        96.39 B/value	         3.941 allocs/value	       326.9 cpu-ns/value	       320.7 ns/value
+BenchmarkParts/IP_归属地：按地址查/c1-12                                     	    3742	        96.39 B/value	         3.941 allocs/value	       336.1 cpu-ns/value	       329.4 ns/value
+BenchmarkParts/IP_归属地：按地址查/c1-12                                     	    3778	        96.39 B/value	         3.941 allocs/value	       331.1 cpu-ns/value	       324.5 ns/value
+BenchmarkParts/IP_归属地：按地址查/c1-12                                     	    3570	        96.39 B/value	         3.941 allocs/value	       330.3 cpu-ns/value	       323.6 ns/value
+BenchmarkParts/IP_归属地：按地址查/c1-12                                     	    3342	        96.39 B/value	         3.941 allocs/value	       334.8 cpu-ns/value	       326.2 ns/value
+BenchmarkParts/IP_归属地：按地址查/c1-12                                     	    3346	        96.39 B/value	         3.941 allocs/value	       330.8 cpu-ns/value	       323.7 ns/value
+BenchmarkParts/IP_归属地：按地址查/c2-12                                     	    3554	        31.06 B/value	         1.941 allocs/value	       315.7 cpu-ns/value	       309.7 ns/value
+BenchmarkParts/IP_归属地：按地址查/c2-12                                     	    3782	        31.06 B/value	         1.941 allocs/value	       309.9 cpu-ns/value	       307.4 ns/value
+BenchmarkParts/IP_归属地：按地址查/c2-12                                     	    3576	        31.06 B/value	         1.941 allocs/value	       312.3 cpu-ns/value	       309.7 ns/value
+BenchmarkParts/IP_归属地：按地址查/c2-12                                     	    3705	        31.06 B/value	         1.941 allocs/value	       309.2 cpu-ns/value	       306.6 ns/value
+BenchmarkParts/IP_归属地：按地址查/c2-12                                     	    3625	        31.06 B/value	         1.941 allocs/value	       311.4 cpu-ns/value	       308.6 ns/value
+PASS
+ok  	github.com/ZhijieGears/refcodes/bench/compare	95.394s
+footprint baseline heap_bytes 488712
+footprint gpk heap_bytes 562032
+footprint gpk-read heap_bytes 68956520
+footprint json heap_bytes 569405920
+footprint ip-gpk heap_bytes 550368
+footprint ip-gpk-read heap_bytes 44391072
+footprint ip-mmdb heap_bytes 628344
+load-all ns 253810 cpu 265000 heap_bytes 13480
+load-all ns 282535 cpu 297000 heap_bytes 19248
+load-all ns 389639 cpu 674000 heap_bytes 19488
+load-all ns 262141 cpu 278000 heap_bytes 19408
+load-all ns 269773 cpu 366000 heap_bytes 19152
+load-unit dbip-country-lite ns 149206 cpu 160000 heap_bytes 23912
+load-unit dbip-country-lite ns 151028 cpu 166000 heap_bytes 24088
+load-unit dbip-country-lite ns 110043 cpu 115000 heap_bytes 13096
+load-unit dbip-country-lite ns 92597 cpu 102000 heap_bytes 18304
+load-unit dbip-country-lite ns 97674 cpu 104000 heap_bytes 24232
+# other programs used 0.57 cores during the round (limit 1.50)
