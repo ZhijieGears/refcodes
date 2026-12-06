@@ -113,11 +113,9 @@ func Addr(c map[string]any) string {
 	return s
 }
 
-func Country(p interface {
-	Find(index, key string, buf []int) []int
-	Value(row int, col string) string
-}, addr string,
-) string {
+// Country takes the package itself, not an interface: through an interface the Find buffer escapes and costs 64 B
+// per lookup that the Gear's ops.Lookup does not pay (go build -gcflags=-m, Go 1.27.4).
+func Country(p *datapack.Pack, addr string) string {
 	var buf [8]int
 	rows := p.Find("ip", addr, buf[:0])
 	if len(rows) == 0 {
