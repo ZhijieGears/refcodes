@@ -1,0 +1,4005 @@
+{
+ "note": "DB-IP IP to Country Lite 2026-12 in MaxMind DB format (https://download.db-ip.com/free/dbip-country-lite-2026-12.mmdb.gz, CC BY 4.0, IP Geolocation by DB-IP, https://db-ip.com), read with oschwald/maxminddb-golang v2.9.1; country is empty where the MMDB has no record (unassigned and reserved space, ZZ in the CSV). Written by bench/vectors.",
+ "vectors": [
+  {
+   "value": "184.98.178.173",
+   "country": "US"
+  },
+  {
+   "value": "204e:e47:26a8::",
+   "country": "CH"
+  },
+  {
+   "value": "217.210.76.76",
+   "country": "SE"
+  },
+  {
+   "value": "20ac:d745:5ebb::",
+   "country": "CH"
+  },
+  {
+   "value": "149.182.21.101",
+   "country": "GB"
+  },
+  {
+   "value": "20c6:857:8e91::",
+   "country": "CH"
+  },
+  {
+   "value": "2.170.238.251",
+   "country": "DE"
+  },
+  {
+   "value": "21fa:b66e:e82d::",
+   "country": "CH"
+  },
+  {
+   "value": "140.217.126.131",
+   "country": "US"
+  },
+  {
+   "value": "20a7:ae78:69ab::",
+   "country": "CH"
+  },
+  {
+   "value": "193.46.52.135",
+   "country": "AT"
+  },
+  {
+   "value": "2082:1ddb:2b3a::",
+   "country": "CH"
+  },
+  {
+   "value": "203.187.93.179",
+   "country": "TW"
+  },
+  {
+   "value": "2173:7075:304b::",
+   "country": "CH"
+  },
+  {
+   "value": "152.161.82.70",
+   "country": "US"
+  },
+  {
+   "value": "2108:8087:486c::",
+   "country": "CH"
+  },
+  {
+   "value": "3.81.13.57",
+   "country": "US"
+  },
+  {
+   "value": "210e:7ff3:cc7e::",
+   "country": "CH"
+  },
+  {
+   "value": "134.116.185.242",
+   "country": "US"
+  },
+  {
+   "value": "21b2:83db:5f12::",
+   "country": "CH"
+  },
+  {
+   "value": "15.91.60.224",
+   "country": "US"
+  },
+  {
+   "value": "200e:607:958b::",
+   "country": "CH"
+  },
+  {
+   "value": "65.217.140.163",
+   "country": "US"
+  },
+  {
+   "value": "217b:b4d9:8119::",
+   "country": "CH"
+  },
+  {
+   "value": "15.140.17.203",
+   "country": "US"
+  },
+  {
+   "value": "2063:f49d:c58e::",
+   "country": "CH"
+  },
+  {
+   "value": "4.113.56.116",
+   "country": "US"
+  },
+  {
+   "value": "20eb:588e:b664::",
+   "country": "CH"
+  },
+  {
+   "value": "238.182.12.48",
+   "country": ""
+  },
+  {
+   "value": "20e8:87c0:8e03::",
+   "country": "CH"
+  },
+  {
+   "value": "125.217.67.149",
+   "country": "CN"
+  },
+  {
+   "value": "2067:8277:2654::",
+   "country": "CH"
+  },
+  {
+   "value": "32.17.85.214",
+   "country": "US"
+  },
+  {
+   "value": "21bc:fd7a:2835::",
+   "country": "CH"
+  },
+  {
+   "value": "243.185.239.129",
+   "country": ""
+  },
+  {
+   "value": "20cd:6c72:ae60::",
+   "country": "CH"
+  },
+  {
+   "value": "119.96.93.95",
+   "country": "CN"
+  },
+  {
+   "value": "219e:603f:fbc5::",
+   "country": "CH"
+  },
+  {
+   "value": "147.190.83.220",
+   "country": "US"
+  },
+  {
+   "value": "20aa:6d9c:fcc::",
+   "country": "CH"
+  },
+  {
+   "value": "230.220.160.46",
+   "country": ""
+  },
+  {
+   "value": "21e4:28d0:15d::",
+   "country": "CH"
+  },
+  {
+   "value": "225.246.93.48",
+   "country": ""
+  },
+  {
+   "value": "2182:7083:5833::",
+   "country": "CH"
+  },
+  {
+   "value": "114.0.214.232",
+   "country": "ID"
+  },
+  {
+   "value": "20c5:a98e:29f8::",
+   "country": "CH"
+  },
+  {
+   "value": "91.108.26.150",
+   "country": "RU"
+  },
+  {
+   "value": "203f:c5df:ee19::",
+   "country": "CH"
+  },
+  {
+   "value": "202.226.247.163",
+   "country": "JP"
+  },
+  {
+   "value": "2099:e911:229f::",
+   "country": "CH"
+  },
+  {
+   "value": "124.45.98.6",
+   "country": "JP"
+  },
+  {
+   "value": "2123:27dc:155b::",
+   "country": "CH"
+  },
+  {
+   "value": "96.5.60.243",
+   "country": "US"
+  },
+  {
+   "value": "213d:3c95:7f55::",
+   "country": "CH"
+  },
+  {
+   "value": "48.151.111.43",
+   "country": "US"
+  },
+  {
+   "value": "218c:4e3d:1bb7::",
+   "country": "CH"
+  },
+  {
+   "value": "120.150.217.122",
+   "country": "AU"
+  },
+  {
+   "value": "2176:e12b:5000::",
+   "country": "CH"
+  },
+  {
+   "value": "11.237.210.132",
+   "country": "US"
+  },
+  {
+   "value": "2035:ec7:326d::",
+   "country": "CH"
+  },
+  {
+   "value": "56.248.246.65",
+   "country": "US"
+  },
+  {
+   "value": "20f3:aec5:b4da::",
+   "country": "CH"
+  },
+  {
+   "value": "214.124.22.63",
+   "country": "US"
+  },
+  {
+   "value": "2197:d28a:d7a1::",
+   "country": "CH"
+  },
+  {
+   "value": "55.254.83.228",
+   "country": "US"
+  },
+  {
+   "value": "2044:e2f6:4e8d::",
+   "country": "CH"
+  },
+  {
+   "value": "243.189.63.19",
+   "country": ""
+  },
+  {
+   "value": "2198:9677:3c65::",
+   "country": "CH"
+  },
+  {
+   "value": "155.220.167.178",
+   "country": "US"
+  },
+  {
+   "value": "2106:194:6e9d::",
+   "country": "CH"
+  },
+  {
+   "value": "188.253.159.36",
+   "country": "AZ"
+  },
+  {
+   "value": "2084:2257:a1d5::",
+   "country": "CH"
+  },
+  {
+   "value": "37.132.138.243",
+   "country": "ES"
+  },
+  {
+   "value": "2063:672c:dc67::",
+   "country": "CH"
+  },
+  {
+   "value": "236.161.170.178",
+   "country": ""
+  },
+  {
+   "value": "211e:ef74:f7fa::",
+   "country": "CH"
+  },
+  {
+   "value": "108.128.126.83",
+   "country": "IE"
+  },
+  {
+   "value": "21cc:a655:c203::",
+   "country": "CH"
+  },
+  {
+   "value": "210.186.25.194",
+   "country": "MY"
+  },
+  {
+   "value": "2098:ba1a:1786::",
+   "country": "CH"
+  },
+  {
+   "value": "115.78.226.74",
+   "country": "VN"
+  },
+  {
+   "value": "210f:c7cd:2d46::",
+   "country": "CH"
+  },
+  {
+   "value": "6.3.114.142",
+   "country": "US"
+  },
+  {
+   "value": "204c:aa22:cfc2::",
+   "country": "CH"
+  },
+  {
+   "value": "240.164.30.67",
+   "country": ""
+  },
+  {
+   "value": "209c:9655:912f::",
+   "country": "CH"
+  },
+  {
+   "value": "183.247.25.85",
+   "country": "CN"
+  },
+  {
+   "value": "21d3:9461:e802::",
+   "country": "CH"
+  },
+  {
+   "value": "79.190.210.165",
+   "country": "PL"
+  },
+  {
+   "value": "215a:7aef:192c::",
+   "country": "CH"
+  },
+  {
+   "value": "45.121.225.194",
+   "country": "IN"
+  },
+  {
+   "value": "2011:852e:b8ab::",
+   "country": "CH"
+  },
+  {
+   "value": "158.158.142.141",
+   "country": "ES"
+  },
+  {
+   "value": "218a:345c:4df::",
+   "country": "CH"
+  },
+  {
+   "value": "238.223.161.98",
+   "country": ""
+  },
+  {
+   "value": "21b2:2388:2c86::",
+   "country": "CH"
+  },
+  {
+   "value": "44.155.219.6",
+   "country": "IE"
+  },
+  {
+   "value": "206b:561c:cd61::",
+   "country": "CH"
+  },
+  {
+   "value": "252.119.97.144",
+   "country": ""
+  },
+  {
+   "value": "2062:8ced:7a88::",
+   "country": "CH"
+  },
+  {
+   "value": "231.95.183.193",
+   "country": ""
+  },
+  {
+   "value": "20b7:e8fe:a061::",
+   "country": "CH"
+  },
+  {
+   "value": "102.154.168.174",
+   "country": "TN"
+  },
+  {
+   "value": "2022:9bbd:54a8::",
+   "country": "CH"
+  },
+  {
+   "value": "128.25.178.68",
+   "country": "US"
+  },
+  {
+   "value": "202c:16d5:1fbc::",
+   "country": "CH"
+  },
+  {
+   "value": "71.60.127.228",
+   "country": "US"
+  },
+  {
+   "value": "21bc:e0d6:7206::",
+   "country": "CH"
+  },
+  {
+   "value": "127.42.254.37",
+   "country": ""
+  },
+  {
+   "value": "20e7:497f:7444::",
+   "country": "CH"
+  },
+  {
+   "value": "94.176.237.156",
+   "country": "LT"
+  },
+  {
+   "value": "2142:d743:a953::",
+   "country": "CH"
+  },
+  {
+   "value": "6.116.187.215",
+   "country": "US"
+  },
+  {
+   "value": "21ed:42d4:d85e::",
+   "country": "CH"
+  },
+  {
+   "value": "61.9.9.78",
+   "country": "PH"
+  },
+  {
+   "value": "2049:a7b4:a143::",
+   "country": "CH"
+  },
+  {
+   "value": "208.80.160.255",
+   "country": "US"
+  },
+  {
+   "value": "20a0:ddd8:c3e2::",
+   "country": "CH"
+  },
+  {
+   "value": "203.70.183.246",
+   "country": "TW"
+  },
+  {
+   "value": "21ae:2d15:54f0::",
+   "country": "CH"
+  },
+  {
+   "value": "107.242.190.201",
+   "country": "US"
+  },
+  {
+   "value": "2119:f04a:a7dd::",
+   "country": "CH"
+  },
+  {
+   "value": "22.72.193.115",
+   "country": "US"
+  },
+  {
+   "value": "215e:95a:4fec::",
+   "country": "CH"
+  },
+  {
+   "value": "73.98.175.18",
+   "country": "US"
+  },
+  {
+   "value": "21d0:4a8a:e244::",
+   "country": "CH"
+  },
+  {
+   "value": "154.21.136.81",
+   "country": "US"
+  },
+  {
+   "value": "2182:52ea:4727::",
+   "country": "CH"
+  },
+  {
+   "value": "161.164.132.27",
+   "country": "US"
+  },
+  {
+   "value": "2090:ff12:35b5::",
+   "country": "CH"
+  },
+  {
+   "value": "92.190.242.205",
+   "country": "ES"
+  },
+  {
+   "value": "20ff:5191:d020::",
+   "country": "CH"
+  },
+  {
+   "value": "194.226.245.42",
+   "country": "RU"
+  },
+  {
+   "value": "21ee:4cb4:aac6::",
+   "country": "CH"
+  },
+  {
+   "value": "158.49.11.204",
+   "country": "ES"
+  },
+  {
+   "value": "20ef:e88f:499b::",
+   "country": "CH"
+  },
+  {
+   "value": "217.201.196.45",
+   "country": "IT"
+  },
+  {
+   "value": "219d:32ef:871a::",
+   "country": "CH"
+  },
+  {
+   "value": "154.21.24.196",
+   "country": "ES"
+  },
+  {
+   "value": "2153:abab:f49e::",
+   "country": "CH"
+  },
+  {
+   "value": "29.190.228.133",
+   "country": "US"
+  },
+  {
+   "value": "2185:641f:48f4::",
+   "country": "CH"
+  },
+  {
+   "value": "5.247.87.34",
+   "country": "SA"
+  },
+  {
+   "value": "2029:b17c:8f3c::",
+   "country": "CH"
+  },
+  {
+   "value": "39.6.121.117",
+   "country": "KR"
+  },
+  {
+   "value": "205e:912:245d::",
+   "country": "CH"
+  },
+  {
+   "value": "176.126.248.182",
+   "country": "PL"
+  },
+  {
+   "value": "2060:ca70:9ec6::",
+   "country": "CH"
+  },
+  {
+   "value": "181.187.215.114",
+   "country": "VE"
+  },
+  {
+   "value": "206f:aba4:f2c6::",
+   "country": "CH"
+  },
+  {
+   "value": "34.87.126.54",
+   "country": "SG"
+  },
+  {
+   "value": "20fb:489f:f9fd::",
+   "country": "CH"
+  },
+  {
+   "value": "153.171.190.156",
+   "country": "JP"
+  },
+  {
+   "value": "2123:8aed:fa58::",
+   "country": "CH"
+  },
+  {
+   "value": "25.210.11.178",
+   "country": "GB"
+  },
+  {
+   "value": "20ea:672d:9b64::",
+   "country": "CH"
+  },
+  {
+   "value": "81.111.143.227",
+   "country": "GB"
+  },
+  {
+   "value": "2181:62a2:8d5::",
+   "country": "CH"
+  },
+  {
+   "value": "30.242.73.230",
+   "country": "US"
+  },
+  {
+   "value": "219e:f03d:fbdd::",
+   "country": "CH"
+  },
+  {
+   "value": "232.232.107.89",
+   "country": ""
+  },
+  {
+   "value": "21d0:718b:77e1::",
+   "country": "CH"
+  },
+  {
+   "value": "210.17.254.183",
+   "country": "HK"
+  },
+  {
+   "value": "21aa:695e:c932::",
+   "country": "CH"
+  },
+  {
+   "value": "127.61.81.195",
+   "country": ""
+  },
+  {
+   "value": "21d8:320b:3592::",
+   "country": "CH"
+  },
+  {
+   "value": "238.159.42.188",
+   "country": ""
+  },
+  {
+   "value": "20f2:c860:1e8c::",
+   "country": "CH"
+  },
+  {
+   "value": "85.76.104.66",
+   "country": "FI"
+  },
+  {
+   "value": "20aa:92a5:25ea::",
+   "country": "CH"
+  },
+  {
+   "value": "200.226.191.31",
+   "country": "US"
+  },
+  {
+   "value": "20ac:bedd:d95::",
+   "country": "CH"
+  },
+  {
+   "value": "156.199.183.63",
+   "country": "EG"
+  },
+  {
+   "value": "20a9:7f9:80f7::",
+   "country": "CH"
+  },
+  {
+   "value": "213.67.84.234",
+   "country": "SE"
+  },
+  {
+   "value": "20e3:741f:fccf::",
+   "country": "CH"
+  },
+  {
+   "value": "250.167.173.38",
+   "country": ""
+  },
+  {
+   "value": "2079:3c0c:8a98::",
+   "country": "CH"
+  },
+  {
+   "value": "219.51.217.86",
+   "country": "JP"
+  },
+  {
+   "value": "2035:e6fe:6849::",
+   "country": "CH"
+  },
+  {
+   "value": "116.172.149.20",
+   "country": "CN"
+  },
+  {
+   "value": "20cd:3532:ae3a::",
+   "country": "CH"
+  },
+  {
+   "value": "76.54.240.128",
+   "country": "US"
+  },
+  {
+   "value": "21fd:68a4:7bbd::",
+   "country": "CH"
+  },
+  {
+   "value": "188.48.246.12",
+   "country": "SA"
+  },
+  {
+   "value": "211f:8326:57c1::",
+   "country": "CH"
+  },
+  {
+   "value": "94.31.46.116",
+   "country": "GB"
+  },
+  {
+   "value": "2052:864b:597::",
+   "country": "CH"
+  },
+  {
+   "value": "45.226.154.234",
+   "country": "BR"
+  },
+  {
+   "value": "202f:95e7:afe0::",
+   "country": "CH"
+  },
+  {
+   "value": "90.132.202.247",
+   "country": "SE"
+  },
+  {
+   "value": "20d1:2cb4:7590::",
+   "country": "CH"
+  },
+  {
+   "value": "158.127.114.60",
+   "country": "FI"
+  },
+  {
+   "value": "219a:c7f9:ac15::",
+   "country": "CH"
+  },
+  {
+   "value": "235.142.102.110",
+   "country": ""
+  },
+  {
+   "value": "21ff:1169:218::",
+   "country": "CH"
+  },
+  {
+   "value": "62.120.242.113",
+   "country": "SA"
+  },
+  {
+   "value": "21e0:185b:47a3::",
+   "country": "CH"
+  },
+  {
+   "value": "145.251.149.242",
+   "country": "SE"
+  },
+  {
+   "value": "2001:17ca:3931::",
+   "country": "NL"
+  },
+  {
+   "value": "6.203.86.219",
+   "country": "US"
+  },
+  {
+   "value": "21bf:f651:5ba::",
+   "country": "CH"
+  },
+  {
+   "value": "169.171.168.145",
+   "country": "US"
+  },
+  {
+   "value": "2139:3211:2e14::",
+   "country": "CH"
+  },
+  {
+   "value": "14.80.50.96",
+   "country": "KR"
+  },
+  {
+   "value": "2070:ceda:646f::",
+   "country": "CH"
+  },
+  {
+   "value": "227.235.69.162",
+   "country": ""
+  },
+  {
+   "value": "21f8:6cbb:7977::",
+   "country": "CH"
+  },
+  {
+   "value": "152.246.204.236",
+   "country": "BR"
+  },
+  {
+   "value": "205d:9573:4d51::",
+   "country": "CH"
+  },
+  {
+   "value": "149.168.219.89",
+   "country": "US"
+  },
+  {
+   "value": "2019:daed:1952::",
+   "country": "CH"
+  },
+  {
+   "value": "49.41.130.140",
+   "country": "IN"
+  },
+  {
+   "value": "2158:8d8:d35a::",
+   "country": "CH"
+  },
+  {
+   "value": "46.251.50.181",
+   "country": "LT"
+  },
+  {
+   "value": "2139:319b:cca4::",
+   "country": "CH"
+  },
+  {
+   "value": "182.191.142.211",
+   "country": "PK"
+  },
+  {
+   "value": "21cc:7c9:ad6c::",
+   "country": "CH"
+  },
+  {
+   "value": "208.17.109.74",
+   "country": "US"
+  },
+  {
+   "value": "201c:7fef:9c51::",
+   "country": "CH"
+  },
+  {
+   "value": "204.83.197.85",
+   "country": "CA"
+  },
+  {
+   "value": "20a8:5bcc:f2fa::",
+   "country": "CH"
+  },
+  {
+   "value": "53.229.165.36",
+   "country": "DE"
+  },
+  {
+   "value": "2027:fb08:e373::",
+   "country": "CH"
+  },
+  {
+   "value": "107.198.82.252",
+   "country": "US"
+  },
+  {
+   "value": "2198:6729:a1a::",
+   "country": "CH"
+  },
+  {
+   "value": "67.183.122.119",
+   "country": "US"
+  },
+  {
+   "value": "204c:6f37:78fe::",
+   "country": "CH"
+  },
+  {
+   "value": "237.240.143.156",
+   "country": ""
+  },
+  {
+   "value": "218d:5a0:a06::",
+   "country": "CH"
+  },
+  {
+   "value": "37.227.60.96",
+   "country": "IT"
+  },
+  {
+   "value": "218d:d7e8:1301::",
+   "country": "CH"
+  },
+  {
+   "value": "144.110.55.217",
+   "country": "AU"
+  },
+  {
+   "value": "200c:a842:1964::",
+   "country": "CH"
+  },
+  {
+   "value": "81.128.242.208",
+   "country": "GB"
+  },
+  {
+   "value": "21f4:93cd:5cbf::",
+   "country": "CH"
+  },
+  {
+   "value": "102.72.28.182",
+   "country": "MA"
+  },
+  {
+   "value": "207c:5f2e:5513::",
+   "country": "CH"
+  },
+  {
+   "value": "178.212.250.225",
+   "country": "RU"
+  },
+  {
+   "value": "204a:e316:a8c6::",
+   "country": "CH"
+  },
+  {
+   "value": "16.77.190.69",
+   "country": "JP"
+  },
+  {
+   "value": "219e:2181:d17c::",
+   "country": "CH"
+  },
+  {
+   "value": "73.75.188.150",
+   "country": "US"
+  },
+  {
+   "value": "21af:26ce:9f0b::",
+   "country": "CH"
+  },
+  {
+   "value": "157.177.164.87",
+   "country": "AT"
+  },
+  {
+   "value": "214d:8655:58e7::",
+   "country": "CH"
+  },
+  {
+   "value": "111.107.17.66",
+   "country": "JP"
+  },
+  {
+   "value": "211b:6760:4241::",
+   "country": "CH"
+  },
+  {
+   "value": "17.215.116.26",
+   "country": "US"
+  },
+  {
+   "value": "203d:cd36:5363::",
+   "country": "CH"
+  },
+  {
+   "value": "105.3.129.112",
+   "country": "ZA"
+  },
+  {
+   "value": "2173:4981:916a::",
+   "country": "CH"
+  },
+  {
+   "value": "226.3.172.150",
+   "country": ""
+  },
+  {
+   "value": "207e:533f:87b1::",
+   "country": "CH"
+  },
+  {
+   "value": "6.122.174.174",
+   "country": "US"
+  },
+  {
+   "value": "204f:c7db:1f69::",
+   "country": "CH"
+  },
+  {
+   "value": "55.232.243.53",
+   "country": "US"
+  },
+  {
+   "value": "205b:9f0c:cefa::",
+   "country": "CH"
+  },
+  {
+   "value": "159.234.99.191",
+   "country": "PA"
+  },
+  {
+   "value": "217c:3278:4c80::",
+   "country": "CH"
+  },
+  {
+   "value": "3.68.50.191",
+   "country": "DE"
+  },
+  {
+   "value": "20c5:7efd:b21f::",
+   "country": "CH"
+  },
+  {
+   "value": "27.215.102.56",
+   "country": "CN"
+  },
+  {
+   "value": "2138:503c:7c75::",
+   "country": "CH"
+  },
+  {
+   "value": "68.51.168.123",
+   "country": "US"
+  },
+  {
+   "value": "201f:240f:12d6::",
+   "country": "CH"
+  },
+  {
+   "value": "168.128.92.56",
+   "country": "ZA"
+  },
+  {
+   "value": "2058:fdc4:c507::",
+   "country": "CH"
+  },
+  {
+   "value": "30.188.206.18",
+   "country": "US"
+  },
+  {
+   "value": "2156:32a5:e1eb::",
+   "country": "CH"
+  },
+  {
+   "value": "58.19.204.218",
+   "country": "CN"
+  },
+  {
+   "value": "208b:691a:4bc2::",
+   "country": "CH"
+  },
+  {
+   "value": "12.80.79.153",
+   "country": "US"
+  },
+  {
+   "value": "21fd:ee14:6463::",
+   "country": "CH"
+  },
+  {
+   "value": "67.217.96.240",
+   "country": "US"
+  },
+  {
+   "value": "2044:b103:a27a::",
+   "country": "CH"
+  },
+  {
+   "value": "3.198.131.48",
+   "country": "US"
+  },
+  {
+   "value": "2162:f09a:7a77::",
+   "country": "CH"
+  },
+  {
+   "value": "44.186.133.117",
+   "country": "US"
+  },
+  {
+   "value": "21ab:c98e:1e6e::",
+   "country": "CH"
+  },
+  {
+   "value": "27.143.185.42",
+   "country": "JP"
+  },
+  {
+   "value": "201e:6131:64e0::",
+   "country": "CH"
+  },
+  {
+   "value": "118.37.48.236",
+   "country": "KR"
+  },
+  {
+   "value": "20a8:a130:4ec8::",
+   "country": "CH"
+  },
+  {
+   "value": "71.15.95.19",
+   "country": "US"
+  },
+  {
+   "value": "2038:be8d:81f4::",
+   "country": "CH"
+  },
+  {
+   "value": "198.70.41.251",
+   "country": "US"
+  },
+  {
+   "value": "207d:3bfb:d379::",
+   "country": "CH"
+  },
+  {
+   "value": "171.47.241.218",
+   "country": "CN"
+  },
+  {
+   "value": "2105:edf9:a7da::",
+   "country": "CH"
+  },
+  {
+   "value": "133.110.55.218",
+   "country": "JP"
+  },
+  {
+   "value": "2016:3acc:ed70::",
+   "country": "CH"
+  },
+  {
+   "value": "128.56.99.220",
+   "country": "US"
+  },
+  {
+   "value": "2048:c510:8348::",
+   "country": "CH"
+  },
+  {
+   "value": "150.168.236.37",
+   "country": "US"
+  },
+  {
+   "value": "20e7:9274:1a85::",
+   "country": "CH"
+  },
+  {
+   "value": "118.137.45.27",
+   "country": "ID"
+  },
+  {
+   "value": "203f:a65c:19fd::",
+   "country": "CH"
+  },
+  {
+   "value": "119.104.161.12",
+   "country": "JP"
+  },
+  {
+   "value": "21d1:553a:f0f1::",
+   "country": "CH"
+  },
+  {
+   "value": "182.114.114.182",
+   "country": "CN"
+  },
+  {
+   "value": "2015:f063:89d9::",
+   "country": "CH"
+  },
+  {
+   "value": "190.128.6.141",
+   "country": "CO"
+  },
+  {
+   "value": "200c:63ff:6a9::",
+   "country": "CH"
+  },
+  {
+   "value": "195.132.211.203",
+   "country": "FR"
+  },
+  {
+   "value": "2171:95fe:7f38::",
+   "country": "CH"
+  },
+  {
+   "value": "140.10.63.114",
+   "country": "US"
+  },
+  {
+   "value": "2002:8f57:72cb::",
+   "country": "US"
+  },
+  {
+   "value": "23.219.18.39",
+   "country": "US"
+  },
+  {
+   "value": "2014:373d:bfb0::",
+   "country": "CH"
+  },
+  {
+   "value": "64.194.65.240",
+   "country": "US"
+  },
+  {
+   "value": "20a9:57e7:d166::",
+   "country": "CH"
+  },
+  {
+   "value": "233.196.140.107",
+   "country": ""
+  },
+  {
+   "value": "21e6:88ef:5ff::",
+   "country": "CH"
+  },
+  {
+   "value": "116.245.67.57",
+   "country": "CN"
+  },
+  {
+   "value": "202d:63e0:3aa4::",
+   "country": "CH"
+  },
+  {
+   "value": "24.186.190.15",
+   "country": "US"
+  },
+  {
+   "value": "201e:5b4:14a7::",
+   "country": "CH"
+  },
+  {
+   "value": "124.250.210.95",
+   "country": "CN"
+  },
+  {
+   "value": "208a:f680:ea6c::",
+   "country": "CH"
+  },
+  {
+   "value": "109.75.26.249",
+   "country": "DE"
+  },
+  {
+   "value": "216d:5638:4ab9::",
+   "country": "CH"
+  },
+  {
+   "value": "158.42.246.224",
+   "country": "ES"
+  },
+  {
+   "value": "21bd:918b:3a8f::",
+   "country": "CH"
+  },
+  {
+   "value": "74.82.84.10",
+   "country": "CA"
+  },
+  {
+   "value": "203d:8bec:d41e::",
+   "country": "CH"
+  },
+  {
+   "value": "5.187.20.30",
+   "country": "GB"
+  },
+  {
+   "value": "2193:ab00:f98::",
+   "country": "CH"
+  },
+  {
+   "value": "159.143.59.37",
+   "country": "SG"
+  },
+  {
+   "value": "2194:4c42:530e::",
+   "country": "CH"
+  },
+  {
+   "value": "149.97.134.242",
+   "country": "US"
+  },
+  {
+   "value": "21dd:c489:ef96::",
+   "country": "CH"
+  },
+  {
+   "value": "126.170.166.94",
+   "country": "JP"
+  },
+  {
+   "value": "21c2:be5a:98dc::",
+   "country": "CH"
+  },
+  {
+   "value": "123.156.112.10",
+   "country": "CN"
+  },
+  {
+   "value": "201f:110:8f2a::",
+   "country": "CH"
+  },
+  {
+   "value": "190.109.239.120",
+   "country": "BO"
+  },
+  {
+   "value": "20c3:2a45:1db8::",
+   "country": "CH"
+  },
+  {
+   "value": "53.26.4.36",
+   "country": "DE"
+  },
+  {
+   "value": "2021:297b:3adc::",
+   "country": "CH"
+  },
+  {
+   "value": "7.251.36.38",
+   "country": "US"
+  },
+  {
+   "value": "2163:1b0b:f7b8::",
+   "country": "CH"
+  },
+  {
+   "value": "209.169.122.163",
+   "country": "US"
+  },
+  {
+   "value": "214f:ed0e:3824::",
+   "country": "CH"
+  },
+  {
+   "value": "189.219.123.246",
+   "country": "MX"
+  },
+  {
+   "value": "21a8:df44:665b::",
+   "country": "CH"
+  },
+  {
+   "value": "148.186.42.176",
+   "country": "US"
+  },
+  {
+   "value": "20dd:9d98:2127::",
+   "country": "CH"
+  },
+  {
+   "value": "81.80.106.51",
+   "country": "FR"
+  },
+  {
+   "value": "20b8:3266:61e5::",
+   "country": "CH"
+  },
+  {
+   "value": "24.84.196.233",
+   "country": "CA"
+  },
+  {
+   "value": "21a0:c769:ece5::",
+   "country": "CH"
+  },
+  {
+   "value": "205.37.51.132",
+   "country": "US"
+  },
+  {
+   "value": "211e:a882:2fb::",
+   "country": "CH"
+  },
+  {
+   "value": "105.214.88.90",
+   "country": "ZA"
+  },
+  {
+   "value": "2000:9c10:582::",
+   "country": "CH"
+  },
+  {
+   "value": "142.167.238.58",
+   "country": "CA"
+  },
+  {
+   "value": "211b:c0af:26d5::",
+   "country": "CH"
+  },
+  {
+   "value": "156.111.156.148",
+   "country": "US"
+  },
+  {
+   "value": "2053:b41:220c::",
+   "country": "CH"
+  },
+  {
+   "value": "49.158.165.67",
+   "country": "TW"
+  },
+  {
+   "value": "214c:52a1:ad7::",
+   "country": "CH"
+  },
+  {
+   "value": "109.131.78.30",
+   "country": "BE"
+  },
+  {
+   "value": "211f:e05b:184::",
+   "country": "CH"
+  },
+  {
+   "value": "60.31.58.56",
+   "country": "CN"
+  },
+  {
+   "value": "202c:f3c7:2ac9::",
+   "country": "CH"
+  },
+  {
+   "value": "198.102.83.32",
+   "country": "US"
+  },
+  {
+   "value": "217d:8a04:7a7e::",
+   "country": "CH"
+  },
+  {
+   "value": "39.171.106.129",
+   "country": "CN"
+  },
+  {
+   "value": "2092:459d:c936::",
+   "country": "CH"
+  },
+  {
+   "value": "214.78.206.83",
+   "country": "US"
+  },
+  {
+   "value": "21b0:63d6:8394::",
+   "country": "CH"
+  },
+  {
+   "value": "6.110.72.199",
+   "country": "US"
+  },
+  {
+   "value": "208f:e618:6b6b::",
+   "country": "CH"
+  },
+  {
+   "value": "123.138.164.175",
+   "country": "CN"
+  },
+  {
+   "value": "20b6:76d4:2864::",
+   "country": "CH"
+  },
+  {
+   "value": "60.154.136.109",
+   "country": "JP"
+  },
+  {
+   "value": "20b6:f5b6:368a::",
+   "country": "CH"
+  },
+  {
+   "value": "65.45.217.244",
+   "country": "US"
+  },
+  {
+   "value": "217f:7f0b:9d4c::",
+   "country": "CH"
+  },
+  {
+   "value": "92.57.133.132",
+   "country": "ES"
+  },
+  {
+   "value": "20ff:84b5:db9f::",
+   "country": "CH"
+  },
+  {
+   "value": "84.169.167.62",
+   "country": "DE"
+  },
+  {
+   "value": "218e:5b7f:4926::",
+   "country": "CH"
+  },
+  {
+   "value": "4.42.36.57",
+   "country": "US"
+  },
+  {
+   "value": "20f7:8d7:36e8::",
+   "country": "CH"
+  },
+  {
+   "value": "88.121.24.101",
+   "country": "FR"
+  },
+  {
+   "value": "21d0:3aa4:cae7::",
+   "country": "CH"
+  },
+  {
+   "value": "221.0.108.235",
+   "country": "CN"
+  },
+  {
+   "value": "21d9:ea52:f40::",
+   "country": "CH"
+  },
+  {
+   "value": "55.21.150.64",
+   "country": "US"
+  },
+  {
+   "value": "20b7:32c5:b71d::",
+   "country": "CH"
+  },
+  {
+   "value": "57.79.192.127",
+   "country": "BE"
+  },
+  {
+   "value": "21d7:35ac:ad1::",
+   "country": "CH"
+  },
+  {
+   "value": "34.102.8.233",
+   "country": "US"
+  },
+  {
+   "value": "21d1:546a:ee1d::",
+   "country": "CH"
+  },
+  {
+   "value": "189.109.248.10",
+   "country": "BR"
+  },
+  {
+   "value": "21a7:b1dd:d39f::",
+   "country": "CH"
+  },
+  {
+   "value": "192.16.195.232",
+   "country": "NL"
+  },
+  {
+   "value": "21c0:a84e:f2da::",
+   "country": "CH"
+  },
+  {
+   "value": "244.186.24.39",
+   "country": ""
+  },
+  {
+   "value": "21a3:7234:3045::",
+   "country": "CH"
+  },
+  {
+   "value": "0.253.143.237",
+   "country": ""
+  },
+  {
+   "value": "20cd:3eb5:219f::",
+   "country": "CH"
+  },
+  {
+   "value": "190.88.160.4",
+   "country": "CW"
+  },
+  {
+   "value": "2176:e44:efe2::",
+   "country": "CH"
+  },
+  {
+   "value": "218.30.242.194",
+   "country": "CN"
+  },
+  {
+   "value": "21b6:a55:e50c::",
+   "country": "CH"
+  },
+  {
+   "value": "10.244.223.253",
+   "country": ""
+  },
+  {
+   "value": "20b7:f7d8:f889::",
+   "country": "CH"
+  },
+  {
+   "value": "241.107.175.229",
+   "country": ""
+  },
+  {
+   "value": "21f1:f468:5362::",
+   "country": "CH"
+  },
+  {
+   "value": "92.228.116.155",
+   "country": "DE"
+  },
+  {
+   "value": "2020:90f:2806::",
+   "country": "CH"
+  },
+  {
+   "value": "140.175.213.174",
+   "country": "US"
+  },
+  {
+   "value": "2041:7587:c283::",
+   "country": "CH"
+  },
+  {
+   "value": "191.48.243.121",
+   "country": "BR"
+  },
+  {
+   "value": "2070:89a6:f073::",
+   "country": "CH"
+  },
+  {
+   "value": "101.96.66.30",
+   "country": "VN"
+  },
+  {
+   "value": "21ea:9375:4438::",
+   "country": "CH"
+  },
+  {
+   "value": "147.172.158.187",
+   "country": "DE"
+  },
+  {
+   "value": "20dd:ad1d:71af::",
+   "country": "CH"
+  },
+  {
+   "value": "211.232.114.227",
+   "country": "KR"
+  },
+  {
+   "value": "21e7:59cd:b1c3::",
+   "country": "CH"
+  },
+  {
+   "value": "162.51.53.199",
+   "country": "US"
+  },
+  {
+   "value": "20ce:f96e:6259::",
+   "country": "CH"
+  },
+  {
+   "value": "5.195.250.74",
+   "country": "AE"
+  },
+  {
+   "value": "2108:6c59:da73::",
+   "country": "CH"
+  },
+  {
+   "value": "158.58.69.112",
+   "country": "IR"
+  },
+  {
+   "value": "208a:7975:fa9c::",
+   "country": "CH"
+  },
+  {
+   "value": "200.191.103.235",
+   "country": "BR"
+  },
+  {
+   "value": "2017:502:b8a4::",
+   "country": "CH"
+  },
+  {
+   "value": "26.116.58.48",
+   "country": "US"
+  },
+  {
+   "value": "210d:1dd0:629f::",
+   "country": "CH"
+  },
+  {
+   "value": "235.97.175.115",
+   "country": ""
+  },
+  {
+   "value": "200a:2709:eaf9::",
+   "country": "CH"
+  },
+  {
+   "value": "40.95.35.41",
+   "country": "US"
+  },
+  {
+   "value": "20dd:51:657a::",
+   "country": "CH"
+  },
+  {
+   "value": "0.54.129.247",
+   "country": ""
+  },
+  {
+   "value": "200a:c06c:24bc::",
+   "country": "CH"
+  },
+  {
+   "value": "78.144.77.7",
+   "country": "GB"
+  },
+  {
+   "value": "2014:9d07:8574::",
+   "country": "CH"
+  },
+  {
+   "value": "247.138.64.55",
+   "country": ""
+  },
+  {
+   "value": "2062:ff7a:effd::",
+   "country": "CH"
+  },
+  {
+   "value": "222.160.148.64",
+   "country": "CN"
+  },
+  {
+   "value": "21a0:2f38:4e0e::",
+   "country": "CH"
+  },
+  {
+   "value": "73.169.184.93",
+   "country": "US"
+  },
+  {
+   "value": "2154:5b88:aab3::",
+   "country": "CH"
+  },
+  {
+   "value": "221.239.14.126",
+   "country": "CN"
+  },
+  {
+   "value": "21b1:5457:9af6::",
+   "country": "CH"
+  },
+  {
+   "value": "249.233.21.69",
+   "country": ""
+  },
+  {
+   "value": "20b8:99ea:f7f3::",
+   "country": "CH"
+  },
+  {
+   "value": "108.90.108.242",
+   "country": "US"
+  },
+  {
+   "value": "214a:a655:e772::",
+   "country": "CH"
+  },
+  {
+   "value": "1.214.145.30",
+   "country": "KR"
+  },
+  {
+   "value": "20b5:eef2:10f3::",
+   "country": "CH"
+  },
+  {
+   "value": "57.173.46.18",
+   "country": "US"
+  },
+  {
+   "value": "20aa:4942:1d1::",
+   "country": "CH"
+  },
+  {
+   "value": "249.187.164.39",
+   "country": ""
+  },
+  {
+   "value": "2011:d4b:e1ac::",
+   "country": "CH"
+  },
+  {
+   "value": "161.46.29.154",
+   "country": "US"
+  },
+  {
+   "value": "20f6:d3d3:337f::",
+   "country": "CH"
+  },
+  {
+   "value": "126.1.209.2",
+   "country": "JP"
+  },
+  {
+   "value": "20d5:5b9b:2a40::",
+   "country": "CH"
+  },
+  {
+   "value": "104.160.107.125",
+   "country": "US"
+  },
+  {
+   "value": "20cd:2898:c3cb::",
+   "country": "CH"
+  },
+  {
+   "value": "166.156.14.24",
+   "country": "US"
+  },
+  {
+   "value": "21fb:e7d3:23ed::",
+   "country": "CH"
+  },
+  {
+   "value": "112.200.193.2",
+   "country": "PH"
+  },
+  {
+   "value": "2136:b50c:1052::",
+   "country": "CH"
+  },
+  {
+   "value": "219.178.228.77",
+   "country": "JP"
+  },
+  {
+   "value": "21d6:7624:c1a::",
+   "country": "CH"
+  },
+  {
+   "value": "92.8.117.25",
+   "country": "GB"
+  },
+  {
+   "value": "2196:2869:e1e::",
+   "country": "CH"
+  },
+  {
+   "value": "12.32.64.93",
+   "country": "US"
+  },
+  {
+   "value": "20b9:c0e1:ad8::",
+   "country": "CH"
+  },
+  {
+   "value": "251.119.170.55",
+   "country": ""
+  },
+  {
+   "value": "20fa:f7af:e264::",
+   "country": "CH"
+  },
+  {
+   "value": "158.83.56.74",
+   "country": "US"
+  },
+  {
+   "value": "205e:94b0:1585::",
+   "country": "CH"
+  },
+  {
+   "value": "69.232.175.216",
+   "country": "US"
+  },
+  {
+   "value": "21b7:8c44:de13::",
+   "country": "CH"
+  },
+  {
+   "value": "13.123.15.212",
+   "country": "GB"
+  },
+  {
+   "value": "209d:5bda:af7f::",
+   "country": "CH"
+  },
+  {
+   "value": "220.203.200.70",
+   "country": "CN"
+  },
+  {
+   "value": "2187:b3e7:19f7::",
+   "country": "CH"
+  },
+  {
+   "value": "10.132.154.176",
+   "country": ""
+  },
+  {
+   "value": "2069:29aa:120c::",
+   "country": "CH"
+  },
+  {
+   "value": "149.49.68.183",
+   "country": "IL"
+  },
+  {
+   "value": "20c2:f24:4471::",
+   "country": "CH"
+  },
+  {
+   "value": "188.29.116.243",
+   "country": "GB"
+  },
+  {
+   "value": "21a1:e2d0:9839::",
+   "country": "CH"
+  },
+  {
+   "value": "106.163.56.254",
+   "country": "JP"
+  },
+  {
+   "value": "20b7:5ded:340::",
+   "country": "CH"
+  },
+  {
+   "value": "201.66.110.228",
+   "country": "BR"
+  },
+  {
+   "value": "21cc:1c5f:d642::",
+   "country": "CH"
+  },
+  {
+   "value": "56.198.249.194",
+   "country": "US"
+  },
+  {
+   "value": "21b7:b8d:b676::",
+   "country": "CH"
+  },
+  {
+   "value": "115.147.21.38",
+   "country": "PH"
+  },
+  {
+   "value": "20c6:6c49:c84f::",
+   "country": "CH"
+  },
+  {
+   "value": "23.153.170.73",
+   "country": "TW"
+  },
+  {
+   "value": "2106:31a0:7b00::",
+   "country": "CH"
+  },
+  {
+   "value": "75.225.39.3",
+   "country": "US"
+  },
+  {
+   "value": "20a1:2527:c496::",
+   "country": "CH"
+  },
+  {
+   "value": "227.137.176.22",
+   "country": ""
+  },
+  {
+   "value": "2130:dbd1:eb6d::",
+   "country": "CH"
+  },
+  {
+   "value": "58.162.54.71",
+   "country": "AU"
+  },
+  {
+   "value": "2188:8b77:c2aa::",
+   "country": "CH"
+  },
+  {
+   "value": "207.240.142.23",
+   "country": "US"
+  },
+  {
+   "value": "217f:329a:fd3a::",
+   "country": "CH"
+  },
+  {
+   "value": "44.191.197.228",
+   "country": "US"
+  },
+  {
+   "value": "211e:9905:718e::",
+   "country": "CH"
+  },
+  {
+   "value": "20.155.191.76",
+   "country": "US"
+  },
+  {
+   "value": "203c:813e:9832::",
+   "country": "CH"
+  },
+  {
+   "value": "115.112.181.180",
+   "country": "IN"
+  },
+  {
+   "value": "2139:4e82:9a51::",
+   "country": "CH"
+  },
+  {
+   "value": "106.85.180.180",
+   "country": "CN"
+  },
+  {
+   "value": "2079:1015:1443::",
+   "country": "CH"
+  },
+  {
+   "value": "169.80.184.234",
+   "country": "US"
+  },
+  {
+   "value": "2084:616a:50e6::",
+   "country": "CH"
+  },
+  {
+   "value": "248.163.109.204",
+   "country": ""
+  },
+  {
+   "value": "2123:ee85:25b5::",
+   "country": "CH"
+  },
+  {
+   "value": "14.132.109.59",
+   "country": "JP"
+  },
+  {
+   "value": "2048:3f13:262a::",
+   "country": "CH"
+  },
+  {
+   "value": "127.96.142.184",
+   "country": ""
+  },
+  {
+   "value": "2088:f4b:a403::",
+   "country": "CH"
+  },
+  {
+   "value": "170.90.130.176",
+   "country": "CA"
+  },
+  {
+   "value": "20c8:cdf6:2876::",
+   "country": "CH"
+  },
+  {
+   "value": "95.194.214.253",
+   "country": "SE"
+  },
+  {
+   "value": "20b7:ca10:3ec::",
+   "country": "CH"
+  },
+  {
+   "value": "220.156.138.206",
+   "country": "JP"
+  },
+  {
+   "value": "2031:3a5e:94a2::",
+   "country": "CH"
+  },
+  {
+   "value": "62.124.87.13",
+   "country": "GB"
+  },
+  {
+   "value": "2040:6a5c:d6fc::",
+   "country": "CH"
+  },
+  {
+   "value": "36.205.118.125",
+   "country": "CN"
+  },
+  {
+   "value": "219f:c12d:bf97::",
+   "country": "CH"
+  },
+  {
+   "value": "199.231.141.64",
+   "country": "US"
+  },
+  {
+   "value": "218d:dc78:2f54::",
+   "country": "CH"
+  },
+  {
+   "value": "115.111.112.2",
+   "country": "IN"
+  },
+  {
+   "value": "20ea:b5fd:8b5d::",
+   "country": "CH"
+  },
+  {
+   "value": "81.4.104.174",
+   "country": "NL"
+  },
+  {
+   "value": "2104:4319:bf7::",
+   "country": "CH"
+  },
+  {
+   "value": "128.93.161.117",
+   "country": "FR"
+  },
+  {
+   "value": "210a:4ae5:df0f::",
+   "country": "CH"
+  },
+  {
+   "value": "175.96.120.16",
+   "country": "TW"
+  },
+  {
+   "value": "2027:454:a7c4::",
+   "country": "CH"
+  },
+  {
+   "value": "99.195.43.171",
+   "country": "US"
+  },
+  {
+   "value": "2159:24af:11ef::",
+   "country": "CH"
+  },
+  {
+   "value": "23.98.194.117",
+   "country": "US"
+  },
+  {
+   "value": "2039:438a:9f29::",
+   "country": "CH"
+  },
+  {
+   "value": "123.77.246.1",
+   "country": "CN"
+  },
+  {
+   "value": "203f:544:7e54::",
+   "country": "CH"
+  },
+  {
+   "value": "139.165.38.174",
+   "country": "BE"
+  },
+  {
+   "value": "21cf:941a:1703::",
+   "country": "CH"
+  },
+  {
+   "value": "26.111.74.35",
+   "country": "US"
+  },
+  {
+   "value": "2118:2229:bd53::",
+   "country": "CH"
+  },
+  {
+   "value": "130.70.149.208",
+   "country": "US"
+  },
+  {
+   "value": "2157:f722:3c35::",
+   "country": "CH"
+  },
+  {
+   "value": "116.160.115.87",
+   "country": "CN"
+  },
+  {
+   "value": "21c2:ec80:150::",
+   "country": "CH"
+  },
+  {
+   "value": "41.61.103.59",
+   "country": "ZA"
+  },
+  {
+   "value": "202c:a03:a045::",
+   "country": "CH"
+  },
+  {
+   "value": "122.56.201.233",
+   "country": "NZ"
+  },
+  {
+   "value": "21d6:2b26:517c::",
+   "country": "CH"
+  },
+  {
+   "value": "237.173.53.34",
+   "country": ""
+  },
+  {
+   "value": "20cd:9477:43e1::",
+   "country": "CH"
+  },
+  {
+   "value": "143.252.135.115",
+   "country": "GB"
+  },
+  {
+   "value": "214a:8f69:d292::",
+   "country": "CH"
+  },
+  {
+   "value": "84.142.14.146",
+   "country": "DE"
+  },
+  {
+   "value": "213a:7cad:33e::",
+   "country": "CH"
+  },
+  {
+   "value": "181.164.55.116",
+   "country": "AR"
+  },
+  {
+   "value": "208c:299:17fb::",
+   "country": "CH"
+  },
+  {
+   "value": "67.0.151.105",
+   "country": "US"
+  },
+  {
+   "value": "2067:1b5f:3286::",
+   "country": "CH"
+  },
+  {
+   "value": "93.91.33.190",
+   "country": "GB"
+  },
+  {
+   "value": "21d4:19ba:7c70::",
+   "country": "CH"
+  },
+  {
+   "value": "203.16.93.242",
+   "country": "AU"
+  },
+  {
+   "value": "21d8:2070:156a::",
+   "country": "CH"
+  },
+  {
+   "value": "75.66.122.167",
+   "country": "US"
+  },
+  {
+   "value": "204f:3a46:fc08::",
+   "country": "CH"
+  },
+  {
+   "value": "125.148.45.176",
+   "country": "KR"
+  },
+  {
+   "value": "2090:f1c6:f4bf::",
+   "country": "CH"
+  },
+  {
+   "value": "215.18.0.12",
+   "country": "US"
+  },
+  {
+   "value": "2170:1fad:ee5::",
+   "country": "CH"
+  },
+  {
+   "value": "136.244.238.167",
+   "country": "US"
+  },
+  {
+   "value": "20ca:e28f:b856::",
+   "country": "CH"
+  },
+  {
+   "value": "21.79.53.13",
+   "country": "US"
+  },
+  {
+   "value": "2035:8dd9:3031::",
+   "country": "CH"
+  },
+  {
+   "value": "26.198.82.12",
+   "country": "US"
+  },
+  {
+   "value": "2008:1114:6d9d::",
+   "country": "CH"
+  },
+  {
+   "value": "240.255.49.113",
+   "country": ""
+  },
+  {
+   "value": "2111:d4e0:379::",
+   "country": "CH"
+  },
+  {
+   "value": "70.173.145.231",
+   "country": "US"
+  },
+  {
+   "value": "205c:6693:7426::",
+   "country": "CH"
+  },
+  {
+   "value": "5.124.169.87",
+   "country": "IR"
+  },
+  {
+   "value": "2164:733b:1816::",
+   "country": "CH"
+  },
+  {
+   "value": "94.223.59.232",
+   "country": "DE"
+  },
+  {
+   "value": "2103:978f:6b53::",
+   "country": "CH"
+  },
+  {
+   "value": "163.67.161.10",
+   "country": "FR"
+  },
+  {
+   "value": "2150:6fce:f860::",
+   "country": "CH"
+  },
+  {
+   "value": "130.253.115.44",
+   "country": "US"
+  },
+  {
+   "value": "216b:e0c1:653a::",
+   "country": "CH"
+  },
+  {
+   "value": "98.110.247.168",
+   "country": "US"
+  },
+  {
+   "value": "207a:7a68:b2f4::",
+   "country": "CH"
+  },
+  {
+   "value": "160.20.174.55",
+   "country": "MX"
+  },
+  {
+   "value": "2103:bdaa:fdc9::",
+   "country": "CH"
+  },
+  {
+   "value": "89.202.195.43",
+   "country": "FR"
+  },
+  {
+   "value": "2150:fbce:5c3::",
+   "country": "CH"
+  },
+  {
+   "value": "137.105.27.140",
+   "country": "GB"
+  },
+  {
+   "value": "21dd:d6fb:c993::",
+   "country": "CH"
+  },
+  {
+   "value": "94.17.2.0",
+   "country": "MT"
+  },
+  {
+   "value": "2172:a85c:ad39::",
+   "country": "CH"
+  },
+  {
+   "value": "200.205.83.104",
+   "country": "BR"
+  },
+  {
+   "value": "206a:f03b:5b54::",
+   "country": "CH"
+  },
+  {
+   "value": "174.203.61.14",
+   "country": "US"
+  },
+  {
+   "value": "21f0:36fa:32df::",
+   "country": "CH"
+  },
+  {
+   "value": "246.183.38.233",
+   "country": ""
+  },
+  {
+   "value": "205f:a9f1:833a::",
+   "country": "CH"
+  },
+  {
+   "value": "113.183.93.212",
+   "country": "VN"
+  },
+  {
+   "value": "2125:a3cf:3b5c::",
+   "country": "CH"
+  },
+  {
+   "value": "227.221.144.236",
+   "country": ""
+  },
+  {
+   "value": "2125:d57e:5d68::",
+   "country": "CH"
+  },
+  {
+   "value": "77.37.191.96",
+   "country": "RU"
+  },
+  {
+   "value": "207b:b99a:b1eb::",
+   "country": "CH"
+  },
+  {
+   "value": "157.82.86.231",
+   "country": "JP"
+  },
+  {
+   "value": "218c:2fc1:d560::",
+   "country": "CH"
+  },
+  {
+   "value": "18.156.108.30",
+   "country": "DE"
+  },
+  {
+   "value": "2071:3966:79c8::",
+   "country": "CH"
+  },
+  {
+   "value": "162.233.75.47",
+   "country": "US"
+  },
+  {
+   "value": "2130:d527:39d1::",
+   "country": "CH"
+  },
+  {
+   "value": "102.68.5.161",
+   "country": "ZA"
+  },
+  {
+   "value": "21ac:6b36:4a11::",
+   "country": "CH"
+  },
+  {
+   "value": "240.54.104.181",
+   "country": ""
+  },
+  {
+   "value": "20cb:d7f3:57ef::",
+   "country": "CH"
+  },
+  {
+   "value": "239.242.44.70",
+   "country": ""
+  },
+  {
+   "value": "2121:d9b1:546c::",
+   "country": "CH"
+  },
+  {
+   "value": "247.91.7.228",
+   "country": ""
+  },
+  {
+   "value": "2001:2588:4d7a::",
+   "country": "PL"
+  },
+  {
+   "value": "153.219.70.45",
+   "country": "JP"
+  },
+  {
+   "value": "203d:24e4:8018::",
+   "country": "CH"
+  },
+  {
+   "value": "0.250.32.71",
+   "country": ""
+  },
+  {
+   "value": "210d:c0d2:52fa::",
+   "country": "CH"
+  },
+  {
+   "value": "45.188.25.206",
+   "country": "BR"
+  },
+  {
+   "value": "20e6:e6c0:56cc::",
+   "country": "CH"
+  },
+  {
+   "value": "184.95.4.54",
+   "country": "PR"
+  },
+  {
+   "value": "2114:7361:d269::",
+   "country": "CH"
+  },
+  {
+   "value": "66.159.96.222",
+   "country": "US"
+  },
+  {
+   "value": "209b:8091:21e7::",
+   "country": "CH"
+  },
+  {
+   "value": "99.252.234.89",
+   "country": "CA"
+  },
+  {
+   "value": "2050:8e61:3e9a::",
+   "country": "CH"
+  },
+  {
+   "value": "180.12.84.66",
+   "country": "JP"
+  },
+  {
+   "value": "2060:a02c:9bae::",
+   "country": "CH"
+  },
+  {
+   "value": "80.86.49.41",
+   "country": "IT"
+  },
+  {
+   "value": "20a4:f471:9bb0::",
+   "country": "CH"
+  },
+  {
+   "value": "216.162.211.96",
+   "country": "US"
+  },
+  {
+   "value": "20b3:3fb1:e954::",
+   "country": "CH"
+  },
+  {
+   "value": "105.55.59.11",
+   "country": "KE"
+  },
+  {
+   "value": "21f4:6e7:4995::",
+   "country": "CH"
+  },
+  {
+   "value": "73.147.33.206",
+   "country": "US"
+  },
+  {
+   "value": "2178:8bff:4126::",
+   "country": "CH"
+  },
+  {
+   "value": "50.73.179.202",
+   "country": "US"
+  },
+  {
+   "value": "202d:55b9:a2a4::",
+   "country": "CH"
+  },
+  {
+   "value": "219.13.213.170",
+   "country": "JP"
+  },
+  {
+   "value": "2168:21e5:d3fc::",
+   "country": "CH"
+  },
+  {
+   "value": "80.96.167.109",
+   "country": "RO"
+  },
+  {
+   "value": "2166:b837:adb2::",
+   "country": "CH"
+  },
+  {
+   "value": "45.133.161.210",
+   "country": "NL"
+  },
+  {
+   "value": "211f:ee52:6761::",
+   "country": "CH"
+  },
+  {
+   "value": "86.189.129.152",
+   "country": "GB"
+  },
+  {
+   "value": "2110:8901:3f67::",
+   "country": "CH"
+  },
+  {
+   "value": "53.176.142.24",
+   "country": "DE"
+  },
+  {
+   "value": "208b:4e88:28a::",
+   "country": "CH"
+  },
+  {
+   "value": "79.224.167.219",
+   "country": "DE"
+  },
+  {
+   "value": "20cd:be55:4aa4::",
+   "country": "CH"
+  },
+  {
+   "value": "212.208.33.1",
+   "country": "FR"
+  },
+  {
+   "value": "21de:a2c3:fb1d::",
+   "country": "CH"
+  },
+  {
+   "value": "17.141.101.77",
+   "country": "US"
+  },
+  {
+   "value": "20c8:ad16:45c1::",
+   "country": "CH"
+  },
+  {
+   "value": "21.235.25.231",
+   "country": "US"
+  },
+  {
+   "value": "212c:c351:7465::",
+   "country": "CH"
+  },
+  {
+   "value": "0.115.77.143",
+   "country": ""
+  },
+  {
+   "value": "21d8:d985:3704::",
+   "country": "CH"
+  },
+  {
+   "value": "212.32.158.185",
+   "country": "SE"
+  },
+  {
+   "value": "21b2:9e8a:e2cb::",
+   "country": "CH"
+  },
+  {
+   "value": "106.178.228.216",
+   "country": "JP"
+  },
+  {
+   "value": "2066:3064:dc75::",
+   "country": "CH"
+  },
+  {
+   "value": "200.103.12.106",
+   "country": "BR"
+  },
+  {
+   "value": "2110:8067:7bfa::",
+   "country": "CH"
+  },
+  {
+   "value": "169.92.36.182",
+   "country": "US"
+  },
+  {
+   "value": "20b9:9ee3:a26b::",
+   "country": "CH"
+  },
+  {
+   "value": "62.25.38.244",
+   "country": "NL"
+  },
+  {
+   "value": "21cc:696c:b01c::",
+   "country": "CH"
+  },
+  {
+   "value": "48.24.179.243",
+   "country": "US"
+  },
+  {
+   "value": "21cb:3f29:7bf3::",
+   "country": "CH"
+  },
+  {
+   "value": "73.247.26.134",
+   "country": "US"
+  },
+  {
+   "value": "21ba:2695:d7bd::",
+   "country": "CH"
+  },
+  {
+   "value": "187.85.152.58",
+   "country": "BR"
+  },
+  {
+   "value": "20e1:de75:db89::",
+   "country": "CH"
+  },
+  {
+   "value": "154.226.147.177",
+   "country": "UG"
+  },
+  {
+   "value": "2080:5e0a:f9de::",
+   "country": "CH"
+  },
+  {
+   "value": "193.68.242.136",
+   "country": "BG"
+  },
+  {
+   "value": "21c8:29e2:e4a5::",
+   "country": "CH"
+  },
+  {
+   "value": "112.118.14.109",
+   "country": "HK"
+  },
+  {
+   "value": "20c9:2019:b708::",
+   "country": "CH"
+  },
+  {
+   "value": "113.49.250.179",
+   "country": "CN"
+  },
+  {
+   "value": "204b:1194:2964::",
+   "country": "CH"
+  },
+  {
+   "value": "20.241.239.197",
+   "country": "US"
+  },
+  {
+   "value": "2124:f97b:56d5::",
+   "country": "CH"
+  },
+  {
+   "value": "182.190.221.207",
+   "country": "PK"
+  },
+  {
+   "value": "20db:d1ea:1cbb::",
+   "country": "CH"
+  },
+  {
+   "value": "122.198.138.190",
+   "country": "CN"
+  },
+  {
+   "value": "2057:5135:c0f6::",
+   "country": "CH"
+  },
+  {
+   "value": "101.21.223.220",
+   "country": "CN"
+  },
+  {
+   "value": "2191:9935:4763::",
+   "country": "CH"
+  },
+  {
+   "value": "119.26.234.206",
+   "country": "JP"
+  },
+  {
+   "value": "200d:8aa2:7aed::",
+   "country": "CH"
+  },
+  {
+   "value": "158.238.253.116",
+   "country": "US"
+  },
+  {
+   "value": "2088:c5d7:eec6::",
+   "country": "CH"
+  },
+  {
+   "value": "200.22.128.238",
+   "country": "CL"
+  },
+  {
+   "value": "2107:8386:e033::",
+   "country": "CH"
+  },
+  {
+   "value": "163.59.144.34",
+   "country": "JP"
+  },
+  {
+   "value": "2131:e19d:1dbd::",
+   "country": "CH"
+  },
+  {
+   "value": "235.112.52.94",
+   "country": ""
+  },
+  {
+   "value": "21df:a191:99c5::",
+   "country": "CH"
+  },
+  {
+   "value": "36.223.68.73",
+   "country": "CN"
+  },
+  {
+   "value": "21e9:f594:a3c9::",
+   "country": "CH"
+  },
+  {
+   "value": "130.108.14.164",
+   "country": "US"
+  },
+  {
+   "value": "208f:18e1:ea86::",
+   "country": "CH"
+  },
+  {
+   "value": "227.147.45.181",
+   "country": ""
+  },
+  {
+   "value": "2178:5456:2e42::",
+   "country": "CH"
+  },
+  {
+   "value": "116.107.172.224",
+   "country": "VN"
+  },
+  {
+   "value": "2020:3e41:5347::",
+   "country": "CH"
+  },
+  {
+   "value": "49.162.59.95",
+   "country": "KR"
+  },
+  {
+   "value": "2092:4840:1fb3::",
+   "country": "CH"
+  },
+  {
+   "value": "215.71.112.121",
+   "country": "US"
+  },
+  {
+   "value": "20c7:317:290d::",
+   "country": "CH"
+  },
+  {
+   "value": "193.62.116.103",
+   "country": "GB"
+  },
+  {
+   "value": "2102:fe4c:7e2d::",
+   "country": "CH"
+  },
+  {
+   "value": "21.175.42.82",
+   "country": "US"
+  },
+  {
+   "value": "2040:a0f1:543e::",
+   "country": "CH"
+  },
+  {
+   "value": "69.126.218.249",
+   "country": "US"
+  },
+  {
+   "value": "2059:83b9:e61d::",
+   "country": "CH"
+  },
+  {
+   "value": "137.153.80.204",
+   "country": "JP"
+  },
+  {
+   "value": "2005:9f91:a61::",
+   "country": "CH"
+  },
+  {
+   "value": "230.193.228.156",
+   "country": ""
+  },
+  {
+   "value": "2107:a3dc:43d3::",
+   "country": "CH"
+  },
+  {
+   "value": "179.99.173.156",
+   "country": "BR"
+  },
+  {
+   "value": "2156:c9db:200e::",
+   "country": "CH"
+  },
+  {
+   "value": "169.196.215.137",
+   "country": "US"
+  },
+  {
+   "value": "203c:c586:8481::",
+   "country": "CH"
+  },
+  {
+   "value": "180.163.255.71",
+   "country": "CN"
+  },
+  {
+   "value": "210b:543c:c42b::",
+   "country": "CH"
+  },
+  {
+   "value": "207.209.205.198",
+   "country": "CA"
+  },
+  {
+   "value": "21f7:575e:fb72::",
+   "country": "CH"
+  },
+  {
+   "value": "141.148.185.197",
+   "country": "US"
+  },
+  {
+   "value": "20c6:7e96:a027::",
+   "country": "CH"
+  },
+  {
+   "value": "103.63.89.230",
+   "country": "CN"
+  },
+  {
+   "value": "20c8:4d77:4468::",
+   "country": "CH"
+  },
+  {
+   "value": "121.9.178.103",
+   "country": "CN"
+  },
+  {
+   "value": "20f5:c2c8:52fb::",
+   "country": "CH"
+  },
+  {
+   "value": "183.13.47.115",
+   "country": "CN"
+  },
+  {
+   "value": "21d0:be55:4468::",
+   "country": "CH"
+  },
+  {
+   "value": "107.34.178.19",
+   "country": "US"
+  },
+  {
+   "value": "20c3:4cf8:eb3a::",
+   "country": "CH"
+  },
+  {
+   "value": "156.131.207.70",
+   "country": "US"
+  },
+  {
+   "value": "21e7:78e6:7bde::",
+   "country": "CH"
+  },
+  {
+   "value": "73.158.21.154",
+   "country": "US"
+  },
+  {
+   "value": "215a:7511:be7d::",
+   "country": "CH"
+  },
+  {
+   "value": "175.10.74.156",
+   "country": "CN"
+  },
+  {
+   "value": "21bc:b576:7195::",
+   "country": "CH"
+  },
+  {
+   "value": "0.186.107.52",
+   "country": ""
+  },
+  {
+   "value": "206a:f3ac:d300::",
+   "country": "CH"
+  },
+  {
+   "value": "57.121.109.205",
+   "country": "US"
+  },
+  {
+   "value": "211e:c2f2:98db::",
+   "country": "CH"
+  },
+  {
+   "value": "4.196.13.237",
+   "country": "AU"
+  },
+  {
+   "value": "206a:c6a9:198c::",
+   "country": "CH"
+  },
+  {
+   "value": "203.20.168.130",
+   "country": "AU"
+  },
+  {
+   "value": "20e2:acc6:677e::",
+   "country": "CH"
+  },
+  {
+   "value": "53.150.87.121",
+   "country": "DE"
+  },
+  {
+   "value": "20c6:b5d8:3cbd::",
+   "country": "CH"
+  },
+  {
+   "value": "89.246.232.40",
+   "country": "DE"
+  },
+  {
+   "value": "21e3:4d85:9dd4::",
+   "country": "CH"
+  },
+  {
+   "value": "197.28.236.161",
+   "country": "TN"
+  },
+  {
+   "value": "2011:69d3:b9b::",
+   "country": "CH"
+  },
+  {
+   "value": "150.5.4.57",
+   "country": "DE"
+  },
+  {
+   "value": "2093:fa5:7fb1::",
+   "country": "CH"
+  },
+  {
+   "value": "88.180.65.22",
+   "country": "FR"
+  },
+  {
+   "value": "2142:37de:9713::",
+   "country": "CH"
+  },
+  {
+   "value": "107.244.118.97",
+   "country": "US"
+  },
+  {
+   "value": "21d5:b52f:a2af::",
+   "country": "CH"
+  },
+  {
+   "value": "35.2.120.142",
+   "country": "US"
+  },
+  {
+   "value": "213b:5d38:f11b::",
+   "country": "CH"
+  },
+  {
+   "value": "68.240.147.78",
+   "country": "US"
+  },
+  {
+   "value": "205d:11fd:2c32::",
+   "country": "CH"
+  },
+  {
+   "value": "255.27.110.136",
+   "country": ""
+  },
+  {
+   "value": "2041:c29d:ba3c::",
+   "country": "CH"
+  },
+  {
+   "value": "167.116.254.72",
+   "country": "UY"
+  },
+  {
+   "value": "2197:b13b:ecac::",
+   "country": "CH"
+  },
+  {
+   "value": "152.237.206.13",
+   "country": "BR"
+  },
+  {
+   "value": "20e2:4995:d604::",
+   "country": "CH"
+  },
+  {
+   "value": "144.6.175.246",
+   "country": "AU"
+  },
+  {
+   "value": "2065:3097:d662::",
+   "country": "CH"
+  },
+  {
+   "value": "39.27.250.174",
+   "country": "KR"
+  },
+  {
+   "value": "20b1:6f6b:2a07::",
+   "country": "CH"
+  },
+  {
+   "value": "43.149.72.231",
+   "country": "CN"
+  },
+  {
+   "value": "20a6:cc34:478::",
+   "country": "CH"
+  },
+  {
+   "value": "103.222.202.19",
+   "country": "CN"
+  },
+  {
+   "value": "21cf:f123:b9bd::",
+   "country": "CH"
+  },
+  {
+   "value": "164.53.78.238",
+   "country": "AU"
+  },
+  {
+   "value": "20b7:3f9:8353::",
+   "country": "CH"
+  },
+  {
+   "value": "47.99.1.230",
+   "country": "CN"
+  },
+  {
+   "value": "2008:1cb4:5a4d::",
+   "country": "CH"
+  },
+  {
+   "value": "61.228.121.202",
+   "country": "TW"
+  },
+  {
+   "value": "21e7:de60:cd96::",
+   "country": "CH"
+  },
+  {
+   "value": "139.114.41.48",
+   "country": "NO"
+  },
+  {
+   "value": "20a0:bf3:5356::",
+   "country": "CH"
+  },
+  {
+   "value": "193.151.102.55",
+   "country": "PL"
+  },
+  {
+   "value": "2063:98c8:5f2::",
+   "country": "CH"
+  },
+  {
+   "value": "53.179.26.65",
+   "country": "DE"
+  },
+  {
+   "value": "217a:d503:ba45::",
+   "country": "CH"
+  },
+  {
+   "value": "92.20.118.144",
+   "country": "GB"
+  },
+  {
+   "value": "21dc:6076:ab30::",
+   "country": "CH"
+  },
+  {
+   "value": "172.110.122.127",
+   "country": "US"
+  },
+  {
+   "value": "218b:94da:1440::",
+   "country": "CH"
+  },
+  {
+   "value": "173.87.188.42",
+   "country": "US"
+  },
+  {
+   "value": "20b1:2a1a:afd4::",
+   "country": "CH"
+  },
+  {
+   "value": "68.198.44.13",
+   "country": "US"
+  },
+  {
+   "value": "21de:184c:50ce::",
+   "country": "CH"
+  },
+  {
+   "value": "161.245.119.50",
+   "country": "US"
+  },
+  {
+   "value": "21a9:ef41:33dc::",
+   "country": "CH"
+  },
+  {
+   "value": "174.252.95.52",
+   "country": "US"
+  },
+  {
+   "value": "2082:d97b:e4df::",
+   "country": "CH"
+  },
+  {
+   "value": "105.141.240.42",
+   "country": "MA"
+  },
+  {
+   "value": "207e:1993:645d::",
+   "country": "CH"
+  },
+  {
+   "value": "34.253.211.42",
+   "country": "IE"
+  },
+  {
+   "value": "204e:6411:8509::",
+   "country": "CH"
+  },
+  {
+   "value": "24.67.130.130",
+   "country": "CA"
+  },
+  {
+   "value": "2087:411f:d673::",
+   "country": "CH"
+  },
+  {
+   "value": "164.190.107.195",
+   "country": "US"
+  },
+  {
+   "value": "20c4:dc43:5b1::",
+   "country": "CH"
+  },
+  {
+   "value": "111.67.190.82",
+   "country": "JP"
+  },
+  {
+   "value": "202d:103f:f55c::",
+   "country": "CH"
+  },
+  {
+   "value": "56.231.92.247",
+   "country": "SE"
+  },
+  {
+   "value": "2198:5563:9460::",
+   "country": "CH"
+  },
+  {
+   "value": "117.172.100.213",
+   "country": "CN"
+  },
+  {
+   "value": "2030:55d:d60c::",
+   "country": "CH"
+  },
+  {
+   "value": "171.150.169.59",
+   "country": "US"
+  },
+  {
+   "value": "201a:48a4:6836::",
+   "country": "CH"
+  },
+  {
+   "value": "138.25.144.101",
+   "country": "AU"
+  },
+  {
+   "value": "211d:7b8:ba2c::",
+   "country": "CH"
+  },
+  {
+   "value": "99.174.186.253",
+   "country": "US"
+  },
+  {
+   "value": "20c1:e462:a5a4::",
+   "country": "CH"
+  },
+  {
+   "value": "82.34.13.170",
+   "country": "GB"
+  },
+  {
+   "value": "208a:6888:50e5::",
+   "country": "CH"
+  },
+  {
+   "value": "139.223.182.224",
+   "country": "TW"
+  },
+  {
+   "value": "2045:3dd1:f850::",
+   "country": "CH"
+  },
+  {
+   "value": "92.187.90.171",
+   "country": "ES"
+  },
+  {
+   "value": "20d0:dfab:f312::",
+   "country": "CH"
+  },
+  {
+   "value": "18.243.12.25",
+   "country": "US"
+  },
+  {
+   "value": "2017:a224:8014::",
+   "country": "CH"
+  },
+  {
+   "value": "207.40.208.223",
+   "country": "US"
+  },
+  {
+   "value": "210c:91f8:ccde::",
+   "country": "CH"
+  },
+  {
+   "value": "217.227.244.250",
+   "country": "DE"
+  },
+  {
+   "value": "200e:6ad4:3cba::",
+   "country": "CH"
+  },
+  {
+   "value": "204.26.147.133",
+   "country": "US"
+  },
+  {
+   "value": "2135:bcc3:4128::",
+   "country": "CH"
+  },
+  {
+   "value": "222.90.251.240",
+   "country": "CN"
+  },
+  {
+   "value": "2154:72:7398::",
+   "country": "CH"
+  },
+  {
+   "value": "136.156.43.57",
+   "country": "GB"
+  },
+  {
+   "value": "2070:9308:a08e::",
+   "country": "CH"
+  },
+  {
+   "value": "161.122.128.81",
+   "country": "KR"
+  },
+  {
+   "value": "200b:ccea:984b::",
+   "country": "CH"
+  },
+  {
+   "value": "150.7.102.176",
+   "country": "JP"
+  },
+  {
+   "value": "20b4:9e7:752::",
+   "country": "CH"
+  },
+  {
+   "value": "48.74.57.222",
+   "country": "US"
+  },
+  {
+   "value": "2167:6eaa:624c::",
+   "country": "CH"
+  },
+  {
+   "value": "220.169.214.243",
+   "country": "CN"
+  },
+  {
+   "value": "2195:bb63:ee2b::",
+   "country": "CH"
+  },
+  {
+   "value": "161.158.200.96",
+   "country": "NL"
+  },
+  {
+   "value": "2057:bad2:b025::",
+   "country": "CH"
+  },
+  {
+   "value": "3.206.169.82",
+   "country": "US"
+  },
+  {
+   "value": "204e:f3a0:c3cc::",
+   "country": "CH"
+  },
+  {
+   "value": "229.161.19.220",
+   "country": ""
+  },
+  {
+   "value": "21a3:2496:179c::",
+   "country": "CH"
+  },
+  {
+   "value": "163.203.248.131",
+   "country": "ZA"
+  },
+  {
+   "value": "203f:ca0c:1ee0::",
+   "country": "CH"
+  },
+  {
+   "value": "215.133.142.169",
+   "country": "US"
+  },
+  {
+   "value": "2133:e590:292a::",
+   "country": "CH"
+  },
+  {
+   "value": "182.164.16.237",
+   "country": "JP"
+  },
+  {
+   "value": "20ca:752d:4874::",
+   "country": "CH"
+  },
+  {
+   "value": "25.217.136.16",
+   "country": "GB"
+  },
+  {
+   "value": "200d:b7b6:86fc::",
+   "country": "CH"
+  },
+  {
+   "value": "82.66.117.226",
+   "country": "FR"
+  },
+  {
+   "value": "212a:40ee:dbc7::",
+   "country": "CH"
+  },
+  {
+   "value": "145.175.216.104",
+   "country": "NL"
+  },
+  {
+   "value": "205e:8bd:d1e0::",
+   "country": "CH"
+  },
+  {
+   "value": "243.208.137.191",
+   "country": ""
+  },
+  {
+   "value": "2179:b744:28b1::",
+   "country": "CH"
+  },
+  {
+   "value": "216.43.65.86",
+   "country": "US"
+  },
+  {
+   "value": "2134:9fbc:46d6::",
+   "country": "CH"
+  },
+  {
+   "value": "181.144.228.137",
+   "country": "CO"
+  },
+  {
+   "value": "216e:5056:5d21::",
+   "country": "CH"
+  },
+  {
+   "value": "192.17.125.159",
+   "country": "US"
+  },
+  {
+   "value": "21d4:c5be:e558::",
+   "country": "CH"
+  },
+  {
+   "value": "84.243.47.239",
+   "country": "SE"
+  },
+  {
+   "value": "21b6:9b41:2729::",
+   "country": "CH"
+  },
+  {
+   "value": "18.30.220.166",
+   "country": "US"
+  },
+  {
+   "value": "211a:b87d:92fc::",
+   "country": "CH"
+  },
+  {
+   "value": "186.162.35.85",
+   "country": "PE"
+  },
+  {
+   "value": "2167:2541:fe54::",
+   "country": "CH"
+  },
+  {
+   "value": "197.178.103.38",
+   "country": "KE"
+  },
+  {
+   "value": "21ed:78e5:2ff8::",
+   "country": "CH"
+  },
+  {
+   "value": "80.23.186.194",
+   "country": "IT"
+  },
+  {
+   "value": "21e3:aa20:ba4e::",
+   "country": "CH"
+  },
+  {
+   "value": "126.227.10.122",
+   "country": "JP"
+  },
+  {
+   "value": "211d:3a79:155e::",
+   "country": "CH"
+  },
+  {
+   "value": "120.211.102.226",
+   "country": "CN"
+  },
+  {
+   "value": "2111:9908:891b::",
+   "country": "CH"
+  },
+  {
+   "value": "240.184.162.240",
+   "country": ""
+  },
+  {
+   "value": "2089:6b18:ac24::",
+   "country": "CH"
+  },
+  {
+   "value": "168.8.217.72",
+   "country": "US"
+  },
+  {
+   "value": "2078:371:46c8::",
+   "country": "CH"
+  },
+  {
+   "value": "146.216.230.121",
+   "country": "CH"
+  },
+  {
+   "value": "2147:1268:899a::",
+   "country": "CH"
+  },
+  {
+   "value": "43.234.210.64",
+   "country": "JP"
+  },
+  {
+   "value": "21ee:ed4d:b703::",
+   "country": "CH"
+  },
+  {
+   "value": "239.151.160.92",
+   "country": ""
+  },
+  {
+   "value": "2193:4f25:cab9::",
+   "country": "CH"
+  },
+  {
+   "value": "90.122.18.51",
+   "country": "FR"
+  },
+  {
+   "value": "2077:bcbe:8d99::",
+   "country": "CH"
+  },
+  {
+   "value": "52.43.227.215",
+   "country": "US"
+  },
+  {
+   "value": "21d6:58ea:635b::",
+   "country": "CH"
+  },
+  {
+   "value": "176.131.116.62",
+   "country": "FR"
+  },
+  {
+   "value": "2044:ba41:b27c::",
+   "country": "CH"
+  },
+  {
+   "value": "85.117.228.224",
+   "country": "IT"
+  },
+  {
+   "value": "207f:49c5:3896::",
+   "country": "CH"
+  },
+  {
+   "value": "220.63.82.234",
+   "country": "JP"
+  },
+  {
+   "value": "20a8:8e80:3931::",
+   "country": "CH"
+  },
+  {
+   "value": "130.100.46.6",
+   "country": "SE"
+  },
+  {
+   "value": "21cf:7db2:cc13::",
+   "country": "CH"
+  },
+  {
+   "value": "252.44.244.61",
+   "country": ""
+  },
+  {
+   "value": "2169:cf4a:60f7::",
+   "country": "CH"
+  },
+  {
+   "value": "155.17.12.71",
+   "country": "US"
+  },
+  {
+   "value": "21ef:ef69:e31d::",
+   "country": "CH"
+  },
+  {
+   "value": "162.153.45.182",
+   "country": "US"
+  },
+  {
+   "value": "2179:73f6:aedf::",
+   "country": "CH"
+  },
+  {
+   "value": "55.75.139.255",
+   "country": "US"
+  },
+  {
+   "value": "2145:2ba5:67e::",
+   "country": "CH"
+  },
+  {
+   "value": "168.215.1.91",
+   "country": "US"
+  },
+  {
+   "value": "21f6:8a8a:c74b::",
+   "country": "CH"
+  },
+  {
+   "value": "180.113.183.231",
+   "country": "CN"
+  },
+  {
+   "value": "2131:bd0e:83d5::",
+   "country": "CH"
+  },
+  {
+   "value": "21.202.66.70",
+   "country": "US"
+  },
+  {
+   "value": "20b3:e124:9ad1::",
+   "country": "CH"
+  },
+  {
+   "value": "97.37.167.197",
+   "country": "US"
+  },
+  {
+   "value": "2085:a7a7:4813::",
+   "country": "CH"
+  },
+  {
+   "value": "33.148.238.4",
+   "country": "US"
+  },
+  {
+   "value": "21c7:7200:17cc::",
+   "country": "CH"
+  },
+  {
+   "value": "251.74.203.110",
+   "country": ""
+  },
+  {
+   "value": "20d7:98e8:a7d::",
+   "country": "CH"
+  },
+  {
+   "value": "33.155.45.255",
+   "country": "US"
+  },
+  {
+   "value": "212d:b07d:79f5::",
+   "country": "CH"
+  },
+  {
+   "value": "115.145.164.121",
+   "country": "KR"
+  },
+  {
+   "value": "205f:ab11:b6a7::",
+   "country": "CH"
+  },
+  {
+   "value": "46.98.148.219",
+   "country": "UA"
+  },
+  {
+   "value": "21fc:b27:e6e9::",
+   "country": "CH"
+  },
+  {
+   "value": "21.24.137.27",
+   "country": "US"
+  },
+  {
+   "value": "200e:35d3:82c9::",
+   "country": "CH"
+  },
+  {
+   "value": "154.54.214.99",
+   "country": "US"
+  },
+  {
+   "value": "2132:8b31:7402::",
+   "country": "CH"
+  },
+  {
+   "value": "116.5.24.94",
+   "country": "CN"
+  },
+  {
+   "value": "2180:1471:91c6::",
+   "country": "CH"
+  },
+  {
+   "value": "137.249.197.222",
+   "country": "US"
+  },
+  {
+   "value": "2106:20ed:3a::",
+   "country": "CH"
+  },
+  {
+   "value": "88.46.16.4",
+   "country": "IT"
+  },
+  {
+   "value": "2011:6831:8999::",
+   "country": "CH"
+  },
+  {
+   "value": "243.39.176.16",
+   "country": ""
+  },
+  {
+   "value": "2025:9774:12e::",
+   "country": "CH"
+  },
+  {
+   "value": "230.17.7.107",
+   "country": ""
+  },
+  {
+   "value": "21dc:a6d4:6fca::",
+   "country": "CH"
+  },
+  {
+   "value": "205.48.10.126",
+   "country": "US"
+  },
+  {
+   "value": "20d7:8119:e1a::",
+   "country": "CH"
+  },
+  {
+   "value": "239.104.186.26",
+   "country": ""
+  },
+  {
+   "value": "2133:3d88:41fb::",
+   "country": "CH"
+  },
+  {
+   "value": "233.254.59.146",
+   "country": ""
+  },
+  {
+   "value": "211c:f07a:96b0::",
+   "country": "CH"
+  },
+  {
+   "value": "73.204.42.218",
+   "country": "US"
+  },
+  {
+   "value": "2196:a2d1:15b8::",
+   "country": "CH"
+  },
+  {
+   "value": "88.171.109.42",
+   "country": "FR"
+  },
+  {
+   "value": "218e:e001:ef25::",
+   "country": "CH"
+  },
+  {
+   "value": "87.49.144.169",
+   "country": "DK"
+  },
+  {
+   "value": "202b:c00a:4e8d::",
+   "country": "CH"
+  },
+  {
+   "value": "137.88.72.84",
+   "country": "US"
+  },
+  {
+   "value": "21fe:f7de:458f::",
+   "country": "CH"
+  },
+  {
+   "value": "40.11.39.11",
+   "country": "US"
+  },
+  {
+   "value": "216a:387b:ff5d::",
+   "country": "CH"
+  },
+  {
+   "value": "243.61.2.51",
+   "country": ""
+  },
+  {
+   "value": "2071:a5e8:1fef::",
+   "country": "CH"
+  },
+  {
+   "value": "213.55.15.204",
+   "country": "FR"
+  },
+  {
+   "value": "2032:c343:e734::",
+   "country": "CH"
+  }
+ ]
+}

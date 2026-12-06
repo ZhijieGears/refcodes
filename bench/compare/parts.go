@@ -3,47 +3,67 @@ package compare
 import (
 	"fmt"
 	"slices"
-	"strings"
+
+	"github.com/ZhijieGears/devkit/go/bench"
+
+	"github.com/ZhijieGears/refcodes/bench/adapt/jsonmap"
+	"github.com/ZhijieGears/refcodes/bench/adapt/mmdb"
+	"github.com/ZhijieGears/refcodes/bench/adapt/own"
+	"github.com/ZhijieGears/refcodes/bench/adapt/readin"
+	"github.com/ZhijieGears/refcodes/bench/cases"
+	"github.com/ZhijieGears/refcodes/internal/casejson"
 )
 
-type Probe struct {
-	Index, Key string
-	Day        int64
-}
-
-type Table interface {
-	Answer(p Probe) string
-	Close() error
-}
+const Own = "自己写"
 
 type Candidate struct {
 	Name      string
 	Footprint string
-	Write     func(dir string) (string, error)
-	Load      func(path string) (Table, error)
+	Prepare   func(c map[string]any) any
+	Run       func(in any) any
+	Same      bool
 }
 
-type Suite struct {
-	Candidates []Candidate
-	Probes     func() []Probe
+func (c Candidate) Input(k map[string]any) any {
+	if c.Prepare == nil {
+		return k
+	}
+	return c.Prepare(k)
 }
 
 type Part struct {
-	Name   string
-	Lookup bool
-	Suite  *Suite
+	Name       string
+	Input      []string
+	Candidates []Candidate
+	Check      func(got any, k map[string]any) bool
 }
 
-const Own = "自己写"
+func want(got any, k map[string]any) bool { return got == k["want"] }
 
+// Parts: every part has at least two candidates passing fit (launchpad docs/platform/gears.md section 2.3), so all
+// are timed. A candidate's footprint program runs its lookup part: the table stays open, as it does in the Gear.
 var Parts = []Part{
-	{Name: "数据包的格式：读入", Lookup: false, Suite: &formats},
-	{Name: "数据包的格式：按代码与日期查", Lookup: true, Suite: &formats},
-	{Name: "IP 归属地：读入", Lookup: false, Suite: &ipCountry},
-	{Name: "IP 归属地：按地址查", Lookup: true, Suite: &ipCountry},
+	{Name: "数据包的格式：读入", Check: want, Candidates: []Candidate{
+		{Name: Own, Footprint: "gpk", Prepare: own.PrepareLoad, Run: own.Load},
+		{Name: readin.Name, Footprint: "gpk-read", Prepare: readin.PrepareLoad, Run: readin.Load},
+		{Name: jsonmap.Name, Footprint: "json", Prepare: jsonmap.PrepareLoad, Run: jsonmap.Load},
+	}},
+	{Name: "数据包的格式：按代码与日期查", Check: want, Candidates: []Candidate{
+		{Name: Own, Footprint: "gpk", Prepare: own.PrepareLookup, Run: own.Lookup},
+		{Name: readin.Name, Footprint: "gpk-read", Prepare: readin.PrepareLookup, Run: readin.Lookup},
+		{Name: jsonmap.Name, Footprint: "json", Prepare: jsonmap.PrepareLookup, Run: jsonmap.Lookup},
+	}},
+	{Name: "IP 归属地：读入", Check: want, Candidates: []Candidate{
+		{Name: Own, Footprint: "ip-gpk", Prepare: own.PrepareIPLoad, Run: own.IPLoad},
+		{Name: readin.Name, Footprint: "ip-gpk-read", Prepare: readin.PrepareIPLoad, Run: readin.IPLoad},
+		{Name: mmdb.Name, Footprint: "ip-mmdb", Prepare: mmdb.PrepareIPLoad, Run: mmdb.IPLoad},
+	}},
+	{Name: "IP 归属地：按地址查", Check: want, Candidates: []Candidate{
+		{Name: Own, Footprint: "ip-gpk", Prepare: own.PrepareIP, Run: own.IP},
+		{Name: readin.Name, Footprint: "ip-gpk-read", Prepare: readin.PrepareIP, Run: readin.IP},
+		{Name: mmdb.Name, Footprint: "ip-mmdb", Prepare: mmdb.PrepareIP, Run: mmdb.IP},
+	}},
 }
-
-func BenchPart(name string) string { return strings.ReplaceAll(name, " ", "_") }
 
 func Find(names []string) ([]Part, error) {
 	if len(names) == 0 {
@@ -60,13 +80,39 @@ func Find(names []string) ([]Part, error) {
 	return out, nil
 }
 
-func ByFootprint(name string) (Suite, Candidate, bool) {
-	for _, p := range Parts {
-		for _, c := range p.Suite.Candidates {
-			if c.Footprint == name {
-				return *p.Suite, c, true
-			}
+func (p Part) OwnIndex() int {
+	return slices.IndexFunc(p.Candidates, func(c Candidate) bool { return c.Name == Own })
+}
+
+func (p Part) Cases(root string) ([]map[string]any, []string, error) {
+	src, err := cases.Of(p.Name)
+	if err != nil {
+		return nil, nil, err
+	}
+	return src.Read(p.Name, root)
+}
+
+func (p Part) BenchCandidates(cs []map[string]any, echo []string) []bench.Candidate {
+	out := make([]bench.Candidate, len(p.Candidates))
+	for i, c := range p.Candidates {
+		out[i] = bench.Candidate{Calls: make([]func(), len(cs)), Pass: make([]bool, len(cs)), Same: c.Same}
+		for j, k := range cs {
+			in := c.Input(k)
+			out[i].Calls[j] = func() { c.Run(in) }
+			out[i].Pass[j] = p.Passes(c, in, k, echo)
 		}
 	}
-	return Suite{}, Candidate{}, false
+	return out
+}
+
+func (p Part) Passes(c Candidate, in any, k map[string]any, echo []string) (pass bool) {
+	defer func() {
+		if recover() != nil {
+			pass = false
+		}
+	}()
+	if p.Check != nil {
+		return p.Check(c.Run(in), k)
+	}
+	return casejson.Matches(c.Run(in), k, p.Input, echo)
 }

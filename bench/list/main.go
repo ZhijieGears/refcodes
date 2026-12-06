@@ -14,7 +14,7 @@ func main() {
 		os.Exit(2)
 	}
 	for _, p := range parts {
-		for i, c := range p.Suite.Candidates {
+		for i, c := range p.Candidates {
 			fmt.Printf("%s\t%d\t%s\t%s\n", p.Name, i, c.Name, c.Footprint)
 		}
 	}
