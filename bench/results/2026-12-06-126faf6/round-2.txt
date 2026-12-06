@@ -1,0 +1,41 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit 126faf6; 2026-12-06T13:57:03Z
+# parts: IP 归属地：读入, IP 归属地：按地址查; load: false; round 2 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/refcodes/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkParts/IP_归属地：读入/c0-12                  	   58005	      2978 B/value	        32.02 allocs/value	     22373 cpu-ns/value	     21026 ns/value
+BenchmarkParts/IP_归属地：读入/c0-12                  	   58676	      2978 B/value	        32.02 allocs/value	     21841 cpu-ns/value	     20551 ns/value
+BenchmarkParts/IP_归属地：读入/c0-12                  	   58171	      2978 B/value	        32.02 allocs/value	     22236 cpu-ns/value	     20988 ns/value
+BenchmarkParts/IP_归属地：读入/c0-12                  	   56832	      2978 B/value	        32.02 allocs/value	     22025 cpu-ns/value	     20782 ns/value
+BenchmarkParts/IP_归属地：读入/c0-12                  	   58354	      2978 B/value	        32.02 allocs/value	     23132 cpu-ns/value	     21769 ns/value
+BenchmarkParts/IP_归属地：读入/c1-12                  	     129	  43840935 B/value	        30.57 allocs/value	   9888535 cpu-ns/value	   9171418 ns/value
+BenchmarkParts/IP_归属地：读入/c1-12                  	     132	  43840744 B/value	        29.92 allocs/value	   9762402 cpu-ns/value	   9015572 ns/value
+BenchmarkParts/IP_归属地：读入/c1-12                  	     133	  43840692 B/value	        29.73 allocs/value	   9771526 cpu-ns/value	   8994503 ns/value
+BenchmarkParts/IP_归属地：读入/c1-12                  	     130	  43840971 B/value	        30.70 allocs/value	   9921585 cpu-ns/value	   9152391 ns/value
+BenchmarkParts/IP_归属地：读入/c1-12                  	     133	  43840735 B/value	        29.88 allocs/value	   9748992 cpu-ns/value	   8989211 ns/value
+BenchmarkParts/IP_归属地：读入/c2-12                  	   40534	     75073 B/value	        35.00 allocs/value	     46088 cpu-ns/value	     27616 ns/value
+BenchmarkParts/IP_归属地：读入/c2-12                  	   43734	     75073 B/value	        35.00 allocs/value	     45815 cpu-ns/value	     26980 ns/value
+BenchmarkParts/IP_归属地：读入/c2-12                  	   44610	     75073 B/value	        35.00 allocs/value	     46274 cpu-ns/value	     27553 ns/value
+BenchmarkParts/IP_归属地：读入/c2-12                  	   44539	     75073 B/value	        35.00 allocs/value	     47318 cpu-ns/value	     28193 ns/value
+BenchmarkParts/IP_归属地：读入/c2-12                  	   42661	     75073 B/value	        35.00 allocs/value	     47832 cpu-ns/value	     28144 ns/value
+BenchmarkParts/IP_归属地：按地址查/c0-12                         	    3999	        32.39 B/value	         2.941 allocs/value	       305.9 cpu-ns/value	       302.5 ns/value
+BenchmarkParts/IP_归属地：按地址查/c0-12                         	    3793	        32.39 B/value	         2.941 allocs/value	       322.0 cpu-ns/value	       319.3 ns/value
+BenchmarkParts/IP_归属地：按地址查/c0-12                         	    4027	        32.39 B/value	         2.941 allocs/value	       296.6 cpu-ns/value	       293.6 ns/value
+BenchmarkParts/IP_归属地：按地址查/c0-12                         	    3654	        32.39 B/value	         2.941 allocs/value	       292.3 cpu-ns/value	       289.5 ns/value
+BenchmarkParts/IP_归属地：按地址查/c0-12                         	    3670	        32.39 B/value	         2.941 allocs/value	       289.7 cpu-ns/value	       286.6 ns/value
+BenchmarkParts/IP_归属地：按地址查/c1-12                         	    3769	        32.39 B/value	         2.941 allocs/value	       315.8 cpu-ns/value	       312.9 ns/value
+BenchmarkParts/IP_归属地：按地址查/c1-12                         	    3794	        32.39 B/value	         2.941 allocs/value	       304.5 cpu-ns/value	       301.2 ns/value
+BenchmarkParts/IP_归属地：按地址查/c1-12                         	    3848	        32.39 B/value	         2.941 allocs/value	       314.6 cpu-ns/value	       311.0 ns/value
+BenchmarkParts/IP_归属地：按地址查/c1-12                         	    3874	        32.39 B/value	         2.941 allocs/value	       308.8 cpu-ns/value	       305.2 ns/value
+BenchmarkParts/IP_归属地：按地址查/c1-12                         	    3900	        32.39 B/value	         2.941 allocs/value	       309.8 cpu-ns/value	       305.5 ns/value
+BenchmarkParts/IP_归属地：按地址查/c2-12                         	    3712	        31.06 B/value	         1.941 allocs/value	       324.8 cpu-ns/value	       321.5 ns/value
+BenchmarkParts/IP_归属地：按地址查/c2-12                         	    3618	        31.06 B/value	         1.941 allocs/value	       331.5 cpu-ns/value	       327.9 ns/value
+BenchmarkParts/IP_归属地：按地址查/c2-12                         	    3141	        31.06 B/value	         1.941 allocs/value	       323.1 cpu-ns/value	       319.4 ns/value
+BenchmarkParts/IP_归属地：按地址查/c2-12                         	    3778	        31.06 B/value	         1.941 allocs/value	       319.6 cpu-ns/value	       316.6 ns/value
+BenchmarkParts/IP_归属地：按地址查/c2-12                         	    3806	        31.06 B/value	         1.941 allocs/value	       329.4 cpu-ns/value	       326.9 ns/value
+PASS
+ok  	github.com/ZhijieGears/refcodes/bench/compare	35.719s
+# other programs used 1.41 cores during the round (limit 1.50)
