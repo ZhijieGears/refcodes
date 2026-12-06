@@ -109,7 +109,6 @@ type load struct {
 
 func PrepareLoad(c map[string]any) any { return load{must(), synthetic.ProbeOf(c)} }
 
-// Load reads and indexes the table and answers one probe.
 func Load(in any) any {
 	l, _ := in.(load)
 	return synthetic.Answer(open(l.path), l.probe)

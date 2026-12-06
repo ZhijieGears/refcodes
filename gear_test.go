@@ -524,7 +524,7 @@ func TestTableProblems(t *testing.T) {
 }
 
 // The response names the table and the version of its package, so that a caller can record which release a result
-// came from (contract/openapi.yaml, lookupCodes).
+// came from (launchpad docs/platform/gears.md section 3.3).
 func TestResponseNamesTableAndVersion(t *testing.T) {
 	s := serverWith(t, dataDir(t), gearkit.Config{})
 	code, _, body, err := post(s.URL+"/codes/lookup", map[string]any{"table": "dbip-country-lite", "key": "ip", "values": []string{"1.32.193.5"}})

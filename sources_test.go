@@ -14,7 +14,8 @@ import (
 )
 
 // TestIPAgainstDBIPMMDB compares the released dbip-country-lite package with DB-IP's own MMDB of the same month on
-// 1000 random addresses (tests/sources/dbip-mmdb, written by bench/vectors); ZZ, unassigned or reserved space, is
+// 1000 random addresses, read with oschwald/maxminddb-golang v2.9.1 (tests/sources/dbip-mmdb, written by
+// bench/vectors; launchpad docs/platform/gears.md section 2.4); ZZ, unassigned or reserved space, is
 // where the MMDB has no record.
 func TestIPAgainstDBIPMMDB(t *testing.T) {
 	b, err := os.ReadFile(filepath.Join("tests", "sources", "dbip-mmdb", "country.json"))

@@ -1,5 +1,3 @@
-// Package own is the Gear's own reading: gearkit's datapack.Open, which maps the package read-only (gearkit
-// go/v0.4.5, Unix).
 package own
 
 import (
@@ -39,7 +37,6 @@ type load struct {
 
 func PrepareLoad(c map[string]any) any { return load{must(synthetic.GPK()), synthetic.ProbeOf(c)} }
 
-// Load opens the table, answers one probe and unmaps it again.
 func Load(in any) any {
 	l, _ := in.(load)
 	p := open(l.path)

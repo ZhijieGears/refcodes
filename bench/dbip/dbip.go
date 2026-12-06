@@ -1,5 +1,3 @@
-// Package dbip holds what the IP geolocation parts compare on: the dbip-country-lite package gear.yaml lists, DB-IP's
-// MMDB of the same month and the vectors in tests/sources/dbip-mmdb.
 package dbip
 
 import (
@@ -43,7 +41,6 @@ func Root() (string, error) {
 	}
 }
 
-// GPK is the path of the package gear.yaml lists, installed from the user cache or its release.
 var GPK = sync.OnceValues(func() (string, error) {
 	cache, err := os.UserCacheDir()
 	if err != nil {
@@ -59,7 +56,6 @@ var GPK = sync.OnceValues(func() (string, error) {
 	return filepath.Join(dir, Table+".gpk"), nil
 })
 
-// MMDB is the path of the MMDB, unpacked from bench/testdata.
 var MMDB = sync.OnceValues(func() (string, error) {
 	root, err := Root()
 	if err != nil {
@@ -90,10 +86,8 @@ type Vector struct {
 	Country string `json:"country"`
 }
 
-// VectorsFile is where bench/vectors writes the MMDB's answers, under the Gear's root.
 var VectorsFile = filepath.Join("tests", "sources", "dbip-mmdb", "country.json")
 
-// Cases are the vectors: an address and the country the MMDB gives it ("" for none).
 func Cases() []map[string]any {
 	root, err := Root()
 	if err != nil {
@@ -119,18 +113,18 @@ func Addr(c map[string]any) string {
 	return s
 }
 
-// Country reads the package as the Gear's lookupCodes does for a snapshot (contract/openapi.yaml): the range holding
-// the address; ZZ, unassigned or reserved space, is no country.
 func Country(p interface {
 	Find(index, key string, buf []int) []int
 	Value(row int, col string) string
-}, addr string) string {
+}, addr string,
+) string {
 	var buf [8]int
-	for _, r := range p.Find("ip", addr, buf[:0]) {
-		if c := p.Value(r, "country"); c != "ZZ" {
-			return c
-		}
+	rows := p.Find("ip", addr, buf[:0])
+	if len(rows) == 0 {
 		return ""
+	}
+	if c := p.Value(rows[0], "country"); c != "ZZ" {
+		return c
 	}
 	return ""
 }

@@ -1,5 +1,3 @@
-// Package readin reads the whole package into the heap (os.ReadFile and datapack.Parse), as gearkit go/v0.2.0 and
-// earlier did.
 package readin
 
 import (
@@ -45,7 +43,6 @@ type load struct {
 
 func PrepareLoad(c map[string]any) any { return load{must(synthetic.GPK()), synthetic.ProbeOf(c)} }
 
-// Load reads the table in and answers one probe.
 func Load(in any) any {
 	l, _ := in.(load)
 	p := open(l.path)

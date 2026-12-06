@@ -23,12 +23,10 @@ const (
 
 var days = [2]int64{datapack.Day(time.Date(1990, 1, 1, 0, 0, 0, 0, time.UTC)), datapack.Day(time.Date(2026, 12, 4, 0, 0, 0, 0, time.UTC))}
 
-// code is injective below 10^9: 7919 is prime and shares no factor with 10^9.
 func code(i int) string { return fmt.Sprintf("%09d", i*7919%1_000_000_000) }
 
 func name(i int) string { return fmt.Sprintf("entry %d of the synthetic table", i) }
 
-// changes gives each entity the day its code changes: before it the entity has code(i+entities), from it on code(i).
 func changes() []int64 {
 	rng := rand.New(rand.NewPCG(1, 2))
 	out := make([]int64, entities)
@@ -96,8 +94,6 @@ type Table interface {
 	Value(row int, col string) string
 }
 
-// Answer reads a table the way the Gear's lookupCodes does (ops.Lookup): the period holding the day, else the last
-// one before it, else the first one after it; the format candidates share it so that only the reading differs.
 func Answer(t Table, p Probe) string {
 	var buf [8]int
 	rows := t.Find(Index, p.Key, buf[:0])
@@ -120,8 +116,6 @@ func Answer(t Table, p Probe) string {
 	return "withdrawn\t" + t.Value(before, "name")
 }
 
-// Cached writes b as name into the user cache's gears/bench/refcodes, the directory bench/load also uses the user
-// cache for, unless the file there already has these bytes; the files are rebuilt from code on every run.
 func Cached(name string, b []byte) (string, error) {
 	cache, err := os.UserCacheDir()
 	if err != nil {
@@ -153,7 +147,6 @@ func Cached(name string, b []byte) (string, error) {
 	return path, nil
 }
 
-// GPK is the path of the table as a .gpk file.
 var GPK = sync.OnceValues(func() (string, error) {
 	b, err := Pack()
 	if err != nil {

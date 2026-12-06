@@ -16,9 +16,9 @@ type Source struct {
 	Generate func() []map[string]any
 }
 
-// Sources: the format parts run on the synthetic table, whose construction gives the answers; the IP parts on the
-// vectors in tests/sources/dbip-mmdb, DB-IP's own MMDB's answers. A reading part reads the table once per case, so
-// it takes one case.
+// The expected values come from outside the implementations (launchpad docs/platform/gears.md section 2.4): the
+// synthetic table's construction, and DB-IP's own MMDB through tests/sources/dbip-mmdb. A reading part reads the
+// whole table per case, so it takes one case.
 var Sources = map[string]Source{
 	"数据包的格式：读入":      {Generate: func() []map[string]any { return synthetic.Cases()[:1] }},
 	"数据包的格式：按代码与日期查": {Generate: synthetic.Cases},

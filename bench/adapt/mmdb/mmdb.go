@@ -24,7 +24,6 @@ func open() *maxminddb.Reader {
 	return r
 }
 
-// country parses the address inside the timed call, as the package candidates find it from the text.
 func country(r *maxminddb.Reader, addr string) string {
 	a, err := netip.ParseAddr(addr)
 	if err != nil {
@@ -41,7 +40,6 @@ func country(r *maxminddb.Reader, addr string) string {
 	return rec.Country.ISOCode
 }
 
-// PrepareIPLoad unpacks the MMDB outside the timed call.
 func PrepareIPLoad(c map[string]any) any {
 	if _, err := dbip.MMDB(); err != nil {
 		panic(err)
@@ -49,7 +47,6 @@ func PrepareIPLoad(c map[string]any) any {
 	return dbip.Addr(c)
 }
 
-// IPLoad opens the MMDB, answers one address and unmaps it again.
 func IPLoad(in any) any {
 	a, _ := in.(string)
 	r := open()
