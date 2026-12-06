@@ -1,4 +1,4 @@
-// Command load measures the Gear's load units for gearbench -load (devkit go/v0.10.3): the released packages of
+// Command load measures the Gear's load units for gearbench -load (devkit go/v0.13.0): the released packages of
 // gear.yaml, installed from the user cache; the tables a project provides are not installed, their size is the
 // project's (launchpad docs/platform/gears.md section 3.3).
 package main

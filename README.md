@@ -4,7 +4,7 @@
 
 - 契约：[`contract/openapi.yaml`](contract/openapi.yaml)；清单：[`gear.yaml`](gear.yaml)。
 - 各语言的实现都要通过的用例：[`tests/cases/`](tests/cases/)。
-- Go：`github.com/ZhijieGears/refcodes`；`refcodes.New(数据目录, 配置)` 实现生成的 `gen.Handler`，并给出加载单位（gearkit 的 `*Units`）；`refcodes.Open` 交给 gearkit。
+- Go：`github.com/ZhijieGears/refcodes`，与各 Gear 同一种形状：`refcodes.New(数据目录, 配置)` 给出 `*Gear`（实现生成的 `gen.Handler`）与加载单位（gearkit 的 `*Units`），`refcodes.Handler(g)` 给出 HTTP 处理器，`refcodes.Open` 是两者连起来，交给 gearkit；`refcodes.Manifest` 是嵌进去的 `gear.yaml`。
 - 单独运行：`gear-refcodes serve --data DIR --socket PATH` 或 `--port N`；`DIR` 里放各张表的数据包 `<表名>.gpk`，缺的表查询时返回 `gear.data_missing`。
 - 加载单位：每张表一个（`dbip-country-lite`、`iso3166-1`、`iso639-2`、`iso639-3`），默认启动时映射装上的表；配置的 `lazy`（`serve --config FILE`，例如 `{"lazy": ["iso639-*"]}`）列出第一次查到时才映射的表。
 
@@ -49,7 +49,7 @@
 | `iso639-2` | 从注册机构（美国国会图书馆）公开的代码表与变更表：`… fetch iso639-2 <来源目录>`，再 `… build iso639-2 <来源目录> <目录>` | 1989 年以来的新增、换代码与停用，精确到日；之前就有的代码不写启用日期；名称是现在的名称 |
 | `iso639-3` | 从注册机构（SIL）公开的代码表与停用表：`… fetch iso639-3`、`… build iso639-3` | 停用的代码到生效日为止，带原因、改用的代码与处理办法；现行代码不写启用日期 |
 
-构建程序与格式在 gearkit 的 `go/datapack`。测试用清单里发布的 `dbip-country-lite`（先找本机缓存，没有就从 Release 下载），由项目提供的三张表用 [`tests/data/`](tests/data/) 里的来源节选与示例 CSV 现场构建；查询与拒绝的请求在启动时加载与懒加载两种方式下各跑一遍。
+构建程序与格式在 gearkit 的 `go/datapack`。测试用清单里发布的 `dbip-country-lite`（先找本机缓存，没有就从 Release 下载），由项目提供的三张表用 [`tests/data/`](tests/data/) 里的来源节选与示例 CSV 现场构建。用例在 [`tests/cases/`](tests/cases/)，每个写明期望值的出处（`source`）；全部用例在启动时加载的方式下跑，每张表另有一个用例在懒加载的方式下跑，同时发几个请求做第一次使用。发布的 IP 表与 DB-IP 同一期的 MMDB 在 1000 个随机地址上逐个对照（[`tests/sources/dbip-mmdb/`](tests/sources/dbip-mmdb/)，由 `bench/vectors` 从 MMDB 写出）。
 
 ## 候选与选择
 
@@ -58,7 +58,7 @@
 - **数据包的格式**：合成的 100 万行（号段、税则这类大表的规模），比 gearkit 现在的 mmap 映射、整个 `.gpk` 读进内存（gearkit go/v0.2.0 及以前的做法）、JSON 解码后建 map。
 - **IP 归属地**：这个 Gear 发布的 `dbip-country-lite`（`.gpk` 的范围索引，mmap 映射）、同一个包整个读进内存，与 DB-IP 同一期的 MMDB（`maxminddb-golang`，[`bench/testdata/`](bench/testdata/)）。
 
-每个候选都先比对 1000 个查询，全部一致。
+用例：数据包的格式用合成表的 1000 个查询，期望值由合成表的构造给出；IP 归属地用 `tests/sources/dbip-mmdb` 的 1000 个地址，期望值是 DB-IP 自己的 MMDB 的回答。读入的部分每个值是读入整张表、查一个、再关掉，只用第一个用例。每个候选的适配在 `bench/adapt/<候选>`：`Prepare` 在计时之外写好文件、打开要查的表，`Run` 是计时的那一次。合成表的 `.gpk` 与 JSON、解开的 MMDB 与装好的 IP 表写在用户缓存的 `gears/bench/refcodes` 里（约 0.25 GB），内容没变时不重写。
 
 四个部分都已经足够强（用例全过、没有硬性缺陷、换实现对项目没有实际差别，数字在 `candidates.yaml` 的 `strong`），不再找新的候选。
 
@@ -82,6 +82,8 @@
 加载的读数（每张表单独加载与全部在启动时加载的耗时与常驻内存）在 `candidates.yaml` 顶层的 `load:`，由 `bench/load` 在清单里发布的表上量；由项目提供的表大小随项目，不在其中。发布的 dbip-country-lite 单独加载约 0.17–0.19 ms、常驻约 20 KB，全部在启动时加载约 0.4 ms（`bench/results/2026-12-05-d014db7`）。
 
 常驻内存由 `bench/footprint/` 里每个候选单独的程序量：查完全部查询、回收之后的堆比基线多出的部分，两轮相差不到 1 MB。
+
+跟随的上游：IP 表跟 DB-IP 的 IP to Country Lite（每月一期，不定时更新，需要时照上面的步骤手动取一期）；读法跟 gearkit 的 `go/datapack`，它发新版本时升级并跑测试；由项目提供的三张表的构建程序跟 ISO 639-2、639-3 注册机构公开的表，表的格式变了构建会失败，项目取新一期时就会发现。
 
 何时复测：
 - gearkit 的读法再改时；
