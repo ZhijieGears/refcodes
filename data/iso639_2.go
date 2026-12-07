@@ -22,6 +22,8 @@ import (
 // and ISO 639-2:1998. Category key from the changes page: Add newly added,
 // Dep deprecated, CC code change, NC name change, NA variant names added;
 // deprecated codes are written in brackets with a hyphen, e.g. "srp [-scc]".
+// The changes page dates each change on the day it was decided, years apart,
+// and neither page states a schedule, so the recipe has no Updates.
 var iso6392 = build.Recipe{
 	License: "ISO 639-2 codes, published by the Library of Congress as the ISO 639-2 Registration Authority; provided by the project, not redistributed",
 	Sources: func(time.Time) map[string]string {

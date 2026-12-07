@@ -2,6 +2,7 @@ package refcodes
 
 import (
 	"bytes"
+	"context"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -19,6 +20,7 @@ import (
 	"strings"
 	"sync"
 	"testing"
+	"time"
 
 	gearkit "github.com/ZhijieGears/gearkit/go"
 	"github.com/ZhijieGears/gearkit/go/datapack"
@@ -26,34 +28,39 @@ import (
 	"go.yaml.in/yaml/v4"
 
 	"github.com/ZhijieGears/refcodes/data"
+	"github.com/ZhijieGears/refcodes/gen"
 	"github.com/ZhijieGears/refcodes/internal/casejson"
 )
 
-// installed holds the released dbip-country-lite package, which the tests read in the version gear.yaml names
-// (launchpad docs/platform/gears.md section 3.3), and the tables a project provides, built from tests/data; the
-// build writes into a throwaway cache.
+// dataRoot holds the released dbip-country-lite package in the version gear.yaml names, installed from the user
+// cache (downloaded from its Release only the first time; launchpad docs/platform/gears.md section 3.3), and the
+// tables a project provides, built once per run from the samples in tests/data. The builds store their packages in
+// a throwaway cache: a CSV build is versioned by the day, so the user cache would gain a package every day.
+var dataRoot string
+
 var installed = sync.OnceValues(func() (string, error) {
-	dir, err := os.MkdirTemp("", "refcodes-data")
-	if err != nil {
-		return "", err
-	}
-	if err := datapack.Install(dir, Manifest); err != nil {
-		return "", err
-	}
 	for _, args := range [][]string{
-		{"build", "iso639-2", filepath.Join("tests", "data", "iso639-2"), dir},
-		{"build", "iso639-3", filepath.Join("tests", "data", "iso639-3"), dir},
-		{"csv", "iso3166-1", filepath.Join("tests", "data", "iso3166-1.csv"), dir},
+		{"build", "iso639-2", filepath.Join("tests", "data", "iso639-2"), dataRoot},
+		{"build", "iso639-3", filepath.Join("tests", "data", "iso639-3"), dataRoot},
+		{"csv", "iso3166-1", filepath.Join("tests", "data", "iso3166-1.csv"), dataRoot},
 	} {
 		if err := build.Run(Manifest, data.Recipes(), args, io.Discard); err != nil {
 			return "", fmt.Errorf("%v: %w", args, err)
 		}
 	}
-	return dir, nil
+	return dataRoot, nil
 })
 
 func TestMain(m *testing.M) {
 	os.Exit(func() int {
+		var err error
+		if dataRoot, err = os.MkdirTemp("", "refcodes-data"); err != nil {
+			panic(err)
+		}
+		defer func() { _ = os.RemoveAll(dataRoot) }()
+		if err := datapack.Install(dataRoot, Manifest); err != nil {
+			panic(err)
+		}
 		cache, err := os.MkdirTemp("", "refcodes-cache")
 		if err != nil {
 			panic(err)
@@ -62,11 +69,6 @@ func TestMain(m *testing.M) {
 		if err := os.Setenv("XDG_CACHE_HOME", cache); err != nil {
 			panic(err)
 		}
-		defer func() {
-			if dir, err := installed(); err == nil {
-				_ = os.RemoveAll(dir)
-			}
-		}()
 		return m.Run()
 	}())
 }
@@ -534,5 +536,51 @@ func TestResponseNamesTableAndVersion(t *testing.T) {
 	}
 	if err != nil || code != http.StatusOK || got.Table != "dbip-country-lite" || !strings.Contains(string(Manifest), "version: \""+got.Version+"\"") || got.Version == "" {
 		t.Errorf("%d %s %v", code, body, err)
+	}
+}
+
+// Answers carry stale next to the version (launchpad docs/platform/gears.md section 3.3): a table whose source
+// publishes on a schedule may lag behind it once that period has passed since the version date (DB-IP monthly,
+// SIL's ISO 639-3 tables yearly); a table whose source keeps no schedule never does.
+func TestAnswersSayWhenTheTableMayBeStale(t *testing.T) {
+	g, _, err := New(dataDir(t), gearkit.Config{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, c := range []struct {
+		table, key, value, updates string
+	}{
+		{"dbip-country-lite", "ip", "1.32.193.5", "P1M"},
+		{"iso639-3", "id", "fry", "P1Y"},
+		{"iso639-2", "alpha3", "fre", ""},
+		{"iso3166-1", "alpha2", "DE", ""},
+	} {
+		p, err := g.tables.Get(c.table)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if p.Meta.Updates != c.updates {
+			t.Errorf("%s: update period %q, want %q", c.table, p.Meta.Updates, c.updates)
+			continue
+		}
+		version := p.Meta.Version
+		retrieved, err := time.Parse("2006.01.02", version[:len("2006.01.02")])
+		if err != nil {
+			t.Fatal(err)
+		}
+		next := map[string]time.Time{"P1M": retrieved.AddDate(0, 1, 0), "P1Y": retrieved.AddDate(1, 0, 0), "": retrieved.AddDate(100, 0, 0)}[c.updates]
+		for _, on := range []struct {
+			day   time.Time
+			stale bool
+		}{{retrieved, false}, {next.AddDate(0, 0, -1), false}, {next, c.updates != ""}} {
+			g.now = func() time.Time { return on.day }
+			out, err := g.LookupCodes(context.Background(), &gen.LookupRequest{Table: c.table, Key: c.key, Values: []string{c.value}})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if out.Version != version || out.Stale != on.stale || out.Results[0].Status == gen.LookupResultStatusUnknown {
+				t.Errorf("%s on %s: version %s, stale %v, %s; want %s, %v, known", c.table, on.day.Format(time.DateOnly), out.Version, out.Stale, out.Results[0].Status, version, on.stale)
+			}
+		}
 	}
 }

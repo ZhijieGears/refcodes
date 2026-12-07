@@ -63,8 +63,9 @@ func (g *Gear) LookupCodes(_ context.Context, req *gen.LookupRequest) (*gen.Look
 	case !p.HasIndex(req.Key):
 		return nil, &requestError{"refcodes.unknown_key", "table " + req.Table + " has no key " + req.Key}
 	}
-	day := datapack.Day(req.Date.Or(g.now()))
-	out := &gen.LookupCodesOK{Table: req.Table, Version: p.Meta.Version, Results: make([]gen.LookupResult, len(req.Values))}
+	now := g.now()
+	day := datapack.Day(req.Date.Or(now))
+	out := &gen.LookupCodesOK{Table: req.Table, Version: p.Meta.Version, Stale: p.Stale(now), Results: make([]gen.LookupResult, len(req.Values))}
 	for i, v := range req.Values {
 		out.Results[i] = ops.Lookup(p, req.Key, day, v)
 	}

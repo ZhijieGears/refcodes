@@ -67,8 +67,15 @@ func (s *EntryFields) init() EntryFields {
 
 type LookupCodesOK struct {
 	Table string `json:"table"`
-	// Version of the data package that answered, for example 2026.12.04.
-	Version string         `json:"version"`
+	// Version of the data package that answered, the date its sources were retrieved, for example
+	// 2026.12.04.
+	Version string `json:"version"`
+	// Whether the package of version may lag behind its source: the source publishes on a schedule (the
+	// package's update period, in gear.yaml for the released tables: P1M for dbip-country-lite, DB-IP's
+	// monthly release; P1Y for iso639-3, SIL's annual update) and that period has passed since the version
+	// date. The answer is still the package's; the source has likely published changes it lacks. Tables
+	// whose source keeps no schedule (iso639-2, iso3166-1) are never stale.
+	Stale   bool           `json:"stale"`
 	Results []LookupResult `json:"results"`
 }
 
@@ -80,6 +87,11 @@ func (s *LookupCodesOK) GetTable() string {
 // GetVersion returns the value of Version.
 func (s *LookupCodesOK) GetVersion() string {
 	return s.Version
+}
+
+// GetStale returns the value of Stale.
+func (s *LookupCodesOK) GetStale() bool {
+	return s.Stale
 }
 
 // GetResults returns the value of Results.
@@ -95,6 +107,11 @@ func (s *LookupCodesOK) SetTable(val string) {
 // SetVersion sets the value of Version.
 func (s *LookupCodesOK) SetVersion(val string) {
 	s.Version = val
+}
+
+// SetStale sets the value of Stale.
+func (s *LookupCodesOK) SetStale(val bool) {
+	s.Stale = val
 }
 
 // SetResults sets the value of Results.

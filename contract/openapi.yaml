@@ -48,12 +48,20 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [table, version, results]
+                required: [table, version, stale, results]
                 properties:
                   table: {type: string}
                   version:
                     type: string
-                    description: Version of the data package that answered, for example 2026.12.04
+                    description: Version of the data package that answered, the date its sources were retrieved, for example 2026.12.04
+                  stale:
+                    type: boolean
+                    description: >-
+                      Whether the package of version may lag behind its source: the source publishes on a schedule
+                      (the package's update period, in gear.yaml for the released tables: P1M for dbip-country-lite,
+                      DB-IP's monthly release; P1Y for iso639-3, SIL's annual update) and that period has passed since
+                      the version date. The answer is still the package's; the source has likely published changes it
+                      lacks. Tables whose source keeps no schedule (iso639-2, iso3166-1) are never stale.
                   results:
                     type: array
                     items: {$ref: '#/components/schemas/LookupResult'}

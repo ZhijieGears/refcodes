@@ -16,13 +16,16 @@ import (
 
 // DB-IP publishes the IP to Country Lite database monthly as
 // dbip-country-lite-YYYY-MM.csv.gz under CC BY 4.0, with attribution to
-// DB-IP.com required (https://db-ip.com/db/download/ip-to-country-lite).
+// DB-IP.com required (https://db-ip.com/db/download/ip-to-country-lite: "Our
+// IP to Country Lite database is updated monthly", hence Updates P1M; the page
+// gives no date the content holds until, so no Covers).
 // Columns, no header: first address, last address, ISO 3166-1 alpha-2 code
 // (ZZ for unassigned and reserved space); the ranges of one file do not overlap.
 var dbipCountry = build.Recipe{
 	License:     "CC-BY-4.0",
 	Attribution: "IP Geolocation by DB-IP (https://db-ip.com), IP to Country Lite, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
 	Snapshot:    true,
+	Updates:     "P1M",
 	Sources: func(today time.Time) map[string]string {
 		f := "dbip-country-lite-" + today.Format("2006-01") + ".csv.gz"
 		return map[string]string{f: "https://download.db-ip.com/free/" + f}

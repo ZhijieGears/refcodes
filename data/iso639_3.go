@@ -14,9 +14,11 @@ import (
 // set and the retired codes with the date each retirement took effect; its
 // terms allow use in products but name its site as the only distribution
 // site (https://iso639-3.sil.org/code_tables/download_tables). Retirement
-// reasons: C change, D duplicate, N non-existent, S split, M merge.
+// reasons: C change, D duplicate, N non-existent, S split, M merge. The same
+// page names "the annual update to the 639-3 code set", hence Updates P1Y.
 var iso6393 = build.Recipe{
 	License: "ISO 639-3 code tables, SIL International as the ISO 639-3 Registration Authority; provided by the project, not redistributed",
+	Updates: "P1Y",
 	Sources: func(time.Time) map[string]string {
 		return map[string]string{
 			"iso-639-3.tab":             "https://iso639-3.sil.org/sites/iso639-3/files/downloads/iso-639-3.tab",

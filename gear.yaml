@@ -20,12 +20,13 @@ models: []
 data:
   - name: dbip-country-lite
     format: 1
-    version: "2026.12.04"
-    release: https://github.com/ZhijieGears/refcodes/releases/download/data/dbip-country-lite/2026.12.04/dbip-country-lite.gpk
-    size: 43830734
-    sha256: 0c36f887c17fec72f3be956142478ac16e689ede25962e0fbab487cc42776a1b
+    version: "2026.12.04.2"
+    release: https://github.com/ZhijieGears/refcodes/releases/download/data/dbip-country-lite/2026.12.04.2/dbip-country-lite.gpk
+    size: 43830750
+    sha256: 866f6585097067288cfa62dc8c081c99cf9a1aee1b7a7e049973b5bc05a7fcf3
     license: CC-BY-4.0
-    attribution: IP Geolocation by DB-IP (https://db-ip.com), IP to Country Lite, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+    attribution: "IP Geolocation by DB-IP (https://db-ip.com), IP to Country Lite, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"
+    updates: P1M
 provided:
   - name: iso3166-1
     format: 1
