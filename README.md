@@ -49,7 +49,9 @@
 | `iso639-2` | 从注册机构（美国国会图书馆）公开的代码表与变更表：`… fetch iso639-2 <来源目录>`，再 `… build iso639-2 <来源目录> <目录>`；变更表按决定的日子记，相隔常是几年，两页都没写发布周期，不会过期 | 1989 年以来的新增、换代码与停用，精确到日；之前就有的代码不写启用日期；名称是现在的名称 |
 | `iso639-3` | 从注册机构（SIL）公开的代码表与停用表：`… fetch iso639-3`、`… build iso639-3`；下载页写着每年一次更新（“the annual update to the 639-3 code set”），周期 `P1Y` | 停用的代码到生效日为止，带原因、改用的代码与处理办法；现行代码不写启用日期 |
 
-构建程序与格式在 gearkit 的 `go/datapack`。测试用清单里发布的 `dbip-country-lite`（先找本机缓存，没有就从 Release 下载），由项目提供的三张表用 [`tests/data/`](tests/data/) 里的来源节选与示例 CSV 现场构建。用例在 [`tests/cases/`](tests/cases/)，每个写明期望值的出处（`source`）；全部用例在启动时加载的方式下跑，每张表另有一个用例在懒加载的方式下跑，同时发几个请求做第一次使用。发布的 IP 表与 DB-IP 同一期的 MMDB 在 1000 个随机地址上逐个对照（[`tests/sources/dbip-mmdb/`](tests/sources/dbip-mmdb/)，由 `bench/vectors` 从 MMDB 写出）。
+构建程序与格式在 gearkit 的 `go/datapack`。测试用清单里发布的 `dbip-country-lite`（先找本机缓存，没有就从 Release 下载），由项目提供的三张表用 [`tests/data/`](tests/data/) 里的来源节选与示例 CSV 现场构建。用例在 [`tests/cases/`](tests/cases/)，每个写明期望值的出处（`source`）；全部用例在启动时加载的方式下跑，每张表另有一个用例在懒加载的方式下跑，同时发几个请求做第一次使用。别的实现的输出存在 [`tests/sources/`](tests/sources/)，`sources_test.go` 逐条比：问的地址每个一条（`internal/ipref` 定下的 1000 个随机地址），条目的 `differs` 写明参照答得不同的理由、`skip` 写明整条不比的理由；缺条目、重复、不在问的地址里、不同却没写理由、写了不同却一致的，测试都报错。参照的输出由 `bench/vectors` 写（在 `bench/` 下 `go run ./vectors`，换了月份或读法的版本就重跑，手写的 `differs` 与 `skip` 按地址保留）。
+
+- `tests/sources/dbip-mmdb/country.json`：DB-IP 同一期（2026-12）的 MMDB 经 maxminddb-golang v2.9.1 对每个地址答的国家，与发布的 IP 表逐个一致（MMDB 没有记录的就是 CSV 里的 `ZZ`）。
 
 ## 候选与选择
 

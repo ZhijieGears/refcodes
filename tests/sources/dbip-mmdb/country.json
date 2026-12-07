@@ -1,6 +1,7 @@
 {
- "note": "DB-IP IP to Country Lite 2026-12 in MaxMind DB format (https://download.db-ip.com/free/dbip-country-lite-2026-12.mmdb.gz, CC BY 4.0, IP Geolocation by DB-IP, https://db-ip.com), read with oschwald/maxminddb-golang v2.9.1; country is empty where the MMDB has no record (unassigned and reserved space, ZZ in the CSV). Written by bench/vectors.",
- "vectors": [
+ "reference": "DB-IP IP to Country Lite 2026-12 in MaxMind DB format (https://download.db-ip.com/free/dbip-country-lite-2026-12.mmdb.gz, CC BY 4.0, IP Geolocation by DB-IP, https://db-ip.com), read with oschwald/maxminddb-golang v2.9.1",
+ "note": "country is empty where the MMDB has no record (unassigned and reserved space, ZZ in the CSV). Written by bench/vectors.",
+ "entries": [
   {
    "value": "184.98.178.173",
    "country": "US"

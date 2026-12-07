@@ -14,6 +14,7 @@ import (
 
 	"github.com/ZhijieGears/refcodes"
 	"github.com/ZhijieGears/refcodes/bench/synthetic"
+	"github.com/ZhijieGears/refcodes/internal/ipref"
 )
 
 // MMDBFile is DB-IP's IP to Country Lite of 2026-12 in MaxMind DB format
@@ -76,34 +77,26 @@ var MMDB = sync.OnceValues(func() (string, error) {
 	return synthetic.Cached("dbip-country-lite.mmdb", b)
 })
 
-type Vectors struct {
-	Note    string   `json:"note"`
-	Vectors []Vector `json:"vectors"`
-}
-
-type Vector struct {
-	Value   string `json:"value"`
-	Country string `json:"country"`
-}
-
-var VectorsFile = filepath.Join("tests", "sources", "dbip-mmdb", "country.json")
-
+// Cases are the reference's answers the package agrees with; entries that differ or are skipped, each with its
+// reason in the file, are no cases.
 func Cases() []map[string]any {
 	root, err := Root()
 	if err != nil {
 		panic(err)
 	}
-	b, err := os.ReadFile(filepath.Join(root, VectorsFile))
+	b, err := os.ReadFile(filepath.Join(root, ipref.Path))
 	if err != nil {
 		panic(err)
 	}
-	var v Vectors
-	if err := json.Unmarshal(b, &v); err != nil {
+	var f ipref.File
+	if err := json.Unmarshal(b, &f); err != nil {
 		panic(err)
 	}
-	out := make([]map[string]any, len(v.Vectors))
-	for i, x := range v.Vectors {
-		out[i] = map[string]any{"value": x.Value, "want": x.Country}
+	var out []map[string]any
+	for _, e := range f.Entries {
+		if e.Differs == "" && e.Skip == "" {
+			out = append(out, map[string]any{"value": e.Value, "want": e.Country})
+		}
 	}
 	return out
 }
