@@ -45,9 +45,9 @@ func TestIPAgainstDBIPMMDB(t *testing.T) {
 	}
 }
 
-// referenceProblems lists what keeps the reference file from being a check: an address asked but without an entry,
-// an entry for an address not asked or for one asked already, a skip or a difference without its reason, and a
-// difference listed where the package and the reference now agree (the file is stale).
+// referenceProblems lists what keeps the reference file from being the check launchpad docs/platform/gears.md section
+// 2.4 asks for: an address asked but without an entry, an entry for an address not asked or for one asked already, a
+// difference without its reason, and a difference listed where both now agree (the file is stale).
 func referenceProblems(f ipref.File, asked []netip.Addr, country func(string) string) []string {
 	var out []string
 	if f.Reference == "" {
@@ -87,7 +87,6 @@ func referenceProblems(f ipref.File, asked []netip.Addr, country func(string) st
 	return out
 }
 
-// The check fails on each way the file can stop checking (broken on purpose here, as it would be by hand).
 func TestReferenceProblemsCatchABrokenFile(t *testing.T) {
 	a, b := netip.MustParseAddr("192.0.2.1"), netip.MustParseAddr("2001:db8::1")
 	country := map[string]string{a.String(): "DE", b.String(): ""}

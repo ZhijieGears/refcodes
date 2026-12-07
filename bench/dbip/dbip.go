@@ -77,8 +77,6 @@ var MMDB = sync.OnceValues(func() (string, error) {
 	return synthetic.Cached("dbip-country-lite.mmdb", b)
 })
 
-// Cases are the reference's answers the package agrees with; entries that differ or are skipped, each with its
-// reason in the file, are no cases.
 func Cases() []map[string]any {
 	root, err := Root()
 	if err != nil {
