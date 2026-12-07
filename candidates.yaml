@@ -1,8 +1,11 @@
 lang: go
 load:
-  all: {ns: [269773], mem: [19248]}
+  all: {ns: [332599], mem: [13368]}
   units:
-    - {unit: dbip-country-lite, ns: [110043], cpu: [115000], mem: [23912]}
+    - {unit: dbip-country-lite, ns: [137262], cpu: [145000], mem: [4632]}
+    - {unit: iso3166-1, ns: [97395], cpu: [113000], mem: [2376]}
+    - {unit: iso639-2, ns: [84087], cpu: [97000], mem: [2968]}
+    - {unit: iso639-3, ns: [101962], cpu: [130000], mem: [3424]}
 functions:
   标准码表：国家与地区（ISO 3166）、语言（ISO 639）、行业（ISIC 与各国的版本）、职业（ISCO 与各国的版本）、各国的民族与学历码表:
     - part: 数据包的格式：读入

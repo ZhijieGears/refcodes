@@ -1,0 +1,30 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit 2f880be; 2026-12-07T14:31:47Z
+# parts: ; load: true; round 1 of 2
+load-all ns 483819 cpu 698000 heap_bytes 13384
+load-all ns 332599 cpu 638000 heap_bytes 13496
+load-all ns 309237 cpu 370000 heap_bytes 13368
+load-all ns 434322 cpu 437000 heap_bytes 13352
+load-all ns 313012 cpu 423000 heap_bytes 13368
+load-unit dbip-country-lite ns 137262 cpu 166000 heap_bytes 4632
+load-unit dbip-country-lite ns 138738 cpu 145000 heap_bytes 4776
+load-unit dbip-country-lite ns 165969 cpu 170000 heap_bytes 4872
+load-unit dbip-country-lite ns 94416 cpu 111000 heap_bytes 4632
+load-unit dbip-country-lite ns 120681 cpu 128000 heap_bytes 4632
+load-unit iso3166-1 ns 97395 cpu 131000 heap_bytes 2392
+load-unit iso3166-1 ns 83637 cpu 89000 heap_bytes 2376
+load-unit iso3166-1 ns 117132 cpu 123000 heap_bytes 2360
+load-unit iso3166-1 ns 107713 cpu 113000 heap_bytes 2376
+load-unit iso3166-1 ns 86691 cpu 98000 heap_bytes 2376
+load-unit iso639-2 ns 77490 cpu 106000 heap_bytes 2968
+load-unit iso639-2 ns 68269 cpu 70000 heap_bytes 2952
+load-unit iso639-2 ns 84087 cpu 89000 heap_bytes 2968
+load-unit iso639-2 ns 88312 cpu 97000 heap_bytes 2968
+load-unit iso639-2 ns 105419 cpu 112000 heap_bytes 2968
+load-unit iso639-3 ns 79749 cpu 83000 heap_bytes 3520
+load-unit iso639-3 ns 101962 cpu 147000 heap_bytes 3408
+load-unit iso639-3 ns 88571 cpu 93000 heap_bytes 3536
+load-unit iso639-3 ns 117878 cpu 130000 heap_bytes 3424
+load-unit iso639-3 ns 111763 cpu 145000 heap_bytes 3424
+# other programs used 2.40 cores during the round
