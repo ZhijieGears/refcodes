@@ -9,7 +9,7 @@ load:
 functions:
   标准码表：国家与地区（ISO 3166）、语言（ISO 639）、行业（ISIC 与各国的版本）、职业（ISCO 与各国的版本）、各国的民族与学历码表:
     - part: 数据包的格式：读入
-      status: 已发布
+      status: 已选定
       note: 格式在 gearkit 的 go/datapack 里，各 Gear 共用；数据是合成的 100 万行（号段、税则这类大表的规模），每个条目两段时间；一个值是从页缓存读入整张表、查一个代码、再关掉，一次（只用一个用例）；常驻内存是读入并查完 1000 个代码后的堆，mmap 映射的文件页不在堆里（由页缓存承担，可被回收）
       refs: [{title: launchpad docs/platform/gears.md 3.3 节（数据包）}]
       strong: 用例全过，没有硬性缺陷；读入一张 100 万行的表、查一个代码、再解除映射 62–63 µs，常驻堆 0.07 MB，文件页在页缓存里；整个读进内存要 15 ms、68 MB，JSON 要 1.6 s、569 MB。每个进程每张表只付一次几十 µs，换实现对项目没有实际差别
@@ -19,7 +19,7 @@ functions:
         - {name: gpk 整个读进内存（os.ReadFile 加 datapack.Parse）, project: https://github.com/ZhijieGears/gearkit, version: go/v0.2.0, lang: go, license: Apache-2.0, roles: [measured], fit: {extras: none, released: "2026-12-04", commits: 24, license_use: project, deploy: Go 库，进程内，纯 Go；整个文件读进堆, vulns: none}, out: slower, cases: 1/1, ns: [14837069, 14545754], cpu: [15795247, 15472605], alloc: [68400449, 68400005], mem: [68467808], why: gearkit go/v0.2.0 及以前的读法；读入慢约 240 倍（15 ms 对 62 µs），常驻堆约等于文件（68 MB 对 0.07 MB）}
         - {name: JSON（encoding/json）解码后建 map 索引, project: https://pkg.go.dev/encoding/json, version: go1.27.4, lang: go, license: BSD-3-Clause, roles: [measured, reference], fit: {extras: none, released: "2026-11-10", commits: 109, license_use: project, deploy: Go 标准库，进程内；表另存一份 JSON, vulns: none}, out: slower, cases: 1/1, ns: [1642106009, 1627285863], cpu: [2072802000, 2051858000], alloc: [1036563464, 1036858568], mem: [568917208], why: 读入一张表要 1.6 s、常驻堆 569 MB，是 mmap 的约 26000 倍与 7800 倍}
     - part: 数据包的格式：按代码与日期查
-      status: 已发布
+      status: 已选定
       note: 格式在 gearkit 的 go/datapack 里，各 Gear 共用；数据是合成的 100 万行（号段、税则这类大表的规模），每个条目两段时间；一个值是按代码与日期查一次并读一列；常驻内存是读入并查完 1000 个代码后的堆，mmap 映射的文件页不在堆里（由页缓存承担，可被回收）
       refs: [{title: launchpad docs/platform/gears.md 3.3 节（数据包）}]
       strong: 用例全过（1000/1000），没有硬性缺陷；每次查询并读一列 0.51 µs、分配 145 B，与整个读进内存的相同；JSON 加 map 每次 0.19–0.20 µs，但读入要 1.6 s、常驻堆 569 MB。一次请求最多 1000 个代码，差别最多约 0.3 ms，换实现对项目没有实际差别
@@ -29,26 +29,26 @@ functions:
         - {name: gpk 整个读进内存（os.ReadFile 加 datapack.Parse）, project: https://github.com/ZhijieGears/gearkit, version: go/v0.2.0, lang: go, license: Apache-2.0, roles: [measured], fit: {extras: none, released: "2026-12-04", commits: 24, license_use: project, deploy: Go 库，进程内，纯 Go；整个文件读进堆, vulns: none}, out: slower, cases: 1000/1000, ns: [513, 509], cpu: [523, 520], alloc: [145, 145], mem: [68467808], why: gearkit go/v0.2.0 及以前的读法；查询与 mmap 相同（509–513 对 510 ns），读入慢约 240 倍、常驻堆约等于文件（68 MB 对 0.07 MB）}
         - {name: JSON（encoding/json）解码后建 map 索引, project: https://pkg.go.dev/encoding/json, version: go1.27.4, lang: go, license: BSD-3-Clause, roles: [measured, reference], fit: {extras: none, released: "2026-11-10", commits: 109, license_use: project, deploy: Go 标准库，进程内；表另存一份 JSON, vulns: none}, out: slower, cases: 1000/1000, ns: [192, 199], cpu: [247, 248], alloc: [113, 113], mem: [568917208], why: 每次查询快约 0.3 µs（192–199 对 510 ns），一次 1000 个代码的请求也只省约 0.3 ms；代价是每个进程读入每张表要 1.6 s、常驻堆 569 MB（mmap 是 62 µs、0.07 MB），项目里每张表都这样就放不下几张大表，读入与内存的代价远大于查询省下的}
     - part: 国家与地区（ISO 3166-1）
-      status: 已发布
+      status: 已选定
       data: [iso3166-1]
       provided: 由项目提供，从项目的 CSV 构建；没有既是官方、又能再分发、又带启用与停用日期的来源；用例 8/8 通过（tests/cases/lookup.json），不比候选
       refs: [{title: ISO 3166-1}]
     - part: 语言（ISO 639-2）
-      status: 已发布
+      status: 已选定
       data: [iso639-2]
       provided: 由项目提供，构建程序从注册机构公开的代码表与变更表构建；用例 15/15 通过（tests/cases/lookup.json），不比候选
       refs:
         - {title: ISO 639-2 注册机构的代码表（Library of Congress）, url: https://www.loc.gov/standards/iso639-2/ISO-639-2_utf-8.txt}
         - {title: ISO 639-2 注册机构的代码变更表, url: https://www.loc.gov/standards/iso639-2/php/code_changes.php}
     - part: 语言（ISO 639-3）
-      status: 已发布
+      status: 已选定
       data: [iso639-3]
       provided: 由项目提供，构建程序从注册机构公开的代码表与停用表构建；注册机构的条款只许它的网站分发；用例 5/5 通过（tests/cases/lookup.json），不比候选
       refs:
         - {title: ISO 639-3 注册机构的代码表（SIL International）, url: https://iso639-3.sil.org/code_tables/download_tables}
   IP 归属地:
     - part: IP 归属地：读入
-      status: 已发布
+      status: 已选定
       data: [dbip-country-lite]
       note: 数据是 DB-IP 的 IP to Country Lite；三者都是 2026-12 那一期：自己写的是这个 Gear 发布的快照数据包（gearkit 的 .gpk 加范围索引，71 万行，mmap 映射），对照是同一个包整个读进内存与 DB-IP 同一期的 MMDB；一个值是从页缓存读入整张表、查一个地址、再关掉，一次（只用一个用例）；常驻内存是读入并查完 1000 个地址后的堆，MMDB 的文件页不在堆里（maxminddb-golang 用 mmap，由页缓存承担）
       refs:
@@ -60,7 +60,7 @@ functions:
         - {name: gpk 整个读进内存（os.ReadFile 加 datapack.Parse）, project: https://github.com/ZhijieGears/gearkit, version: go/v0.2.0, lang: go, license: Apache-2.0, roles: [measured], fit: {extras: none, released: "2026-12-04", commits: 24, license_use: project, deploy: Go 库，进程内，纯 Go；整个文件读进堆, vulns: none}, out: slower, cases: 1/1, ns: [8948576, 9015572], cpu: [9695220, 9771526], alloc: [43840772, 43840744], mem: [43885040], why: gearkit go/v0.2.0 及以前的读法；读入慢约 430 倍（9 ms 对 21 µs），常驻堆约等于文件（44 MB 对 0.06 MB）}
         - {name: MMDB（oschwald/maxminddb-golang）读 DB-IP 的 MMDB, project: https://github.com/oschwald/maxminddb-golang, version: v2.9.1, lang: go, license: ISC, roles: [measured, reference], fit: {extras: 读 MaxMind DB 格式的任何库（城市、ASN 等），按网络遍历, released: "2026-11-15", commits: 317, license_use: project, deploy: Go 库，进程内，纯 Go，mmap；要另发一份 MMDB 格式的文件, vulns: none}, out: deploy, cases: 1/1, ns: [25669, 27616], cpu: [43720, 46274], alloc: [75073, 75073], mem: [128336], why: 读入 26–28 µs，与自己的 21 µs 同一量级，每个进程只付一次，常驻内存都在 0.1 MB 上下；落选不因为性能：要多一种格式与依赖，构建、署名、按清单核对与发布走不了数据包的流程}
     - part: IP 归属地：按地址查
-      status: 已发布
+      status: 已选定
       data: [dbip-country-lite]
       note: 同上一部分的数据；一个值是查一个地址在 2026-12-04 的国家（IPv4 与 2000::/3 里的 IPv6 各一半，随机），两者对 1000 个地址的回答一致（ZZ 记作没有）
       refs:
